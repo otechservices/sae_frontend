@@ -1,0 +1,28 @@
+{
+  "routes": [
+    "/",
+    "/404",
+    "/activate-account",
+    "/admin",
+    "/admin/agent",
+    "/admin/corps",
+    "/admin/dashboard",
+    "/admin/fonction",
+    "/admin/grade",
+    "/admin/hsup",
+    "/admin/joursferie",
+    "/admin/notationagent",
+    "/admin/periode",
+    "/admin/prime",
+    "/admin/primestatut",
+    "/admin/retenue",
+    "/admin/statut",
+    "/admin/typeacte",
+    "/admin/typeprime",
+    "/admin/ua",
+    "/forget-password",
+    "/login",
+    "/user-account",
+    "/user-settinngs"
+  ]
+}
