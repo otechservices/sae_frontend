@@ -5,11 +5,16 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatExpansionModule } from '@angular/material/expansion';
 import { Router, RouterModule, RouterOutlet } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '../../../core/services/auth.service';
 import { GlobalName } from '../../../core/utils/global-name';
 import { LocalStorageService } from '../../../core/utils/local-stoarge-service';
+import { MatMenuModule } from '@angular/material/menu';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { AppSweetAlert } from '../../../core/utils/app-sweet-alert';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-layout',
@@ -22,7 +27,10 @@ import { LocalStorageService } from '../../../core/utils/local-stoarge-service';
     MatSidenavModule,
     MatIconModule,
     MatListModule,
-    MatButtonModule
+    MatButtonModule,
+    MatExpansionModule,
+    MatMenuModule,
+    FormsModule
   ],
   templateUrl: './layout.component.html',
   styleUrl: './layout.component.css'
@@ -31,10 +39,11 @@ export class LayoutComponent {
   menuOpen = true;
   user:any
   role:any
+  loading:any
 
 
   constructor(
-    
+    private modalService: NgbModal,
     private authService:AuthService,
     private router: Router,
     private toastr:ToastrService,
@@ -50,6 +59,11 @@ export class LayoutComponent {
 toggleMenu() {
   this.menuOpen = !this.menuOpen;
 }
+
+    openAddModal(content:any) {
+    this.loading=false
+    this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title', size: "lg" })
+  }
 
   logout(){
     this.authService.logout().subscribe((res:any)=>{
@@ -67,4 +81,20 @@ toggleMenu() {
 
     } ;
   }
+
+     saveUsager(value:any) {
+ 
+      this.authService.update(value).subscribe((res: any) => {
+        this.modalService.dismissAll()
+        AppSweetAlert.simpleAlert('succes',"Mise à jour", "Profile mis à jour avec succès");
+      })
+      
+      /*if (value.password != value.confirm) {
+        AppSweetAlert.simpleAlert("Erreur", "Mot de passe non identique", 'error');
+      } else {
+       
+      }*/
+  
+    }
+
 }

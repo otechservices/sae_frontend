@@ -1,12 +1,12 @@
 
 
  export const GlobalName:any ={
-    tokenName:"fspToken",
-    currentRoleIndex:"fspRoleIndex",
-    refreshTokenName:"fspRefreshToken",
-    userName:"fspUserConnected",
-    childName:"fspChildSelected",
-    exercice:"fspExercise",
-    expireIn:'fspExpireIn',
-    features:'fspFeatures'
+    tokenName:"saeToken",
+    currentRoleIndex:"saeRoleIndex",
+    refreshTokenName:"saeRefreshToken",
+    userName:"saeUserConnected",
+    childName:"saeChildSelected",
+    exercice:"saeExercise",
+    expireIn:'saeExpireIn',
+    features:'saeFeatures'
  }

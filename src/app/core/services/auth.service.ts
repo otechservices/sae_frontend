@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { ConfigService } from '../utils/config-service';
 import { GlobalName } from '../utils/global-name';
 import { LocalStorageService } from '../utils/local-stoarge-service';
+import { BehaviorSubject, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -11,8 +12,24 @@ export class AuthService {
 
   url :string =ConfigService.toApiUrl("logout");
   url2 :string =ConfigService.toFile('');
+  private _isAuthenticated = new BehaviorSubject<boolean>(false);
+  public isReady = new BehaviorSubject<boolean>(false);
 
-  constructor(private appLocalStorage: LocalStorageService, private http:HttpClient) { }
+
+  constructor(private appLocalStorage: LocalStorageService, private http:HttpClient) {
+     const token = this.appLocalStorage.get(GlobalName.tokenName);
+      if (token) {
+            this._isAuthenticated.next(true);
+            this.isReady.next(true); 
+      } else {
+        this._isAuthenticated.next(false);
+        this.isReady.next(true);
+      }
+   }
+   
+  isAuthenticated(): Observable<boolean> {
+    return this._isAuthenticated.asObservable();
+  }
 
 
   getJWTToken(){

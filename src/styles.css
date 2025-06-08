@@ -1,4 +1,5 @@
 /* You can add global styles to this file, and also import other style files */
+@import "@ng-select/ng-select/themes/default.theme.css";
 
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
@@ -210,4 +211,12 @@ input[type=checkbox]{
 
 .text-orange{
     color: #F89406;
+}
+
+.modal-header{
+    background-color: #2f3364;
+    color: #fff;
+}
+.modal-header .btn-close{
+      color: #fff !important;
 }

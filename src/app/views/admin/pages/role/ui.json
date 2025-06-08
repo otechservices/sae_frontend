@@ -1,0 +1,34 @@
+{
+    "id":"form-id",
+    "steps":[
+        {
+            "title": { "en": "", "fr": "Ajout de role" },
+            "rows": [
+                {
+                    "fields": [
+                        {
+                        "label": {
+                        "en": "",
+                        "fr": "Nom"
+                        },
+                        "title": {
+                        "en": "",
+                        "fr": "Nom"
+                        },
+                        "subtitle": {
+                        "en": "",
+                        "fr": ""
+                        },
+                        "type": "text",
+                        "readOnly": false,
+                        "disabled": true,
+                        "required":true,
+                        "name": "name"
+                        }
+                    ]
+                }
+            
+            ]
+        }
+    ]
+}
