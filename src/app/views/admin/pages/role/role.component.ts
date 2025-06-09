@@ -24,6 +24,9 @@ export class RoleComponent implements OnInit {
   @ViewChild('contentEdit') contentEdit:ElementRef | undefined;
   @ViewChild('contentShow') contentShow:ElementRef | undefined;
   menu:any[]=[]
+selectedId: number | null = null;
+  is_active=null
+  buttonsPermission :any|undefined;
 
 
   actionTemplate:any
@@ -52,6 +55,12 @@ export class RoleComponent implements OnInit {
 
   ngOnInit(): void {
    this.init()
+     this.buttonsPermission = {
+      show:false,
+      add:true,
+      edit:true,
+      delete:true
+    };
   }
 
   ngAfterViewInit(): void {
@@ -80,6 +89,7 @@ export class RoleComponent implements OnInit {
     this.roleService.getAll().subscribe((res:any)=>{
       this.data=res.data
       this.modalService.dismissAll()
+      this.selectedId=null
     },
     (err:any)=>{
 AppErrorShow.showError("Gestion des rôles",err)
@@ -125,7 +135,7 @@ AppErrorShow.showError("Gestion des rôles",err)
     console.log(value);
     this.loading=true
     if(value.canOverwrite=="")value.canOverwrite=false
-
+    value.guard_name="api"
     this.roleService.store(value).subscribe((res:any)=>{
       this.toastrService.success(res.message)
       this.getAll()
@@ -137,6 +147,11 @@ AppErrorShow.showError("Gestion des rôles",err)
     AppErrorShow.showError("Gestion des rôles",err)
     
   })
+  }
+
+    show(content:any){
+    if(!this.verifyIfElementChecked()) return ;
+    this.modalService.open(content,{size:'lg'});
   }
   copy(value:any){
     this.loading=true
@@ -158,6 +173,7 @@ AppErrorShow.showError("Gestion des rôles",err)
     console.log(value);
     this.loading=true
     if(value.canOverwrite=="")value.canOverwrite=false
+    value.guard_name="api"
 
     this.roleService.update(this.selected_data.id,value).subscribe((res:any)=>{
       this.toastrService.success(res.message)
@@ -187,6 +203,21 @@ AppErrorShow.showError("Gestion des rôles",err)
             })
 
 }
+  setStatus(value:any){
+
+    this.toastrService.warning("Opération en cours")
+      this.loading=true
+        this.roleService.setStatus(this.selected_data.id,value).subscribe((res:any)=>{
+          this.toastrService.success(res.message)
+          this.loading=false
+          this.getAll()
+      },
+      (err:any)=>{
+        this.loading=false
+        console.log(err)
+          AppSweetAlert.simpleAlert("error","Gestion des utilisateurs",err.error.message)
+      })
+  }
 
 getPage(event:any){
   this.pg.p=event

@@ -25,6 +25,9 @@
     color: black !important;
   }
   
+  mat-sidenav-container{
+    min-height: 100vh;
+  }
 
   .menu-bg{
     background-color: rgb(31, 6, 100);

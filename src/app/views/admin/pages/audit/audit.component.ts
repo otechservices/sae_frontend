@@ -8,5 +8,9 @@ import { Component } from '@angular/core';
   styleUrl: './audit.component.css'
 })
 export class AuditComponent {
+selectedId: number | null = null;
+is_active=null
+buttonsPermission :any|undefined;
+
 
 }

@@ -8,5 +8,9 @@ import { Component } from '@angular/core';
   styleUrl: './document-list.component.css'
 })
 export class DocumentListComponent {
+selectedId: number | null = null;
+is_active=null
+buttonsPermission :any|undefined;
+
 
 }

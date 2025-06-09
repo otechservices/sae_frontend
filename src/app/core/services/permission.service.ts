@@ -35,4 +35,9 @@ export class PermissionService {
     return this.http.get<any>(`${this.url}`,
      ConfigService.addAction('show'));
   }
+
+     setStatus(id:any,status:any){
+      return this.http.get<any>(`${this.url}${id}/state/${status}`,
+       ConfigService.addAction('status'));
+    }
 }

@@ -9,7 +9,7 @@ import { GlobalName } from '../utils/global-name';
 })
 export class ProfileService {
 
-  url = ConfigService.toApiUrl('profile');
+  url = ConfigService.toApiUrl('profiles');
 
   constructor(private http: HttpClient) { }
 
@@ -36,5 +36,8 @@ export class ProfileService {
   state(id: number) {
     return this.http.get(`${this.url}/${id}/status`, ConfigService.addAction('status'));
   }
-
+  setStatus(id:any,status:any){
+      return this.http.get<any>(`${this.url}${id}/state/${status}`,
+       ConfigService.addAction('status'));
+    }
 }

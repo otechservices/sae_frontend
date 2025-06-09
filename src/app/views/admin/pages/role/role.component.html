@@ -1,39 +1,21 @@
+   <h2 class="text-center mb-3">Liste des rôles</h2>
 
-<div class="row mb-3">
-  <div class="col-12 col-md-8 mx-auto">
-      <div class="d-flex">
-          <div class="align-self-center">
-              <select class="outlet-select outlet-select-filter me-2" name=""  id="">
-                  <option value="">Filtrer</option>
-              </select>
-          </div>
-          <div class="w-100">
-              <input type="text" class="input-search" name="search_text" [(ngModel)]="search_text" placeholder="Rechercher..">
-          </div>
-          </div>
-  </div>
-</div>
 
     <div class="row">
-      <div class="main-card mb-3 card">
-        <div class="card-body">
-          <div class="d-flex justify-content-between mb-2">
-            <div class=" " >
-                <button class="btn btn-info btn-sm btn-label waves-effect waves-light  me-3" (click)="add(contentAdd)">Ajouter</button>
-                <button  (click)="edit(contentEdit)" type="button"  class="btn btn-outline-warning btn-sm btn-label waves-effect waves-light me-3">
-                  Editer</button>
-                <button  (click)="delete()" type="button" class="btn btn-outline-danger btn-sm btn-label waves-effect waves-light me-3">
-                     Supprimer</button>
-                     <button class="btn btn-primary btn-sm btn-label waves-effect waves-light  me-3" (click)="add(contentCopy)">Copier</button>
-
-                     <button  (click)="goToWindows()" type="button" class="btn btn-outline-info btn-sm btn-label waves-effect waves-light me-3">
-                      Configurer les interfaces</button>
-                      <button class="btn btn-info btn-sm btn-label waves-effect waves-light  me-3" (click)="openMenu(contentMenu)">Voir le menu</button>
-
+      <div class="card p-1 mb-3 card">
+    <div class="d-flex justify-content-between">
+      <button class="btn btn-sm btn-info" *ngIf="buttonsPermission.add"  (click)="add(addContent)">Ajouter</button>
+            <div class="align-self-center">
+                <select class="form-control me-2" name=""  id="">
+                    <option value="">Filtrer</option>
+                </select>
             </div>
-
-         
+            <div class="">
+                <input type="text" class="input-search" name="search_text" [(ngModel)]="search_text" placeholder="Rechercher..">
+            </div>
         </div>
+        <div class="card-body">
+        
           <p>{{data!.length}} élément(s)</p>
           <div class="table-responsive">
           <table class="table" >
@@ -41,24 +23,117 @@
                   <tr>
                       <th style="width: 10px;">#</th>
                       <th>Libellé</th>
-                      <th>Fenêtre</th>
                   </tr>
               </thead>
               <tbody>
-                  <tr *ngFor="let d of data | sampleSearch:search_text:'permissions' | paginate: {
+                  <tr *ngFor="let d of data | sampleSearch:search_text | paginate: {
                   id:'ngxP1',
                   itemsPerPage: pg.pageSize,
                   currentPage: pg.p,
                   totalItems: pg.total } ">
-                      <td>
-                          <div class="form-check mb-2">
-                              <input (click)="checked(d)" class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault1">
-                          
-                          </div>
-                      </td>
-                      <td>{{d.name}}</td>
-                      <td>{{d.windows ? 'Configurée':'Non Configurée'}}</td>
-                     
+                       <td class="position-relative" style="z-index: 10;"> 
+                                    <div class="form-check mb-2">
+                                        <input
+                                        (click)="checked(d)"
+                                        class="form-check-input"
+                                        type="radio"
+                                        name="selectedDoc"
+                                        [value]="d.id"
+                                        [(ngModel)]="selectedId"
+                                        id="radio-{{ d.id }}"
+                                        />
+                                    </div>
+
+                                    <div *ngIf="selectedId === d.id" class="overlay-panel-right">
+                                        <button
+                                        class="btn btn-info btn-sm btn-label waves-effect waves-light me-3 mb-1"
+                                        (click)="add(addContent)"
+                                        data-bs-toggle="tooltip"
+                                        data-bs-placement="top"
+                                        title="Ajouter"
+                                        [disabled]="loading"
+                                        >
+                                        <i class="bi bi-plus-lg"></i>
+                                        </button>
+
+                                        <button
+                                        *ngIf="buttonsPermission.show"
+                                        (click)="show(showContent)"
+                                        type="button"
+                                        class="btn btn-outline-primary btn-sm btn-label waves-effect waves-light mb-1 me-3"
+                                        data-bs-toggle="tooltip"
+                                        data-bs-placement="top"
+                                        title="Consulter"
+                                        [disabled]="loading"
+                                        >
+                                        <i class="bi bi-eye"></i>
+                                        </button>
+
+                                        <button
+                                        *ngIf="buttonsPermission.edit"
+                                        (click)="edit(editContent)"
+                                        type="button"
+                                        class="btn btn-outline-warning btn-sm btn-label waves-effect waves-light mb-1 me-3"
+                                        data-bs-toggle="tooltip"
+                                        data-bs-placement="top"
+                                        title="Éditer"
+                                        [disabled]="loading"
+                                        >
+                                        <i class="bi bi-pencil"></i>
+                                        </button>
+
+                                        <button
+                                        *ngIf="buttonsPermission.delete"
+                                        (click)="delete()"
+                                        type="button"
+                                        class="btn btn-outline-danger btn-sm btn-label waves-effect waves-light me-3 mb-1"
+                                        data-bs-toggle="tooltip"
+                                        data-bs-placement="top"
+                                        title="Supprimer"
+                                        [disabled]="loading"
+
+                                        >
+                                        <i class="bi bi-trash"></i>
+                                        </button>
+
+                                        <button
+                                        *ngIf="is_active != null && !is_active"
+                                        (click)="setStatus(1)"
+                                        type="button"
+                                        class="btn btn-outline-success btn-sm btn-label waves-effect waves-light me-3 mb-1"
+                                        data-bs-toggle="tooltip"
+                                        data-bs-placement="top"
+                                        title="Activer"
+                                        [disabled]="loading"
+                                        >
+                                        <i class="bi bi-toggle-on"></i>
+                                        </button>
+
+                                        <button
+                                        *ngIf="is_active != null && is_active"
+                                        (click)="setStatus(0)"
+                                        type="button"
+                                        class="btn btn-outline-danger btn-sm btn-label waves-effect waves-light me-3 mb-1"
+                                        data-bs-toggle="tooltip"
+                                        data-bs-placement="top"
+                                        title="Désactiver"
+                                        [disabled]="loading"
+
+                                        >
+                                        <i class="bi bi-toggle-off"></i>
+                                        </button>
+                                        <button
+                                        type="button"
+                                        class="btn-close float-end"
+                                        (click)="selectedId = null"
+                                        data-bs-toggle="tooltip"
+                                        data-bs-placement="top"
+                                        title="Fermer"
+                                        ></button>
+                                    </div>
+                                    </td>
+
+                      <td>{{d.name}}</td>                     
                   </tr>
               
               </tbody>
@@ -83,7 +158,7 @@
 
 
 
-      <ng-template  #contentAdd let-c="close" let-d="dismiss">
+      <ng-template  #addContent let-c="close" let-d="dismiss">
         <form #addForm="ngForm" (ngSubmit)="create(addForm.value)">
           <div class="modal-header">
             <h6 class="modal-title" id="modal-basic-title">Créer un rôle</h6>
@@ -108,7 +183,7 @@
              
           </div>
           <div class="modal-footer">
-            <button type="submit" class="btn btn-outline-dark" [disabled]="addForm.invalid" >Sauvegarder <app-loading [isVisible]="loading"></app-loading></button>
+            <button type="submit" class="btn btn-outline-dark" [disabled]="addForm.invalid || loading" >Sauvegarder <app-loading [isVisible]="loading"></app-loading></button>
           </div>
       </form>
         </ng-template> 
@@ -137,12 +212,12 @@
              
           </div>
           <div class="modal-footer">
-            <button type="submit" class="btn btn-outline-dark" [disabled]="addForm.invalid" >Faire la copie <app-loading [isVisible]="loading"></app-loading></button>
+            <button type="submit" class="btn btn-outline-dark" [disabled]="addForm.invalid || loading" >Faire la copie <app-loading [isVisible]="loading"></app-loading></button>
           </div>
       </form>
         </ng-template> 
 
-        <ng-template  #contentEdit let-c="close" let-d="dismiss">
+        <ng-template  #editContent let-c="close" let-d="dismiss">
           <form #addForm="ngForm" (ngSubmit)="update(addForm.value)">
             <div class="modal-header">
               <h6 class="modal-title" id="modal-basic-title">Modifiier un rôle</h6>
@@ -160,7 +235,7 @@
                
             </div>
             <div class="modal-footer">
-              <button type="submit" class="btn btn-outline-dark" [disabled]="addForm.invalid" >Sauvegarder <app-loading [isVisible]="loading"></app-loading></button>
+              <button type="submit" class="btn btn-outline-dark" [disabled]="addForm.invalid || loading" >Sauvegarder <app-loading [isVisible]="loading"></app-loading></button>
             </div>
         </form>
         </ng-template> 
@@ -212,3 +287,14 @@
             </div>
           </div>
         </ng-template>
+
+<ng-template #showContent let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modal-basic-title">Détails des informations</h4>
+		<button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+      </div>
+
+      <div class="modal-body">
+       
+      </div>
+</ng-template>

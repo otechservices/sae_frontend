@@ -1,9 +1,11 @@
 
 
+   <h2 class="text-center mb-3">Liste des utilisateurs</h2>
    <div class="row">
     <div class="col-lg-12">
         <div class="card p-1">
         <div class="d-flex justify-content-between">
+            <button *ngIf="buttonsPermission.add" class="btn btn-sm btn-info"  (click)="add(addContent)">Ajouter</button>
             <div class="align-self-center">
                 <select class="form-control me-2" name=""  id="">
                     <option value="">Filtrer</option>
@@ -30,7 +32,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr *ngFor="let d of data | sampleSearch:search_text:'users' | paginate: {
+                                <tr *ngFor="let d of data | sampleSearch:search_text | paginate: {
                                     id:'ngxP1',
                                     itemsPerPage: pg.pageSize,
                                     currentPage: pg.p,
@@ -240,11 +242,6 @@
                     <ng-option *ngFor="let s of roles" [value]="s.name">{{s.name}}</ng-option>
                 </ng-select>
             </div>
-        
-           
-
-
-            
         </div>
        
     </div>

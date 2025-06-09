@@ -21,10 +21,10 @@ import { LoadingComponent } from '../../../components/loading/loading.component'
 })
 export class PermissionComponent implements OnInit {
 
+  selectedId: number | null = null;
+  is_active=null
+  buttonsPermission :any|undefined;
 
-  @ViewChild('contentAdd') contentAdd:ElementRef | undefined;
-  @ViewChild('contentEdit') contentEdit:ElementRef | undefined;
-  @ViewChild('contentShow') contentShow:ElementRef | undefined;
 
 
   actionTemplate:any
@@ -58,29 +58,15 @@ export class PermissionComponent implements OnInit {
   ngOnInit(): void {
     this.features=AppFeatures
     //this.actions=AppActions
-
+   this.buttonsPermission = {
+      show:true,
+      add:true,
+      edit:true,
+      delete:true
+    };
    this.init()
   }
 
-
-  ngAfterViewInit(): void {
-    this.actionTemplate={
-      add:{
-        type:0,
-        path:this.contentAdd
-      },
-      edit:{
-        type:0,
-        path:this.contentEdit
-      },
-      show:{
-        type:0,
-        path:this.contentShow
-      }
-    }
-
-    this.cdRef.detectChanges();
-  }
   init(){
     this.getAll()
   }
@@ -90,6 +76,7 @@ export class PermissionComponent implements OnInit {
       this.data=res.data
       this.pg.total=res.data.length
       this.modalService.dismissAll()
+      this.selectedId=null
     },
     (err:any)=>{
     AppErrorShow.showError("Gestion des permissions",err)
@@ -126,8 +113,6 @@ export class PermissionComponent implements OnInit {
 
   checked(el:any){
     this.selected_data=el;
-    this.feature=JSON.parse(this.selected_data?.menu)
-    console.log(this.feature)
   }
 
   create(value:any){
@@ -185,9 +170,30 @@ export class PermissionComponent implements OnInit {
             })
 
 }
+    show(content:any){
+    if(!this.verifyIfElementChecked()) return ;
+    this.modalService.open(content,{size:'lg'});
+  }
+
+      setStatus(value:any){
+  
+      this.toastrService.warning("Opération en cours")
+        this.loading=true
+          this.permissionService.setStatus(this.selected_data.id,value).subscribe((res:any)=>{
+            this.toastrService.success(res.message)
+            this.loading=false
+            this.getAll()
+        },
+        (err:any)=>{
+          this.loading=false
+          console.log(err)
+            AppSweetAlert.simpleAlert("error","Gestion des utilisateurs",err.error.message)
+        })
+    }
 
 getJson(arr:any){
   return JSON.parse(arr)
 }
+
 
 }

@@ -8,5 +8,8 @@ import { Component } from '@angular/core';
   styleUrl: './regle-conservation.component.css'
 })
 export class RegleConservationComponent {
+selectedId: number | null = null;
+is_active=null
+buttonsPermission :any|undefined;
 
 }

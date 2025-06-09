@@ -12,6 +12,7 @@ import { AppErrorShow } from '../../../../core/utils/app-error-show';
 import { GlobalName } from '../../../../core/utils/global-name';
 import { LocalStorageService } from '../../../../core/utils/local-stoarge-service';
 import { LoadingComponent } from '../../../components/loading/loading.component';
+import { AppSweetAlert } from '../../../../core/utils/app-sweet-alert';
 
 @Component({
   selector: 'ngx-profile',
@@ -22,6 +23,9 @@ import { LoadingComponent } from '../../../components/loading/loading.component'
 })
 export class ProfileComponent implements OnInit {
   selected_data:any
+  selectedId: number | null = null;
+  is_active=null
+  buttonsPermission :any|undefined;
   data:any[]=[]
   user:any
   actions:any
@@ -49,6 +53,12 @@ export class ProfileComponent implements OnInit {
       this.all();
       this.user=this.locService.get(GlobalName.userName);
       this.permissions=this.user.roles[0]?.permissions;
+         this.buttonsPermission = {
+              show:true,
+              add:true,
+              edit:true,
+              delete:true
+            };
     }
   
 
@@ -57,10 +67,11 @@ export class ProfileComponent implements OnInit {
       this.loading2=true;
       this.spinnerService.show()
       this.profileService.getAll().subscribe((res:any)=>{
-        this.data=res.roles
-        this.permissions=res.permissions
+        this.data=res.data?.roles
+        this.permissions=res.data?.permissions
         this.loading2=false;
         this.spinnerService.hide()
+        this.selectedId=null
 
       },
       (error:any)=>{
@@ -161,4 +172,19 @@ export class ProfileComponent implements OnInit {
     console.log(this.actions)
   }
 
+    setStatus(value:any){
+  
+      this.toastrService.warning("Opération en cours")
+        this.loading=true
+          this.profileService.setStatus(this.selected_data.id,value).subscribe((res:any)=>{
+            this.toastrService.success(res.message)
+            this.loading=false
+            this.all()
+        },
+        (err:any)=>{
+          this.loading=false
+          console.log(err)
+            AppSweetAlert.simpleAlert("error","Gestion des utilisateurs",err.error.message)
+        })
+    }
 }

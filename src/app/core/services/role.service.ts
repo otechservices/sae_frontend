@@ -40,5 +40,9 @@ export class RoleService {
     return this.http.post<any>(`${ConfigService.toApiUrl("roles-windows-copy")}`,resource,
      ConfigService.addAction('show'));
   }
+   setStatus(id:any,status:any){
+      return this.http.get<any>(`${this.url}${id}/state/${status}`,
+       ConfigService.addAction('status'));
+    }
   
 }

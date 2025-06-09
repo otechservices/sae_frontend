@@ -220,3 +220,17 @@ input[type=checkbox]{
 .modal-header .btn-close{
       color: #fff !important;
 }
+
+.overlay-panel-right {
+  position: absolute;
+  top: 0;
+  left: 100%; /* Juste à droite de la cellule */
+  margin-left: 10px;
+  background: white;
+  border: 1px solid #dee2e6;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  min-width: 250px;
+  z-index: 1050;
+}

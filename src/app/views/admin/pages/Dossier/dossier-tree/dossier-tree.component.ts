@@ -8,5 +8,9 @@ import { Component } from '@angular/core';
   styleUrl: './dossier-tree.component.css'
 })
 export class DossierTreeComponent {
+selectedId: number | null = null;
+is_active=null
+buttonsPermission :any|undefined;
+
 
 }
