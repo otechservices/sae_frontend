@@ -20,12 +20,24 @@
   mat-nav-list a span{
     color: white !important;
   }
+
+
+  mat-expansion-panel {
+    background-color:unset !important;
+    color: white !important;
+  }
+  mat-expansion-panel mat-nav-list {
+    background-color:white !important;
+  }
+  mat-panel-title{
+    color: white !important;
+  }
   
   mat-expansion-panel mat-nav-list a span{
     color: black !important;
   }
   
-  mat-sidenav-container{
+  mat-sidenav-content{
     min-height: 100vh;
   }
 
@@ -33,10 +45,10 @@
     background-color: rgb(31, 6, 100);
   }
 
-  mat-list-item  .active, .active{
-    /* background-color: black !important;
+  mat-list-item a .active, .active{
+    background-color: black !important;
     color: white !important;
-    border-radius: unset !important; */
+    border-radius: unset !important;
   }
   
 

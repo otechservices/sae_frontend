@@ -1,0 +1,12 @@
+.tree-container {
+  max-width: 400px;
+  margin: 20px;
+  font-family: Arial, sans-serif;
+}
+.mat-icon-inline {
+  vertical-align: middle;
+  margin-right: 8px;
+}
+.hidden {
+  display: none;
+}

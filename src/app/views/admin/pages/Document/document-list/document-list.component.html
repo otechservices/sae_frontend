@@ -1,1 +1,308 @@
-<p>document-list works!</p>
+
+    <h2 class="text-center mb-3">Liste des documents</h2>
+
+      <div class="row">
+        <div class="p-1 mb-3 card">
+          <div class="d-flex justify-content-between">
+      <button class="btn btn-sm btn-info" *ngIf="buttonsPermission.add"  (click)="add(addContent)">Ajouter</button>
+            <div class="align-self-center">
+                <select class="form-control me-2" name=""  id="">
+                    <option value="">Filtrer</option>
+                </select>
+            </div>
+            <div class="">
+                <input type="text" class="input-search" name="search_text" [(ngModel)]="search_text" placeholder="Rechercher..">
+            </div>
+        </div>
+          <div class="card-body">
+           
+            <p>{{data!.length}} élément(s)</p>
+            <div class="table-responsive">
+            <table class="table" >
+                <thead class="">
+                    <tr>
+                        <th style="width: 10px;">#</th>
+                        <th>Titre</th>
+                        <th>Métadonnées</th>
+                        <th>Dossier</th>
+                        <th>Date dépôt</th>
+                        <th>Date validation</th>
+                        <th>Déposé par</th>
+                        <th>Validé par</th>
+                        <th>Statut</th>
+                        <th>Fichier</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let d of data | sampleSearch:search_text  | paginate: {
+                    id:'ngxP1',
+                    itemsPerPage: pg.pageSize,
+                    currentPage: pg.p,
+                    totalItems: pg.total } ">
+                       <td class="position-relative" style="z-index: 10;"> 
+                                    <div class="form-check mb-2">
+                                        <input
+                                        (click)="checked(d)"
+                                        class="form-check-input"
+                                        type="radio"
+                                        name="selectedDoc"
+                                        [value]="d.id"
+                                        [(ngModel)]="selectedId"
+                                        id="radio-{{ d.id }}"
+                                        />
+                                    </div>
+
+                                    <div *ngIf="selectedId === d.id" class="overlay-panel-right">
+                                        <button
+                                        class="btn btn-info btn-sm btn-label waves-effect waves-light me-3 mb-1"
+                                        (click)="add(addContent)"
+                                        *ngIf="buttonsPermission.add"
+                                        data-bs-toggle="tooltip"
+                                        data-bs-placement="top"
+                                        title="Ajouter"
+                                        [disabled]="loading"
+                                        >
+                                        <i class="bi bi-plus-lg"></i>
+                                        </button>
+
+                                        <button
+                                        
+                                        *ngIf="buttonsPermission.add"
+                                        (click)="show(showContent)"
+                                        type="button"
+                                        class="btn btn-outline-primary btn-sm btn-label waves-effect waves-light mb-1 me-3"
+                                        data-bs-toggle="tooltip"
+                                        data-bs-placement="top"
+                                        title="Consulter"
+                                        [disabled]="loading"
+                                        >
+                                        <i class="bi bi-eye"></i>
+                                        </button>
+
+                                        <button
+                                        *ngIf="buttonsPermission.edit"
+                                        (click)="edit(editContent)"
+                                        type="button"
+                                        class="btn btn-outline-warning btn-sm btn-label waves-effect waves-light mb-1 me-3"
+                                        data-bs-toggle="tooltip"
+                                        data-bs-placement="top"
+                                        title="Éditer"
+                                        [disabled]="loading"
+                                        >
+                                        <i class="bi bi-pencil"></i>
+                                        </button>
+
+                                        <button
+                                        *ngIf="buttonsPermission.delete"
+                                        (click)="delete()"
+                                        type="button"
+                                        class="btn btn-outline-danger btn-sm btn-label waves-effect waves-light me-3 mb-1"
+                                        data-bs-toggle="tooltip"
+                                        data-bs-placement="top"
+                                        title="Supprimer"
+                                        [disabled]="loading"
+
+                                        >
+                                        <i class="bi bi-trash"></i>
+                                        </button>
+
+                                        <button
+                                        *ngIf="is_active != null && !is_active"
+                                        (click)="setStatus(1)"
+                                        type="button"
+                                        class="btn btn-outline-success btn-sm btn-label waves-effect waves-light me-3 mb-1"
+                                        data-bs-toggle="tooltip"
+                                        data-bs-placement="top"
+                                        title="Activer"
+                                        [disabled]="loading"
+                                        >
+                                        <i class="bi bi-toggle-on"></i>
+                                        </button>
+
+                                        <button
+                                        *ngIf="is_active != null && is_active"
+                                        (click)="setStatus(0)"
+                                        type="button"
+                                        class="btn btn-outline-danger btn-sm btn-label waves-effect waves-light me-3 mb-1"
+                                        data-bs-toggle="tooltip"
+                                        data-bs-placement="top"
+                                        title="Désactiver"
+                                        [disabled]="loading"
+
+                                        >
+                                        <i class="bi bi-toggle-off"></i>
+                                        </button>
+                                        <button
+                                        type="button"
+                                        class="btn-close float-end"
+                                        (click)="selectedId = null"
+                                        data-bs-toggle="tooltip"
+                                        data-bs-placement="top"
+                                        title="Fermer"
+                                        ></button>
+                                    </div>
+                                    </td>
+                        <td>{{d.titre}}</td>
+                        <td>
+                            <ul>
+                                <li *ngFor="let m of d.metadonnees">{{m.cle}}</li>
+                            </ul>
+                        </td>
+                        <td>{{d.dossier?.nom}}</td>
+                        <td>{{d.date_depot | date:"dd-MM-yyyy HH:mm:ss"}}</td>
+                        <td>{{d.date_validation | date:"dd-MM-yyyy HH:mm:ss"}}</td>
+                        <td>{{d.utilisateur?.lastname}} {{d.utilisateur?.firstname}}</td>
+                        <td>{{d.validateur?.lastname}} {{d.validateur?.firstname}}</td>
+                        <td>
+                          <app-statut [status]="d.statut"></app-statut>
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-primary rounded" (click)="open(content, d.fichier_path)">Lire le ficher</button>
+                        </td>
+                    </tr>
+                
+                </tbody>
+            </table>
+            </div>
+              <pagination-controls 
+            id="ngxP1"
+            (pageChange)="getPage($event)"
+          [maxSize]="9"
+          [directionLinks]="true"
+          [autoHide]="true"
+          [responsive]="true"
+          [previousLabel]="'Précédent'"
+          [nextLabel]="'Suivant'"
+          [screenReaderPaginationLabel]="'Pagination'"
+          [screenReaderPageLabel]="'page'"
+          [screenReaderCurrentLabel]="'Vous êtes sur la page'">
+         </pagination-controls>
+          </div>
+          </div>
+        </div>
+  
+  
+  
+        <ng-template  #addContent let-c="close" let-d="dismiss">
+          <form #addForm="ngForm" (ngSubmit)="create(addForm.value)">
+            <div class="modal-header">
+              <h6 class="modal-title" id="modal-basic-title">Déposer un document</h6>
+              <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
+            </div>
+            <div class="modal-body" >
+                <div class="row mb-3">
+                    <div class="form-group mb-3">
+                        <label for="">Titre</label>
+                        <input type="text" name="titre" ngModel class="form-control" required>
+                      </div>
+                    <div class="form-group mb-3">
+                        <label for="">Dossier</label>
+                        <ng-select name="dossier_id" ngModel  [items]="dossiers" bindLabel="nom" bindValue="id" required>
+                        </ng-select>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label for="">Fichier</label>
+                        <input type="file"  (change)="upload($event)" class="form-control" required>
+                      </div>
+                      <!-- Métadonnées -->
+                       <h6>Liste des métadonnées</h6>
+                  <div class="mb-1" *ngFor="let meta of metadonnees; let i = index">
+                    <div class="input-group">
+
+                    <input type="text" [(ngModel)]="meta.cle" name="cle{{i}}" placeholder="Clé" class="form-control" />
+                    <input type="text" [(ngModel)]="meta.valeur" name="valeur{{i}}" placeholder="Valeur" class="form-control" />
+                    <button type="button" (click)="removeMetadonnee(i)" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
+                   </div>
+
+                  </div>
+
+                  <button type="button" class="btn btn-sm btn-primary" (click)="addMetadonnee()">+ Ajouter une métadonnée</button>
+
+
+                </div>
+               
+            </div>
+            <div class="modal-footer">
+              <button type="submit" class="btn btn-outline-dark" [disabled]="addForm.invalid || loading" >Sauvegarder <app-loading [isVisible]="loading"></app-loading></button>
+            </div>
+        </form>
+          </ng-template> 
+
+          <ng-template  #editContent let-c="close" let-d="dismiss">
+            <form #addForm="ngForm" (ngSubmit)="update(addForm.value)">
+              <div class="modal-header">
+                <h6 class="modal-title" id="modal-basic-title">Replacer un document</h6>
+                <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
+              </div>
+              <div class="modal-body" >
+                <div class="row mb-3">
+                                  <div class="form-group mb-3">
+                        <label for="">Titre</label>
+                        <input type="text" name="titre" [(ngModel)]="selected_data.titre" class="form-control" required>
+                      </div>
+                    <div class="form-group mb-3">
+                        <label for="">Dossier</label>
+                        <ng-select name="dossier_id" [(ngModel)]="selected_data.dossier_id"  [items]="dossiers" bindLabel="nom" bindValue="id" required>
+                        </ng-select>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label for="">Fichier</label>
+                        <input type="file"  (change)="upload($event)" class="form-control" required>
+                      </div>
+                      <!-- Métadonnées -->
+                       <h6>Liste des métadonnées</h6>
+                  <div class="mb-1" *ngFor="let meta of metadonnees; let i = index">
+                    <div class="input-group">
+
+                    <input type="text" [(ngModel)]="meta.cle" name="cle{{i}}" placeholder="Clé" class="form-control" />
+                    <input type="text" [(ngModel)]="meta.valeur" name="valeur{{i}}" placeholder="Valeur" class="form-control" />
+                    <button type="button" (click)="removeMetadonnee(i)" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
+                   </div>
+
+                  </div>
+
+                  <button type="button" class="btn btn-sm btn-primary" (click)="addMetadonnee()">+ Ajouter une métadonnée</button>
+
+                 </div>
+             
+                 
+              </div>
+              <div class="modal-footer">
+                <button type="submit" class="btn btn-outline-dark" [disabled]="addForm.invalid" >Sauvegarder <app-loading [isVisible]="loading"></app-loading></button>
+              </div>
+          </form>
+          </ng-template> 
+
+          <ng-template  #showContent let-c="close" let-d="dismiss">
+            <div class="modal-header bg-primary text-white text-center">
+                <h4 class="modal-title">Détails</h4>
+                <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
+              </div>
+
+            <div class="modal-body">
+            
+
+                <dl class="mb-3">
+                    <dt>Nom</dt>
+                    <dd>{{selected_data.name}}</dd>
+                </dl>
+
+             
+            </div>
+          </ng-template> 
+
+
+          <ng-template #content let-offcanvas>
+	<div class="offcanvas-header">
+		<h4 class="offcanvas-title" id="offcanvas-basic-title">Visualiser le fichier</h4>
+		<button type="button" class="btn-close" aria-label="Close" (click)="offcanvas.dismiss('Cross click')"></button>
+	</div>
+	<div class="offcanvas-body">
+       <ng-container *ngIf="isBrowser">
+        <ngx-extended-pdf-viewer [src]="pdfSrc" useBrowserLocale="true"></ngx-extended-pdf-viewer>
+        </ng-container>
+
+	</div>
+</ng-template>

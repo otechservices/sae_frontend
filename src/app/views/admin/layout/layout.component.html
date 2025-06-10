@@ -33,7 +33,17 @@
       <mat-nav-list>
         <a mat-list-item routerLink="/admin/dashboard" routerActiveLink="active"><span>Accueil</span></a>
         <a mat-list-item routerLink="/admin/dossiers" routerActiveLink="active"><span>Dossiers</span></a>
-        <a mat-list-item routerLink="/admin/documents" routerActiveLink="active"><span>Documents</span></a>
+        <mat-expansion-panel class=" shadow-none" >
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              Document
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <mat-nav-list>
+            <a mat-list-item routerLink="/admin/documents-lists" routerActiveLink="active"><span>Liste</span></a>
+            <a mat-list-item routerLink="/admin/documents-trees" routerActiveLink="active"><span>Aborescence</span></a>
+          </mat-nav-list>
+        </mat-expansion-panel>
         <a mat-list-item routerLink="/admin/audits" routerActiveLink="active"><span>Audits</span></a>
         <a mat-list-item routerLink="/admin/regle-conservations" routerActiveLink="active"><span>Règle conservations</span></a>
 

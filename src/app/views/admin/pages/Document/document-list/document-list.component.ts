@@ -1,16 +1,309 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component, Inject, PLATFORM_ID, signal, TemplateRef, ViewEncapsulation, WritableSignal } from '@angular/core';
+import { DocumentService } from '../../../../../core/services/document.service';
+import { NgbModal, NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { ToastrService } from 'ngx-toastr';
+import { AppErrorShow } from '../../../../../core/utils/app-error-show';
+import { AppSweetAlert } from '../../../../../core/utils/app-sweet-alert';
+import { LocalStorageService } from '../../../../../core/utils/local-stoarge-service';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NgSelectModule } from '@ng-select/ng-select';
+import { NgxPaginationModule } from 'ngx-pagination';
+import { SampleSearchPipe } from '../../../../../core/pipes/sample-search.pipe';
+import { LoadingComponent } from '../../../../components/loading/loading.component';
+import { NgbDatepickerModule, NgbOffcanvas, OffcanvasDismissReasons } from '@ng-bootstrap/ng-bootstrap';
+import { NgxExtendedPdfViewerModule } from 'ngx-extended-pdf-viewer';
+import { DossierService } from '../../../../../core/services/dossier.service';
+import { StatutComponent } from '../../../../components/statut/statut.component';
 
 @Component({
   selector: 'app-document-list',
   standalone: true,
-  imports: [],
+  imports:[CommonModule,FormsModule,NgbModule,LoadingComponent,SampleSearchPipe,NgSelectModule,NgxPaginationModule,NgxExtendedPdfViewerModule,StatutComponent],
   templateUrl: './document-list.component.html',
-  styleUrl: './document-list.component.css'
+  styleUrl: './document-list.component.css',
+  encapsulation: ViewEncapsulation.None
 })
 export class DocumentListComponent {
 selectedId: number | null = null;
 is_active=null
 buttonsPermission :any|undefined;
+closeResult: WritableSignal<string> = signal('');
+pdfSrc:any=""
+isBrowser:any
+  metadonnees: { cle: string, valeur: string }[] = [
+    { cle: '', valeur: '' }
+  ];
 
+  actionTemplate:any
+  fileInput:any
+  selected_data:any
+  loading:any=false
+  feature:any
+  search_text=""
+  title = 'frontend';
+  data:any[]=[]
+  dossiers:any[]=[]
+  actions:any
+  actions2:any[]=["list","add","show","edit","delete","status"]
+  actionChosen:any
+  tag="admin-documents"
+  pg={
+    pageSize:10,
+    p:0,
+    total:0
+  }
+
+  constructor(
+    @Inject(PLATFORM_ID) private platformId: Object,
+    private cdRef:ChangeDetectorRef,
+    private dossierService:DossierService,
+    private rcService:DocumentService,
+    private toastrService:ToastrService,
+    private modalService:NgbModal,
+    private offcanvasService :NgbOffcanvas,
+    private localService:LocalStorageService
+    ){
+      this.isBrowser = isPlatformBrowser(this.platformId);
+
+  }
+
+  ngOnInit(): void {
+    //this.actions=AppActions
+   this.buttonsPermission = {
+      show:true,
+      add:true,
+      edit:true,
+      delete:true
+    };
+   this.init()
+  }
+
+  init(){
+    this.getAll()
+    this.getDossiers()
+  }
+
+  getDossiers(){
+    this.dossierService.getAll().subscribe((res:any)=>{
+      this.dossiers=res.data?.data
+    },
+    (err:any)=>{
+    AppErrorShow.showError("Gestion des documents",err)
+    })
+  }
+  getAll(){
+    this.rcService.getAll().subscribe((res:any)=>{
+      this.data=res.data?.data
+      this.pg.total=res.data?.total
+      this.modalService.dismissAll()
+      this.selectedId=null
+    },
+    (err:any)=>{
+    AppErrorShow.showError("Gestion des documents",err)
+    })
+  }
+
+  upload(ev:any){
+    this.fileInput=ev.target.files[0]
+    if (this.fileInput) {
+      const fileExtension = this.fileInput.name.split('.').pop()?.toLowerCase();
+      if (fileExtension !== 'pdf') {
+        this.toastrService.error('Seul les fichiers PDF sont autorisés.');
+        this.fileInput = null;
+      } else {
+        this.toastrService.success('Fichier PDF valide.');
+      }
+    }
+  }
+
+  add(content:any){
+    this.modalService.open(content,{size:'lg'});
+  }
+  
+  
+  edit(content:any){
+    if(!this.verifyIfElementChecked()) return ;
+    this.modalService.open(content,{size:'lg'});
+  }
+
+  verifyIfElementChecked(){
+    console.log(this.selected_data)
+    if (this.selected_data==null) {
+      this.toastrService.warning("Aucun élément selectionné");
+      return false;
+    }
+    return true;
+  }
+
+  checked(el:any){
+    this.metadonnees.splice(0, 1);
+    el.metadonnees.forEach((meta:any)=>{
+        this.metadonnees.push({
+          cle: meta.cle,
+          valeur: meta.valeur
+        });        
+      })
+    this.selected_data=el;
+  }
+
+  create(value:any){
+
+     const formData = new FormData();
+    for (const key in value) {
+      if (Object.prototype.hasOwnProperty.call(value, key) && (!key.includes('cle') || !key.includes('valeur')) ) {
+        formData.append(key, value[key]);
+      }
+    }   
+    if (this.fileInput==undefined || this.fileInput==null) {
+      this.toastrService.error("Veuillez choisir un fichier PDF");
+      return;
+    }
+    formData.append('fichier', this.fileInput);
+
+    const metas: Record<string, string>[] = [];
+    this.metadonnees.forEach(meta => {
+      if (meta.cle && meta.valeur) {
+        metas.push({
+          "cle": meta.cle,
+          "valeur": meta.valeur
+        });
+      }
+    });
+
+    formData.append('metadonnees', JSON.stringify(metas));
+
+
+    this.loading=true
+  
+    this.rcService.store(formData).subscribe((res:any)=>{
+      this.toastrService.success(res.message)
+      this.getAll()
+      this.loading=false
+
+  },
+  (err:any)=>{
+    this.loading=false
+    AppErrorShow.showError("Gestion des documents",err)
+
+   
+  })
+  }
+
+  getPage(event:any){
+    this.pg.p=event
+  }
+
+
+  update(value:any){
+
+       const formData = new FormData();
+    for (const key in value) {
+      if (Object.prototype.hasOwnProperty.call(value, key) && (!key.includes('cle') || !key.includes('valeur')) ) {
+        formData.append(key, value[key]);
+      }
+    }   
+    if (this.fileInput!=undefined) {
+    formData.append('fichier', this.fileInput);
+    }
+
+    const metas: Record<string, string>[] = [];
+    this.metadonnees.forEach(meta => {
+      if (meta.cle && meta.valeur) {
+        metas.push({
+          "cle": meta.cle,
+          "valeur": meta.valeur
+        });
+      }
+    });
+
+    formData.append('metadonnees', JSON.stringify(metas));
+    this.loading=true
+
+    this.rcService.update(this.selected_data.id,formData).subscribe((res:any)=>{
+      this.toastrService.success(res.message)
+      this.getAll()
+      this.loading=false
+
+  },
+  (err:any)=>{
+    this.loading=false
+    AppErrorShow.showError("Gestion des documents",err)
+
+  })
+  }
+
+  delete(){
+    let confirmed=AppSweetAlert.confirmBox('info','Suppression','Voulez vous vraiment retirer cet élément?',);
+    confirmed.then((result:any)=>{
+       if (result.isConfirmed) {
+        this.rcService.delete(this.selected_data.id).subscribe((res:any)=>{
+          this.toastrService.success(res.message)
+          this.getAll()
+      },
+      (err:any)=>{
+        AppErrorShow.showError("Gestion des documents",err)
+
+      })
+              }
+            })
+
+}
+    show(content:any){
+    if(!this.verifyIfElementChecked()) return ;
+    this.modalService.open(content,{size:'lg'});
+  }
+
+      setStatus(value:any){
+  
+      this.toastrService.warning("Opération en cours")
+        this.loading=true
+          this.rcService.setStatus(this.selected_data.id,value).subscribe((res:any)=>{
+            this.toastrService.success(res.message)
+            this.loading=false
+            this.getAll()
+        },
+        (err:any)=>{
+          this.loading=false
+          console.log(err)
+            AppSweetAlert.simpleAlert("error","Gestion des utilisateurs",err.error.message)
+        })
+    }
+
+getJson(arr:any){
+  return JSON.parse(arr)
+}
+
+  addMetadonnee() {
+    this.metadonnees.push({ cle: '', valeur: '' });
+  }
+
+  removeMetadonnee(index: number) {
+    this.metadonnees.splice(index, 1);
+  }
+
+
+	open(content: TemplateRef<any>, url:string) {
+    this.pdfSrc=url
+		this.offcanvasService.open(content, { ariaLabelledBy: 'offcanvas-basic-title', panelClass:'details-panel' }).result.then(
+			(result) => {
+				this.closeResult.set(`Closed with: ${result}`);
+			},
+			(reason) => {
+				this.closeResult.set(`Dismissed ${this.getDismissReason(reason)}`);
+			},
+		);
+	}
+
+	private getDismissReason(reason: any): string {
+		switch (reason) {
+			case OffcanvasDismissReasons.ESC:
+				return 'by pressing ESC';
+			case OffcanvasDismissReasons.BACKDROP_CLICK:
+				return 'by clicking on the backdrop';
+			default:
+				return `with: ${reason}`;
+		}
+	}
 
 }

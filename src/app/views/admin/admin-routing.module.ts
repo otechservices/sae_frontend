@@ -3,6 +3,7 @@ import { LayoutComponent } from "./layout/layout.component";
 import { AuditComponent } from "./pages/audit/audit.component";
 import { DashboardComponent } from "./pages/dashboard/dashboard.component";
 import { DocumentListComponent } from "./pages/Document/document-list/document-list.component";
+import { DocumentTreeComponent } from "./pages/Document/document-tree/document-tree.component";
 import { DossierListComponent } from "./pages/Dossier/dossier-list/dossier-list.component";
 import { PermissionComponent } from "./pages/permission/permission.component";
 import { ProfileComponent } from "./pages/profile/profile.component";
@@ -18,7 +19,8 @@ export const AdminRoutes: any = [ // ✅ Doit être un tableau
       children: [
         { path: 'dashboard', component: DashboardComponent },
         { path: 'dossiers', component: DossierListComponent },
-        { path: 'documents', component: DocumentListComponent },
+        { path: 'documents-lists', component: DocumentListComponent },
+        { path: 'documents-trees', component: DocumentTreeComponent },
         { path: 'audits', component: AuditComponent },
         { path: 'regle-conservations', component: RegleConservationComponent },
 

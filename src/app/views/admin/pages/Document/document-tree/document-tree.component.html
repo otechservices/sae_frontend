@@ -1,0 +1,43 @@
+<mat-tree [dataSource]="dataSource" [treeControl]="treeControl" class="tree-container">
+  <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
+    <ng-container *ngIf="node.type=='file'">
+      <mat-icon class="mat-icon-inline">insert_drive_file</mat-icon>
+      <div  (click)="open(content,node.path)" style="cursor: pointer;">{{ node.name }}</div>
+    
+    </ng-container>
+    <ng-container *ngIf="node.type=='folder'">
+            <mat-icon class="mat-icon-inline">folder</mat-icon>
+            {{ node.name }}
+    </ng-container>
+    
+
+  </mat-tree-node>
+
+  <mat-nested-tree-node *matTreeNodeDef="let node; when: hasChild">
+    <div class="mat-tree-node">
+      <button mat-icon-button matTreeNodeToggle [attr.aria-label]="'toggle ' + node.name">
+        <mat-icon class="mat-icon-inline">
+          {{ treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right' }}
+        </mat-icon>
+      </button>
+      <mat-icon class="mat-icon-inline">folder</mat-icon>
+      <div class="p-1 bg-secondary text-white w-100" *ngIf="node.type=='folder'">{{ node.name }}</div>
+    </div>
+    <div [class.hidden]="!treeControl.isExpanded(node)">
+      <ng-container matTreeNodeOutlet></ng-container>
+    </div>
+  </mat-nested-tree-node>
+</mat-tree>
+
+       <ng-template #content let-offcanvas>
+	<div class="offcanvas-header">
+		<h4 class="offcanvas-title" id="offcanvas-basic-title">Visualiser le fichier</h4>
+		<button type="button" class="btn-close" aria-label="Close" (click)="offcanvas.dismiss('Cross click')"></button>
+	</div>
+	<div class="offcanvas-body">
+       <ng-container *ngIf="isBrowser">
+        <ngx-extended-pdf-viewer [src]="pdfSrc" useBrowserLocale="true"></ngx-extended-pdf-viewer>
+        </ng-container>
+
+	</div>
+</ng-template>
