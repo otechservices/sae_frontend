@@ -6,18 +6,20 @@
         <div class="card p-1">
         <div class="d-flex justify-content-between">
             <button *ngIf="buttonsPermission.add" class="btn btn-sm btn-info"  (click)="add(addContent)">Ajouter</button>
-            <div class="align-self-center">
-                <select class="form-control me-2" name=""  id="">
-                    <option value="">Filtrer</option>
-                </select>
-            </div>
-            <div class="">
-                <input type="text" class="input-search" name="search_text" [(ngModel)]="search_text" placeholder="Rechercher..">
+           
+            <div class="align-self-center d-flex">
+                <div class="input-group">
+                    <select class="form-select" id="inputGroupSelect04" aria-label="Example select with button addon">
+                    <option value="">Filtrer Par</option>
+                    </select>
+                    <input type="text" class="form-control" name="search_text" [(ngModel)]="search_text"   (ngModelChange)="onSearchChange()" placeholder="Rechercher..">
+                    <button (click)="resetSearch()" class="btn btn-outline-primary" type="button"><i class="fa fa-rotate-left" aria-hidden="true"></i> </button>
+                </div>
             </div>
         </div>
             <div class="card-body">
 
-                        <p>{{data.length}} élément(s)</p>
+                        <p>{{isPaginate ? pg.total : data.length}} élément(s)</p>
                         <div class="table-responsive">
                         <table class="table" >
                             <thead class="">
@@ -32,11 +34,11 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr *ngFor="let d of data | sampleSearch:search_text | paginate: {
+                                <tr *ngFor="let d of data | paginate: {
                                     id:'ngxP1',
                                     itemsPerPage: pg.pageSize,
                                     currentPage: pg.p,
-                                    totalItems: pg.total } ">
+                                    totalItems: pg.total } | sampleSearch:search_text">
                                  <td class="position-relative" style="z-index: 10;"> 
                                     <div class="form-check mb-2">
                                         <input
@@ -175,7 +177,15 @@
 
                                         </td>
                                 </tr>
-                            
+
+                             <tr *ngIf="search_text !== '' && (data | sampleSearch:search_text).length === 0">
+                                <td colspan="5" class="text-center">
+                                    <p class="text-muted">Recherche avancée en cours...</p>
+                                    <button class="btn btn-outline-secondary btn-sm" (click)="resetSearch()">
+                                        Réinitialiser la recherche
+                                        </button>
+                                </td>
+                            </tr>
                             </tbody>
                         </table>
                         </div>

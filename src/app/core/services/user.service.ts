@@ -8,12 +8,17 @@ import { GlobalName } from '../utils/global-name';
 })
 export class UserService {
 
-  url=ConfigService.toApiUrl("users/");
+  url=ConfigService.toApiUrl("users");
 
   constructor(private http:HttpClient) { }
 
-  getAll(){
-    return this.http.get<any[]>(`${this.url}`,ConfigService.addAction('list'));
+  getAll(isPaginate=false,per_page?:any,page?:any){
+    if (isPaginate) {
+          return this.http.get<any[]>(`${this.url}?per_page=${per_page}&page=${page}`,ConfigService.addAction('list'));
+
+    }else{
+          return this.http.get<any[]>(`${this.url}`,ConfigService.addAction('list'));
+    }
   }
 
   store(ressource:any){
@@ -29,11 +34,11 @@ export class UserService {
   update(id:any,ressource:any){
     //ressource['method']='_patch';
 
-    return this.http.put<any>(`${this.url}${id}/`, ressource,  ConfigService.addAction('edit'));
+    return this.http.put<any>(`${this.url}/${id}`, ressource,  ConfigService.addAction('edit'));
   }
   delete(id:any){
    // ressource['method']='delete';
-    return this.http.delete<any>(`${this.url}${id}`,
+    return this.http.delete<any>(`${this.url}/${id}`,
      ConfigService.addAction('delete'));
   }
 
@@ -43,7 +48,11 @@ export class UserService {
   }
 
   setStatus(id:any,status:any){
-    return this.http.get<any>(`${this.url}${id}/state/${status}`,
+    return this.http.get<any>(`${this.url}/${id}/state/${status}`,
+     ConfigService.addAction('status'));
+  }
+  search(resource:any){
+    return this.http.post<any>(`${this.url}-search`,resource,
      ConfigService.addAction('status'));
   }
 }

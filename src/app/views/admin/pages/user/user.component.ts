@@ -38,6 +38,7 @@ selectedId: number | null = null;
   selectedRoles:any[] =[]
   data:any[] =[]
   dashTags:any[] =AppDashBloc
+  remoteSearchData: any[] = []
   selected_data:any;
   modalOption:any; 
   isDtInitialized:boolean = false
@@ -48,9 +49,10 @@ selectedId: number | null = null;
   user:any
   pg={
     pageSize:10,
-    p:0,
+    p:1,
     total:0
   }
+  isPaginate=true
   tag="admin-users"
   
   constructor(
@@ -101,10 +103,18 @@ selectedId: number | null = null;
 
   getAll(){
     this.selectedId = null;
-    this.userService.getAll().subscribe((res:any)=>{
+    this.userService.getAll(this.isPaginate,this.pg.pageSize,this.pg.p).subscribe((res:any)=>{
+      this.isPaginate=res.isPaginate
+      if (this.isPaginate) {
+        this.data=res.data.data
+        this.pg.p=res.data.current_page
+        this.pg.total=res.data.total
+      }else{
       this.data=res.data
-      this.pg.p=0
+      this.pg.p=1
       this.pg.total=res.data.length
+      }
+     
       this.modalService.dismissAll()
     },
     (err:any)=>{
@@ -236,8 +246,49 @@ AppErrorShow.showError("Gestion des utilisateurs",err)
       })
   }
 
+  onSearchChange() {
+  const localResults = this.data.filter(d => d.name.includes(this.search_text));
+  if (this.search_text.length > 2 && localResults.length === 0) {
+    this.searchRemotely();
+  }
+}
+
+  searchRemotely() {
+  if (!this.search_text || this.search_text.trim().length < 2) return;
+
+  this.loading = true;
+
+  this.userService.search({search:this.search_text}).subscribe({
+    next: (result:any) => {
+      this.remoteSearchData = result.data;
+      this.data = this.remoteSearchData;
+      this.pg.p=1
+      this.pg.total=this.data.length
+      this.loading = false;
+      console.log(this.remoteSearchData);
+    },
+    error: (err:any) => {
+      console.error(err);
+      this.loading = false;
+    }
+  });
+}
+
+resetSearch() {
+  this.search_text = '';
+  this.isPaginate=true;
+  this.pg.p = 1; // reset pagination si utilisée
+  this.getAll(); // méthode pour recharger les données initiales
+}
+
+
   getPage(event:any){
-    this.pg.p=event
+    if (this.isPaginate) {
+      this.pg.p=event
+      this.getAll();
+    } else {
+          this.pg.p=event
+    }
   }
 
 
