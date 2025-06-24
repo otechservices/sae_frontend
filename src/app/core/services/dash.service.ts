@@ -15,6 +15,6 @@ export class DashService {
   
   getDash(){
     return this.http.get<any>(`${this.url}`,
-     ConfigService.addAction('list'));
+     ConfigService.addAction('LISTER'));
   }
 }

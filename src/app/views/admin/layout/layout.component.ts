@@ -40,6 +40,8 @@ export class LayoutComponent {
   user:any
   role:any
   loading:any
+  permissions:any[]=[]
+
 
 
   constructor(
@@ -53,7 +55,12 @@ export class LayoutComponent {
   ngOnInit(): void {
   
      this.user=this.lsService.get(GlobalName.userName)
-    // this.role=this.user.roles[0].name
+      this.role=this.user.roles[0].name
+          this.permissions=this.user.roles[0]?.permissions;
+
+          console.log(this.user);
+
+
 }
 
 toggleMenu() {
@@ -96,5 +103,19 @@ toggleMenu() {
       }*/
   
     }
+
+
+  canShow(tags:any){
+    let status=false;
+    tags.forEach((tg:any) => {
+     let check= this.permissions.find((el:any)=> el.name == `LISTER ${tg}`)
+     if(check){
+      status=true;
+     }
+    });
+    return status
+  }
+
+
 
 }

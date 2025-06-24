@@ -1,0 +1,125 @@
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { ChangeDetectorRef, Component, Inject, PLATFORM_ID, TemplateRef } from '@angular/core';
+import { NgbModal, NgbModule, NgbOffcanvas } from '@ng-bootstrap/ng-bootstrap';
+import { ToastrService } from 'ngx-toastr';
+import { DocumentService } from '../../../../core/services/document.service';
+import { DossierService } from '../../../../core/services/dossier.service';
+import { LocalStorageService } from '../../../../core/utils/local-stoarge-service';
+import { AppErrorShow } from '../../../../core/utils/app-error-show';
+import { FormsModule } from '@angular/forms';
+import { NgSelectModule } from '@ng-select/ng-select';
+import { NgxExtendedPdfViewerModule } from 'ngx-extended-pdf-viewer';
+import { NgxPaginationModule } from 'ngx-pagination';
+import { SampleSearchPipe } from '../../../../core/pipes/sample-search.pipe';
+import { LoadingComponent } from '../../../components/loading/loading.component';
+import { StatutComponent } from '../../../components/statut/statut.component';
+
+@Component({
+  selector: 'app-consultation',
+  standalone: true,
+  imports:[CommonModule,FormsModule,NgbModule,LoadingComponent,SampleSearchPipe,NgSelectModule,NgxPaginationModule,NgxExtendedPdfViewerModule,StatutComponent],
+  templateUrl: './consultation.component.html',
+  styleUrl: './consultation.component.css'
+})
+export class ConsultationComponent {
+selectedId: number | null = null;
+is_active=null
+buttonsPermission :any|undefined;
+pdfSrc:any=""
+search_text:any=""
+isBrowser:any
+dossiers:any[]=[]
+data:any[]=[]
+selected_data:any
+loading:any=false
+ tag="admin-consultation"
+  pg={
+    pageSize:10,
+    p:1,
+    total:0
+  }
+
+
+
+      constructor(
+        @Inject(PLATFORM_ID) private platformId: Object,
+        private cdRef:ChangeDetectorRef,
+        private dossierService:DossierService,
+        private rcService:DocumentService,
+        private toastrService:ToastrService,
+        private modalService:NgbModal,
+        private offcanvasService :NgbOffcanvas,
+        private localService:LocalStorageService
+        ){
+          this.isBrowser = isPlatformBrowser(this.platformId);
+
+      }
+
+    ngOnInit(): void {
+      //this.actions=AppActions
+    this.buttonsPermission = {
+        show:true,
+        add:true,
+        edit:true,
+        delete:true
+      };
+    this.init()
+    }
+
+
+     init(){
+        this.getDossiers()
+      }
+    
+      getDossiers(){
+        this.dossierService.getAll().subscribe((res:any)=>{
+          this.dossiers=res.data?.data
+        },
+        (err:any)=>{
+        AppErrorShow.showError("Gestion des documents",err)
+        })
+      }
+      search(value:any){
+        this.loading=true
+        this.rcService.search(value,this.pg.pageSize,this.pg.p).subscribe((res:any)=>{
+          this.loading=false
+          this.data=res.data?.data
+          this.pg.total=res.data?.total
+          this.modalService.dismissAll()
+          this.selectedId=null
+        },
+        (err:any)=>{
+         this.loading=false
+        AppErrorShow.showError("Gestion des documents",err)
+        })
+      }
+
+
+       verifyIfElementChecked(){
+        if (this.selected_data==null) {
+          this.toastrService.warning("Aucun élément selectionné");
+          return false;
+        }
+        return true;
+      }
+
+         show(content:any){
+          if(!this.verifyIfElementChecked()) return ;
+          this.modalService.open(content,{size:'lg'});
+        }
+
+
+        checked(el:any){
+          this.selected_data=el;
+        }
+
+          open(content: TemplateRef<any>, url:string) {
+            this.pdfSrc=url
+            this.offcanvasService.open(content, { ariaLabelledBy: 'offcanvas-basic-title', panelClass:'details-panel' })
+          }
+        
+   getPage(event:any){
+      this.pg.p=event
+    }
+  
+}

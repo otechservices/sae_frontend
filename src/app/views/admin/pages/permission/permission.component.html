@@ -169,8 +169,8 @@
                 <div class="row mb-3">
                     <div class=" form-goup col-12 mb-3">
                         <label for="">Fonctionnalité du système <span class="text-danger ml-2">(*)</span></label>
-                        <ng-select name="feature_id" ngModel required>
-                          <ng-option *ngFor="let f of features" [value]="f.id">{{f.name}} | {{f.space}}</ng-option>
+                        <ng-select name="feature" ngModel required>
+                          <ng-option *ngFor="let f of features" [value]="f">{{f}}</ng-option>
                         </ng-select>
                     </div> 
                     <div class=" form-goup col-12 mb-3">
@@ -198,13 +198,13 @@
                 <div class="row mb-3">
                   <div class=" form-goup col-12 mb-3">
                       <label for="">Fonctionnalité du système <span class="text-danger ml-2">(*)</span></label>
-                      <ng-select name="feature_id" [(ngModel)]="selected_data.feature_id">
-                        <ng-option *ngFor="let f of features" [value]="f.id">{{f.name}} | {{f.space}}</ng-option>
+                      <ng-select name="feature" [(ngModel)]="selected_data.feature">
+                        <ng-option *ngFor="let f of features" [value]="f">{{f}}</ng-option>
                       </ng-select>
                   </div> 
                   <div class=" form-goup col-12 mb-3">
                     <label for="">Action <span class="text-danger ml-2">(*)</span></label>
-                    <ng-select name="action" [(ngModel)]="selected_data.action">
+                    <ng-select name="actions" [(ngModel)]="actions2" [multiple]="true" required>
                       <ng-option *ngFor="let a of actions" [value]="a">{{a}}</ng-option>
                     </ng-select>
                 </div> 

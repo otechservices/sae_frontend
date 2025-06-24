@@ -43,8 +43,8 @@ export class LoginComponent implements OnInit {
       this.lsService.set(GlobalName.features,res.data?.features);
      this.authService.me().subscribe((res:any)=>{
       this.loading=false
-      this.lsService.set(GlobalName.userName,res.data);
-    //  this.lsService.set(GlobalName.features,res.data?.features);
+      this.lsService.set(GlobalName.userName,res.data?.user);
+       this.lsService.set(GlobalName.features,res.data?.features);
      // this.router.navigate(['/admin/dashboard'])
      let url=AppRedirect.redirectLogin(this.lsService)
 

@@ -66,7 +66,7 @@ export class AuthService {
 
   
   update(ressource:any){
-    return this.http.post<any>(`${this.url2}api/update-profile`, ressource,ConfigService.addAction('edit'));
+    return this.http.post<any>(`${this.url2}api/update-profile`, ressource,ConfigService.addAction('MODIFIER'));
   }
 
   recoverPassword(token:any,ressource:any){
@@ -81,7 +81,7 @@ export class AuthService {
 
   changePassword(ressource:any){
 
-    return this.http.post<any>(`${this.url2}api/change-password`, ressource,ConfigService.addAction('edit'));
+    return this.http.post<any>(`${this.url2}api/change-password`, ressource,ConfigService.addAction('MODIFIER'));
     }
     changeFirstPassword(ressource:any){
 
@@ -91,11 +91,11 @@ export class AuthService {
 
     saveDB(){
 
-      return this.http.get<any>(`${this.url2}api/save-db`,ConfigService.addAction('add'));
+      return this.http.get<any>(`${this.url2}api/save-db`,ConfigService.addAction('CREER'));
       }
 
       getBackups(){
 
-        return this.http.get<any>(`${this.url2}api/backups`,ConfigService.addAction('list'));
+        return this.http.get<any>(`${this.url2}api/backups`,ConfigService.addAction('LISTER'));
         }
 }

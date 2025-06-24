@@ -1,0 +1,177 @@
+
+<div class="card mb-3">
+    <form #addForm="ngForm" (ngSubmit)="search(addForm.value)">
+        <div class="card-body">
+            <div class="row no-gutters">
+                <div class="col-12 col-md-11">
+
+                    <div class="row">
+                        <div class="col-12 col-md-4 form-group">
+                                <label for="">Contenu</label>
+                                <input type="text" name="search_text" ngModel class="form-control">
+                        </div>
+                        <div class="col-12 col-md-4 form-group">
+                                <label for="">Date de création</label>
+                                <input type="date" name="date_depot" ngModel class="form-control">
+                        </div>
+                        <div class="col-12 col-md-4 form-group">
+                                <label for="">Date de validation</label>
+                                <input type="date" name="date_validation" ngModel class="form-control">
+                        </div>
+
+                        <div class="col-12 col-md-4 form-group">
+                        <label for="">Dossier</label>
+                        <ng-select name="dossier_id" ngModel  [items]="dossiers" bindLabel="nom" bindValue="id" required>
+                        </ng-select>
+                    </div>
+                    </div>
+
+                </div>
+                <div class="col-12 col-md-1">
+                    <div class="h-100">
+                    <button class="btn btn-primary btn-sm"  [disabled]="addForm.invalid || loading">Rechercher un document <app-loading [isVisible]="loading"></app-loading></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+
+<div class="card">
+     <div class="card-body">
+           
+            <p>{{data?.length}} élément(s)</p>
+            <div class="table-responsive">
+            <table class="table" >
+                <thead class="">
+                    <tr>
+                        <th style="width: 10px;">#</th>
+                        <th>Titre</th>
+                        <th>Métadonnées</th>
+                        <th>Dossier</th>
+                        <th>Date dépôt</th>
+                        <th>Date validation</th>
+                        <th>Déposé par</th>
+                        <th>Validé par</th>
+                        <th>Statut</th>
+                        <th>Fichier</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let d of data | sampleSearch:search_text  | paginate: {
+                    id:'ngxP1',
+                    itemsPerPage: pg.pageSize,
+                    currentPage: pg.p,
+                    totalItems: pg.total } ">
+                       <td class="position-relative" style="z-index: 10;"> 
+                                    <div class="form-check mb-2">
+                                        <input
+                                        (click)="checked(d)"
+                                        class="form-check-input"
+                                        type="radio"
+                                        name="selectedDoc"
+                                        [value]="d.id"
+                                        [(ngModel)]="selectedId"
+                                        id="radio-{{ d.id }}"
+                                        />
+                                    </div>
+
+                                    <div *ngIf="selectedId === d.id" class="overlay-panel-right">
+                                   
+
+                                        <button
+                                        
+                                        *ngIf="buttonsPermission.add"
+                                        (click)="show(showContent)"
+                                        type="button"
+                                        class="btn btn-outline-primary btn-sm btn-label waves-effect waves-light mb-1 me-3"
+                                        data-bs-toggle="tooltip"
+                                        data-bs-placement="top"
+                                        title="Consulter"
+                                        [disabled]="loading"
+                                        >
+                                        <i class="bi bi-eye"></i>
+                                        </button>
+
+                                        <button
+                                        type="button"
+                                        class="btn-close float-end"
+                                        (click)="selectedId = null"
+                                        data-bs-toggle="tooltip"
+                                        data-bs-placement="top"
+                                        title="Fermer"
+                                        ></button>
+                                    </div>
+                                    </td>
+                        <td>{{d.titre}}</td>
+                        <td>
+                            <ul>
+                                <li *ngFor="let m of d.metadonnees">{{m.cle}}</li>
+                            </ul>
+                        </td>
+                        <td>{{d.dossier?.nom}}</td>
+                        <td>{{d.date_depot | date:"dd-MM-yyyy HH:mm:ss"}}</td>
+                        <td>{{d.date_validation | date:"dd-MM-yyyy HH:mm:ss"}}</td>
+                        <td>{{d.utilisateur?.lastname}} {{d.utilisateur?.firstname}}</td>
+                        <td>{{d.validateur?.lastname}} {{d.validateur?.firstname}}</td>
+                        <td>
+                          <app-statut [status]="d.statut"></app-statut>
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-primary rounded" (click)="open(content, d.fichier_path)">Lire le ficher</button>
+                        </td>
+                    </tr>
+                
+                </tbody>
+            </table>
+            </div>
+              <pagination-controls 
+            id="ngxP1"
+            (pageChange)="getPage($event)"
+          [maxSize]="9"
+          [directionLinks]="true"
+          [autoHide]="true"
+          [responsive]="true"
+          [previousLabel]="'Précédent'"
+          [nextLabel]="'Suivant'"
+          [screenReaderPaginationLabel]="'Pagination'"
+          [screenReaderPageLabel]="'page'"
+          [screenReaderCurrentLabel]="'Vous êtes sur la page'">
+         </pagination-controls>
+          </div>
+</div>
+
+
+
+          <ng-template  #showContent let-c="close" let-d="dismiss">
+            <div class="modal-header bg-primary text-white text-center">
+                <h4 class="modal-title">Détails</h4>
+                <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
+              </div>
+
+            <div class="modal-body">
+            
+
+                <dl class="mb-3">
+                    <dt>Nom</dt>
+                    <dd>{{selected_data.name}}</dd>
+                </dl>
+
+             
+            </div>
+          </ng-template> 
+
+
+<ng-template #content let-offcanvas>
+	<div class="offcanvas-header">
+		<h4 class="offcanvas-title" id="offcanvas-basic-title">Visualiser le fichier</h4>
+		<button type="button" class="btn-close" aria-label="Close" (click)="offcanvas.dismiss('Cross click')"></button>
+	</div>
+	<div class="offcanvas-body">
+       <ng-container *ngIf="isBrowser">
+        <ngx-extended-pdf-viewer [src]="pdfSrc" useBrowserLocale="true"></ngx-extended-pdf-viewer>
+        </ng-container>
+
+	</div>
+</ng-template>

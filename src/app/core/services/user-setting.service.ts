@@ -12,35 +12,35 @@ export class UserSettingService {
   constructor(private http:HttpClient) { }
 
     getAll(){
-    return this.http.get<any[]>(`${this.url}`,ConfigService.addAction('list'));
+    return this.http.get<any[]>(`${this.url}`,ConfigService.addAction('LISTER'));
   }
  
   getByState(state:any){
-    return this.http.get<any[]>(`${ConfigService.toApiUrl("user-settings-by-state")}/${state}`,ConfigService.addAction('list'));
+    return this.http.get<any[]>(`${ConfigService.toApiUrl("user-settings-by-state")}/${state}`,ConfigService.addAction('LISTER'));
   }
 
   store(ressource:any){
     return this.http.post<any>(`${this.url}`, ressource,
-     ConfigService.addAction('add'));
+     ConfigService.addAction('CREER'));
   }
 
   update(id:any,ressource:any){
     ressource['_method']='patch';
     //ressource.append('_method','patch');
 
-    return this.http.post<any>(`${this.url}${id}`, ressource,  ConfigService.addAction('edit'));
+    return this.http.post<any>(`${this.url}${id}`, ressource,  ConfigService.addAction('MODIFIER'));
   }
   delete(id:any){
     return this.http.delete<any>(`${this.url}${id}`,
-     ConfigService.addAction('delete'));
+     ConfigService.addAction('SUPPRIMER'));
   }
 
   get(id:any){
     return this.http.get<any>(`${this.url}${id}`,
-     ConfigService.addAction('show'));
+     ConfigService.addAction('RECUPERER'));
   }
 
   setState(id:any,state:any){
-    return this.http.get<any[]>(`${ConfigService.toApiUrl("user-settings-set-state")}/${id}/state/${state}`,ConfigService.addAction('status'));
+    return this.http.get<any[]>(`${ConfigService.toApiUrl("user-settings-set-state")}/${id}/state/${state}`,ConfigService.addAction('CHANGER_STATUT'));
   }
 }

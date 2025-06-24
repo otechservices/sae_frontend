@@ -195,10 +195,27 @@
                         <label for="">Titre</label>
                         <input type="text" name="titre" ngModel class="form-control" required>
                       </div>
+                         <div class="form-group mb-3">
+                        <label for="">Description</label>
+                        <input type="text" name="description" ngModel class="form-control" required>
+                      </div>
                     <div class="form-group mb-3">
                         <label for="">Dossier</label>
                         <ng-select name="dossier_id" ngModel  [items]="dossiers" bindLabel="nom" bindValue="id" required>
                         </ng-select>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="">Type emplacement</label>
+                        <select name="type_emplacement" ngModel class="form-control" id="">
+                          <option value="Chrono">Chrono</option>
+                          <option value="Carton">Carton</option>
+                          <option value="Armoire">Armoire</option>
+                          <option value="Autre">Autre</option>
+                        </select>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="">Emplacement</label>
+                        <input type="text" name="emplacement" ngModel class="form-control">
                     </div>
 
                     <div class="form-group mb-3">
@@ -240,6 +257,11 @@
                                   <div class="form-group mb-3">
                         <label for="">Titre</label>
                         <input type="text" name="titre" [(ngModel)]="selected_data.titre" class="form-control" required>
+                      </div>
+
+                      <div class="form-group mb-3">
+                        <label for="">Description</label>
+                        <input type="text" name="description" [(ngModel)]="selected_data.description" class="form-control" required>
                       </div>
                     <div class="form-group mb-3">
                         <label for="">Dossier</label>

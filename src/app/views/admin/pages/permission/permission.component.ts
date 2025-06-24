@@ -12,6 +12,7 @@ import { AppFeatures } from '../../../../core/utils/app-features';
 import { AppSweetAlert } from '../../../../core/utils/app-sweet-alert';
 import { LocalStorageService } from '../../../../core/utils/local-stoarge-service';
 import { LoadingComponent } from '../../../components/loading/loading.component';
+import { GlobalName } from '../../../../core/utils/global-name';
 @Component({
   selector: 'app-permission',
   templateUrl: './permission.component.html',
@@ -36,7 +37,7 @@ export class PermissionComponent implements OnInit {
   data:any[]=[]
   features:any[]=[]
   actions:any
-  actions2:any[]=["list","add","show","edit","delete","status"]
+  actions2:any[]=["LISTER","RECUPERER","RECUPERER LISTE","CREER","MODIFIER","SUPPRIMER","CHANGER_STATUT"]
   actionChosen:any
   tag="admin-permissions"
   pg={
@@ -56,8 +57,8 @@ export class PermissionComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.features=AppFeatures
-    //this.actions=AppActions
+    this.features=this.localService.get(GlobalName.features)?.features;
+    this.actions=this.localService.get(GlobalName.features)?.actions
    this.buttonsPermission = {
       show:true,
       add:true,
@@ -90,15 +91,13 @@ export class PermissionComponent implements OnInit {
   
   edit(content:any){
     if(!this.verifyIfElementChecked()) return ;
-    this.feature=JSON.parse(this.selected_data.menu)
-    let myActions=JSON.parse(this.selected_data.actions)
-    this.actionChosen=this.actions
-    for (const key in myActions) {
-      if (Object.prototype.hasOwnProperty.call(myActions, key)) {
-        this.actionChosen[key]=true;
-      }
-    }
-    console.log(this.actionChosen)
+    // let myActions=JSON.parse(this.selected_data.actions)
+    // this.actionChosen=this.actions
+    // for (const key in myActions) {
+    //   if (Object.prototype.hasOwnProperty.call(myActions, key)) {
+    //     this.actionChosen[key]=true;
+    //   }
+    // }
     this.modalService.open(content,{size:'lg'});
   }
 

@@ -14,45 +14,45 @@ export class UserService {
 
   getAll(isPaginate=false,per_page?:any,page?:any){
     if (isPaginate) {
-          return this.http.get<any[]>(`${this.url}?per_page=${per_page}&page=${page}`,ConfigService.addAction('list'));
+          return this.http.get<any[]>(`${this.url}?per_page=${per_page}&page=${page}`,ConfigService.addAction('LISTER'));
 
     }else{
-          return this.http.get<any[]>(`${this.url}`,ConfigService.addAction('list'));
+          return this.http.get<any[]>(`${this.url}`,ConfigService.addAction('LISTER'));
     }
   }
 
   store(ressource:any){
     return this.http.post<any>(`${this.url}`, ressource,
-     ConfigService.addAction('list'));
+     ConfigService.addAction('LISTER'));
   }
   
   resetPassword(ressource:any){
     return this.http.post<any>(`${ConfigService.toApiUrl("reset-password/")}`, ressource,
-     ConfigService.addAction('status'));
+     ConfigService.addAction('CHANGER_STATUT'));
   }
 
   update(id:any,ressource:any){
     //ressource['method']='_patch';
 
-    return this.http.put<any>(`${this.url}/${id}`, ressource,  ConfigService.addAction('edit'));
+    return this.http.put<any>(`${this.url}/${id}`, ressource,  ConfigService.addAction('MODIFIER'));
   }
   delete(id:any){
-   // ressource['method']='delete';
+   // ressource['method']='SUPPRIMER';
     return this.http.delete<any>(`${this.url}/${id}`,
-     ConfigService.addAction('delete'));
+     ConfigService.addAction('SUPPRIMER'));
   }
 
   get(id:any){
     return this.http.get<any>(`${this.url}`,
-     ConfigService.addAction('show'));
+     ConfigService.addAction('RECUPERER'));
   }
 
   setStatus(id:any,status:any){
     return this.http.get<any>(`${this.url}/${id}/state/${status}`,
-     ConfigService.addAction('status'));
+     ConfigService.addAction('CHANGER_STATUT'));
   }
   search(resource:any){
     return this.http.post<any>(`${this.url}-search`,resource,
-     ConfigService.addAction('status'));
+     ConfigService.addAction('CHANGER_STATUT'));
   }
 }

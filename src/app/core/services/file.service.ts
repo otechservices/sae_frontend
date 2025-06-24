@@ -13,10 +13,10 @@ export class FileService {
   
   get(ressource:any){
     return this.http.post<any>(`${ConfigService.toApiUrl("get-file")}`, ressource,
-     ConfigService.addAction('list'));
+     ConfigService.addAction('LISTER'));
   }
   get2(ressource:any){
     return this.http.post<any>(`${ConfigService.toApiUrl("get-file2")}`, ressource,
-     ConfigService.addAction('list'));
+     ConfigService.addAction('LISTER'));
   }
 }

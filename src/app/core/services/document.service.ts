@@ -16,31 +16,34 @@ url = ConfigService.toApiUrl('documents');
   }
 
   store(ressource: object) {
-    return this.http.post(this.url, ressource,ConfigService.addAction('add'));
+    return this.http.post(this.url, ressource,ConfigService.addAction('CREER'));
+  }
+  search(ressource: any, pageSize:any,page:any) {
+    return this.http.post(`${this.url}-search?per_page=${pageSize}&page=${page}`, ressource,ConfigService.addAction('CREER'));
   }
 
   getDocumentTree() {
-    return this.http.get(this.url+'-tree',ConfigService.addAction('add'));
+    return this.http.get(this.url+'-tree',ConfigService.addAction('CREER'));
   }
 
   copyStore(ressource: object) {
-    return this.http.post(this.url+'-copy', ressource,ConfigService.addAction('add'));
+    return this.http.post(this.url+'-copy', ressource,ConfigService.addAction('CREER'));
   }
   show(id: number) {
-    return this.http.get(`${this.url}/${id}`, ConfigService.addAction('show'));
+    return this.http.get(`${this.url}/${id}`, ConfigService.addAction('RECUPERER'));
   }
   update( id: number,ressource: any) {
     ressource.append('_method', 'patch');
-    return this.http.post(`${this.url}/${id}`, ressource, ConfigService.addAction('edit'));
+    return this.http.post(`${this.url}/${id}`, ressource, ConfigService.addAction('MODIFIER'));
   }
   delete(id: number) {
-    return this.http.delete(`${this.url}/${id}`, ConfigService.addAction('delete'));
+    return this.http.delete(`${this.url}/${id}`, ConfigService.addAction('SUPPRIMER'));
   }
   state(id: number) {
-    return this.http.get(`${this.url}/${id}/status`, ConfigService.addAction('status'));
+    return this.http.get(`${this.url}/${id}/status`, ConfigService.addAction('CHANGER_STATUT'));
   }
   setStatus(id:any,status:any){
       return this.http.get<any>(`${this.url}${id}/state/${status}`,
-       ConfigService.addAction('status'));
+       ConfigService.addAction('CHANGER_STATUT'));
     }
 }

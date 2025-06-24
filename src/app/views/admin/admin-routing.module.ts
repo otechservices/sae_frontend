@@ -1,6 +1,7 @@
 import { AuthGuard } from "../../core/guards/auth.guard";
 import { LayoutComponent } from "./layout/layout.component";
 import { AuditComponent } from "./pages/audit/audit.component";
+import { ConsultationComponent } from "./pages/consultation/consultation.component";
 import { DashboardComponent } from "./pages/dashboard/dashboard.component";
 import { DocumentListComponent } from "./pages/Document/document-list/document-list.component";
 import { DocumentTreeComponent } from "./pages/Document/document-tree/document-tree.component";
@@ -23,6 +24,7 @@ export const AdminRoutes: any = [ // ✅ Doit être un tableau
         { path: 'documents-trees', component: DocumentTreeComponent },
         { path: 'audits', component: AuditComponent },
         { path: 'regle-conservations', component: RegleConservationComponent },
+        { path: 'consultations', component: ConsultationComponent },
 
         { path: 'users', component: UserComponent },
         { path: 'roles', component: RoleComponent },
