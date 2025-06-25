@@ -1,4 +1,6 @@
 import { AuthGuard } from "../../core/guards/auth.guard";
+import { PermissionCheckGuard } from "../../core/guards/permission-check.guard";
+import { UnauthorizedComponent } from "../unauthorized/unauthorized.component";
 import { LayoutComponent } from "./layout/layout.component";
 import { AuditComponent } from "./pages/audit/audit.component";
 import { ConsultationComponent } from "./pages/consultation/consultation.component";
@@ -16,7 +18,7 @@ export const AdminRoutes: any = [ // ✅ Doit être un tableau
     {
       path: 'admin',
       component: LayoutComponent,
-      canActivate:[AuthGuard],
+      canActivate:[AuthGuard,PermissionCheckGuard],
       children: [
         { path: 'dashboard', component: DashboardComponent },
         { path: 'dossiers', component: DossierListComponent },
@@ -31,6 +33,9 @@ export const AdminRoutes: any = [ // ✅ Doit être un tableau
         { path: 'permissions', component: PermissionComponent },
         { path: 'profils', component: ProfileComponent },
 
+
+            {path: 'unauthorized', component: UnauthorizedComponent},
+        
       ]
     }
   ]

@@ -56,7 +56,7 @@
       
       <mat-nav-list *ngIf="role != 'Super Admin'">
         <a *ngIf="canShow(['TABLEAU DE BORD'])" mat-list-item routerLink="/admin/dashboard" routerActiveLink="active"><span>Accueil</span></a>
-        <a *ngIf="canShow(['CONSULTATION'])" mat-list-item routerLink="/admin/consultations" routerActiveLink="active"><span>Consultation</span></a>
+        <a *ngIf="canShow(['DOCUMENT'],'RECHERCHER')" mat-list-item routerLink="/admin/consultations" routerActiveLink="active"><span>Consultation</span></a>
         <a *ngIf="canShow(['DOSSIER'])" mat-list-item routerLink="/admin/dossiers" routerActiveLink="active"><span>Dossiers</span></a>
         <mat-expansion-panel *ngIf="canShow(['DOCUMENT'])" class=" shadow-none" >
           <mat-expansion-panel-header>

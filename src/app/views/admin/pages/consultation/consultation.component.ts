@@ -24,6 +24,7 @@ import { StatutComponent } from '../../../components/statut/statut.component';
 export class ConsultationComponent {
 selectedId: number | null = null;
 is_active=null
+searchTerm=null
 buttonsPermission :any|undefined;
 pdfSrc:any=""
 search_text:any=""
@@ -76,11 +77,13 @@ loading:any=false
           this.dossiers=res.data?.data
         },
         (err:any)=>{
-        AppErrorShow.showError("Gestion des documents",err)
+        this.toastrService.error(err.error?.message,'Dossier')
+        //AppErrorShow.showError("Gestion des documents",err)
         })
       }
       search(value:any){
         this.loading=true
+        this.searchTerm=value
         this.rcService.search(value,this.pg.pageSize,this.pg.p).subscribe((res:any)=>{
           this.loading=false
           this.data=res.data?.data
@@ -120,6 +123,7 @@ loading:any=false
         
    getPage(event:any){
       this.pg.p=event
+      this.search(this.searchTerm)
     }
   
 }

@@ -105,10 +105,10 @@ toggleMenu() {
     }
 
 
-  canShow(tags:any){
+  canShow(tags:any,action='LISTER'){
     let status=false;
     tags.forEach((tg:any) => {
-     let check= this.permissions.find((el:any)=> el.name == `LISTER ${tg}`)
+     let check= this.permissions.find((el:any)=> el.name == `${action} ${tg}`)
      if(check){
       status=true;
      }

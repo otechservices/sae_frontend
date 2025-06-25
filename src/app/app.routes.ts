@@ -12,6 +12,7 @@ import { UserSettingComponent } from './views/auth/user-setting/user-setting.com
 import { NotFoundComponent } from './views/not-found-component/not-found-component.component';
 import { LayoutComponent } from './views/auth/layout/layout.component';
 import { PublicRoutes } from './views/public/public-routing.module';
+import { UnauthorizedComponent } from './views/unauthorized/unauthorized.component';
 
 export const routes: Routes = [
     {path: '', redirectTo: '/login',pathMatch:'full'},
