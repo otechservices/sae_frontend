@@ -57,7 +57,6 @@
       <mat-nav-list *ngIf="role != 'Super Admin'">
         <a *ngIf="canShow(['TABLEAU DE BORD'])" mat-list-item routerLink="/admin/dashboard" routerActiveLink="active"><span>Accueil</span></a>
         <a *ngIf="canShow(['DOCUMENT'],'RECHERCHER')" mat-list-item routerLink="/admin/consultations" routerActiveLink="active"><span>Consultation</span></a>
-        <a *ngIf="canShow(['DOSSIER'])" mat-list-item routerLink="/admin/dossiers" routerActiveLink="active"><span>Dossiers</span></a>
         <mat-expansion-panel *ngIf="canShow(['DOCUMENT'])" class=" shadow-none" >
           <mat-expansion-panel-header>
             <mat-panel-title>
@@ -69,8 +68,11 @@
             <a *ngIf="canShow(['DOCUMENT'])" mat-list-item routerLink="/admin/documents-trees" routerActiveLink="active"><span>Aborescence</span></a>
           </mat-nav-list>
         </mat-expansion-panel>
+        <a *ngIf="canShow(['SERIE'])" mat-list-item routerLink="/admin/series" routerActiveLink="active"><span>Série</span></a>
+        <a *ngIf="canShow(['SOUS SERIE'])" mat-list-item routerLink="/admin/sous-series" routerActiveLink="active"><span>Sous Série</span></a>
+        <a *ngIf="canShow(['DOSSIER'])" mat-list-item routerLink="/admin/dossiers" routerActiveLink="active"><span>Dossiers</span></a>
+        <a *ngIf="canShow(['REGLE CONSERVATION'])" mat-list-item routerLink="/admin/regle-conservations" routerActiveLink="active"><span>Règle conservations</span></a>
         <a *ngIf="canShow(['AUDIT'])" mat-list-item routerLink="/admin/audits" routerActiveLink="active"><span>Audits</span></a>
-        <a *ngIf="canShow(['REGLE DE CONSERVATION'])" mat-list-item routerLink="/admin/regle-conservations" routerActiveLink="active"><span>Règle conservations</span></a>
 
         <mat-divider class="my-1"></mat-divider>
           <mat-expansion-panel *ngIf="canShow(['UTILISATEUR','ROLE','PERMISSION','PROFIL'])" class=" shadow-none" >

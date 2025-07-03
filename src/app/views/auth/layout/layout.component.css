@@ -1,4 +1,16 @@
 .main{
-    background-color: #c1f0ec;
+    background-color: #fff;
     
 }
+
+
+.main-bg{
+    /* background-color: #f2f5f9; 
+    height: 100vh;*/
+    background-image: url('../../../../assets/bg.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    height: 100vh;
+}
+

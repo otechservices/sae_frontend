@@ -12,6 +12,7 @@ import { NgxPaginationModule } from 'ngx-pagination';
 import { SampleSearchPipe } from '../../../../../core/pipes/sample-search.pipe';
 import { LoadingComponent } from '../../../../components/loading/loading.component';
 import { RegleConservationService } from '../../../../../core/services/regle-conservation.service';
+import { SerieService } from '../../../../../core/services/serie.service';
 
 @Component({
   selector: 'app-dossier-list',
@@ -34,19 +35,22 @@ buttonsPermission :any|undefined;
   data:any[]=[]
   dossiers:any[]=[]
   regles:any[]=[]
+  series:any[]=[]
+  sous_series:any[]=[]
   actions:any
   actions2:any[]=["list","add","show","edit","delete","status"]
   actionChosen:any
   tag="admin-permissions"
   pg={
     pageSize:10,
-    p:0,
+    p:1,
     total:0
   }
 
   constructor(
     private cdRef:ChangeDetectorRef,
     private rcService:DossierService,
+    private serieService:SerieService,
     private rgService:RegleConservationService,
     private toastrService:ToastrService,
     private modalService:NgbModal,
@@ -69,6 +73,7 @@ buttonsPermission :any|undefined;
   init(){
     this.getAll()
     this.getRC()
+    this.getSeries()
   }
 
     getRC(){
@@ -94,13 +99,35 @@ buttonsPermission :any|undefined;
     })
   }
 
+    getSeries(){
+      this.serieService.getAll().subscribe((res:any)=>{
+        this.series=res.data
+      },
+      (err:any)=>{
+      AppErrorShow.showError("Gestion des règles de conservations",err)
+      })
+    }
+
+    getSousSeries(id:any){
+      this.sous_series=this.series.find((el:any)=>el.id==id)?.sous_series
+    }
+  
+    getDossiers(id:any){
+      this.dossiers=this.sous_series.find((el:any)=>el.id==id)?.dossiers
+    }
+  
+
   add(content:any){
+    this.sous_series=[]
+    this.dossiers=[]
     this.modalService.open(content,{size:'lg'});
   }
   
   
   edit(content:any){
     if(!this.verifyIfElementChecked()) return ;
+    this.sous_series=[]
+    this.dossiers=[]
     this.modalService.open(content,{size:'lg'});
   }
 
@@ -193,9 +220,6 @@ buttonsPermission :any|undefined;
         })
     }
 
-getJson(arr:any){
-  return JSON.parse(arr)
-}
 
 
 }

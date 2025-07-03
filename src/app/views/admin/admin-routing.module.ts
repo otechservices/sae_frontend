@@ -12,6 +12,8 @@ import { PermissionComponent } from "./pages/permission/permission.component";
 import { ProfileComponent } from "./pages/profile/profile.component";
 import { RegleConservationComponent } from "./pages/regle-conservation/regle-conservation.component";
 import { RoleComponent } from "./pages/role/role.component";
+import { SerieComponent } from "./pages/serie/serie.component";
+import { SousSerieComponent } from "./pages/sous-serie/sous-serie.component";
 import { UserComponent } from "./pages/user/user.component";
 
 export const AdminRoutes: any = [ // ✅ Doit être un tableau
@@ -25,6 +27,8 @@ export const AdminRoutes: any = [ // ✅ Doit être un tableau
         { path: 'documents-lists', component: DocumentListComponent },
         { path: 'documents-trees', component: DocumentTreeComponent },
         { path: 'audits', component: AuditComponent },
+        { path: 'series', component: SerieComponent },
+        { path: 'sous-series', component:SousSerieComponent  },
         { path: 'regle-conservations', component: RegleConservationComponent },
         { path: 'consultations', component: ConsultationComponent },
 
