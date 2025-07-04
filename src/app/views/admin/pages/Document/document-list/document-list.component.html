@@ -191,6 +191,23 @@
             </div>
             <div class="modal-body" >
                 <div class="row mb-3">
+                   <div class="form-group mb-3">
+                          <label for="">Série</label>
+                          <ng-select (change)="getSousSeries($event)"  required>
+                            <ng-option *ngFor="let s of series" [value]="s.id">{{s.name}}</ng-option>
+                          </ng-select>
+                      </div>
+                        <div class="form-group mb-3">
+                          <label for="">Sous série</label>
+                          <ng-select (change)="loadDossiers($event)"  required>
+                            <ng-option *ngFor="let s of sous_series" [value]="s.id">{{s.name}}</ng-option>
+                          </ng-select>
+                      </div>
+                    <div class="form-group mb-3">
+                        <label for="">Dossier</label>
+                        <ng-select name="dossier_id" ngModel  [items]="dossiers" bindLabel="nom" bindValue="id" required>
+                        </ng-select>
+                    </div>
                     <div class="form-group mb-3">
                         <label for="">Titre</label>
                         <input type="text" name="titre" ngModel class="form-control" required>
@@ -199,11 +216,7 @@
                         <label for="">Description</label>
                         <input type="text" name="description" ngModel class="form-control" required>
                       </div>
-                    <div class="form-group mb-3">
-                        <label for="">Dossier</label>
-                        <ng-select name="dossier_id" ngModel  [items]="dossiers" bindLabel="nom" bindValue="id" required>
-                        </ng-select>
-                    </div>
+                  
                     <div class="form-group mb-3">
                         <label for="">Type emplacement</label>
                         <select name="type_emplacement" ngModel class="form-control" id="">
@@ -254,7 +267,39 @@
               </div>
               <div class="modal-body" >
                 <div class="row mb-3">
-                                  <div class="form-group mb-3">
+                    <div class="form-group mb-3">
+                          <label for="">Série</label>
+                        <ng-select 
+                        [items]="series"
+                        bindLabel="name"
+                        bindValue="id"
+                        name="serie_id"
+                        [(ngModel)]="selected_data.dossier.sous_serie.serie.id"
+                        (change)="getSousSeries($event)"
+                        [required]="true"
+                        placeholder="Sélectionnez une série">
+                      </ng-select>
+                      </div>
+                        <div class="form-group mb-3">
+                          <label for="">Sous série</label>
+                         <ng-select 
+                          [items]="sous_series"
+                          bindLabel="name"
+                          bindValue="id"
+                          name="sous_serie_id"
+                          [(ngModel)]="selected_data.dossier.sous_serie.id"
+                          (change)="loadDossiers($event)"
+                          [required]="true"
+                          placeholder="Sélectionnez une sous-série">
+                        </ng-select>
+
+                      </div>
+                         <div class="form-group mb-3">
+                        <label for="">Dossier</label>
+                        <ng-select name="dossier_id" [(ngModel)]="selected_data.dossier_id"  [items]="dossiers" bindLabel="nom" bindValue="id" required>
+                        </ng-select>
+                    </div>
+                      <div class="form-group mb-3">
                         <label for="">Titre</label>
                         <input type="text" name="titre" [(ngModel)]="selected_data.titre" class="form-control" required>
                       </div>
@@ -263,11 +308,21 @@
                         <label for="">Description</label>
                         <input type="text" name="description" [(ngModel)]="selected_data.description" class="form-control" required>
                       </div>
-                    <div class="form-group mb-3">
-                        <label for="">Dossier</label>
-                        <ng-select name="dossier_id" [(ngModel)]="selected_data.dossier_id"  [items]="dossiers" bindLabel="nom" bindValue="id" required>
-                        </ng-select>
+                 
+                       <div class="form-group mb-3">
+                        <label for="">Type emplacement</label>
+                        <select name="type_emplacement" [(ngModel)]="selected_data.type_emplacement" class="form-control" id="">
+                          <option value="Chrono">Chrono</option>
+                          <option value="Carton">Carton</option>
+                          <option value="Armoire">Armoire</option>
+                          <option value="Autre">Autre</option>
+                        </select>
                     </div>
+                    <div class="form-group mb-3">
+                        <label for="">Emplacement</label>
+                        <input type="text" name="emplacement" [(ngModel)]="selected_data.emplacement" class="form-control">
+                    </div>
+
 
                     <div class="form-group mb-3">
                         <label for="">Fichier</label>

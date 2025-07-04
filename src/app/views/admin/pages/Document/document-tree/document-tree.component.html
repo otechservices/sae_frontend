@@ -1,4 +1,8 @@
-<mat-tree [dataSource]="dataSource" [treeControl]="treeControl" class="tree-container">
+<ul ngbNav #nav="ngbNav" [(activeId)]="active" class="nav-tabs">
+	<li [ngbNavItem]="1">
+		<button ngbNavLink>Arborescence</button>
+		<ng-template ngbNavContent>
+      <mat-tree [dataSource]="dataSource" [treeControl]="treeControl" class="tree-container">
   <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
     <ng-container *ngIf="node.type=='file'">
       <mat-icon class="mat-icon-inline">insert_drive_file</mat-icon>
@@ -28,6 +32,42 @@
     </div>
   </mat-nested-tree-node>
 </mat-tree>
+		</ng-template>
+	</li>
+	<li [ngbNavItem]="2">
+		<button ngbNavLink>Grille</button>
+		<ng-template ngbNavContent>
+
+      <div class="mb-2">
+  <button class="btn btn-secondary btn-sm" (click)="goBack()" [disabled]="history.length === 0">← Précédent</button>
+  <span class="ms-2 text-muted">{{ currentPath.join(' / ') || 'Racine' }}</span>
+</div>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-3">
+  <div class="col" *ngFor="let item of items">
+    <div class="card h-100 shadow-sm cursor-pointer" (click)="openFolder(item)">
+      <div class="card-body text-center">
+        <div class="fs-2">
+          <i class="bi" [ngClass]="{
+            'bi-folder-fill': item.type === 'folder' || item.type === 'sous_serie' || item.type === 'serie',
+            'bi-file-earmark-text': item.type === 'file'
+          }"></i>
+        </div>
+        <h6 class="card-title mt-2">{{ item.name }}</h6>
+      </div>
+    </div>
+  </div>
+</div>
+
+		</ng-template>
+	</li>
+</ul>
+
+<div [ngbNavOutlet]="nav" class="mt-2"></div>
+
+
+
+
 
        <ng-template #content let-offcanvas>
 	<div class="offcanvas-header">

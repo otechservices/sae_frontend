@@ -1,11 +1,11 @@
 <div class="ag-bg-danger-light " style="width: 100%;">
 
-    <div class="container d-flex flex-column justify-content-start h-100">
+    <div class="container d-flex flex-column justify-content-center h-100">
 
-        <div class="col-12 col-md-6 mx-auto align-self-center ">
-            <div class="card rounded-0 pt-5">
-                <h4 class="text-center">Connexion</h4>
-                <div class="card-body">
+        <div class="col-12 col-md-8 mx-auto align-self-center ">
+            <div class=" rounded-0 pt-5">
+                <h5 class="text-center">Connectez-vous !</h5>
+                <div class="">
                     <form class="" #loginForm="ngForm" (ngSubmit)="login(loginForm.value)">
                         <div class="form-row">
                 <div class="col-12 mb-3">
@@ -21,12 +21,12 @@
                 </div>
                 <div class="divider row"></div>
                 <div class="text-center mb-5">
-                    <button class="btn btn-danger btn-lg" [disabled]="loginForm.invalid || loading">Se connecter <app-loading [isVisible]="loading"></app-loading></button>
+                    <button class="btn btn-pupple btn-sm w-100" [disabled]="loginForm.invalid || loading">Se connecter <app-loading [isVisible]="loading"></app-loading></button>
                 </div>
 
-                <p class="text-center mb-3">
+                <p class="text-center mb-3" style="font-size: 10px;">
                     <span>Avez vous oublié votre mot de passe ? </span>
-                     <span class="ag-text-danger"><a routerLink="/forget-password" class="text-decoration-none pointer ag-text-red "><b>Cliquez ici</b></a></span>
+                     <span class=""><a routerLink="/forget-password" class="text-decoration-none pointer ag-text-red "><b>Cliquez ici</b></a></span>
                 </p>
                 </form>
                 </div>

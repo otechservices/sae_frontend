@@ -8,11 +8,12 @@ import { DashService } from '../../../../core/services/dash.service';
 import { AppErrorShow } from '../../../../core/utils/app-error-show';
 import { CommonModule } from '@angular/common';
 import { SampleSearchPipe } from '../../../../core/pipes/sample-search.pipe';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule,SampleSearchPipe],
+  imports: [CommonModule,SampleSearchPipe,RouterModule],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css'
 })

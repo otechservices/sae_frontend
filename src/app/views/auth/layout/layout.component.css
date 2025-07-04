@@ -1,16 +1,16 @@
 .main{
-    background-color: #fff;
-    
+    background-color: #f7f7f7;
 }
-
-
 .main-bg{
     /* background-color: #f2f5f9; 
     height: 100vh;*/
-    background-image: url('../../../../assets/bg.jpg');
-    background-size: cover;
+    background-image: 
+    url('../../../../assets/vector-white.png'),
+    url('../../../../assets/bg.jpg'),
+    url('../../../../assets/vector-red.png');
+    background-size: 70% 100%,70% 100%, contain;
     background-repeat: no-repeat;
-    background-position: center;
+    background-position: left, left,right ;
     height: 100vh;
 }
 

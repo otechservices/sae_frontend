@@ -14,6 +14,8 @@
     "/admin/profils",
     "/admin/regle-conservations",
     "/admin/roles",
+    "/admin/series",
+    "/admin/sous-series",
     "/admin/unauthorized",
     "/admin/users",
     "/forget-password",

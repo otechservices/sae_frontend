@@ -15,6 +15,7 @@ import { NgbDatepickerModule, NgbOffcanvas, OffcanvasDismissReasons } from '@ng-
 import { NgxExtendedPdfViewerModule } from 'ngx-extended-pdf-viewer';
 import { DossierService } from '../../../../../core/services/dossier.service';
 import { StatutComponent } from '../../../../components/statut/statut.component';
+import { SerieService } from '../../../../../core/services/serie.service';
 
 @Component({
   selector: 'app-document-list',
@@ -44,6 +45,8 @@ isBrowser:any
   title = 'frontend';
   data:any[]=[]
   dossiers:any[]=[]
+  series:any[]=[]
+  sous_series:any[]=[]
   actions:any
   actions2:any[]=["list","add","show","edit","delete","status"]
   actionChosen:any
@@ -59,6 +62,7 @@ isBrowser:any
     private cdRef:ChangeDetectorRef,
     private dossierService:DossierService,
     private rcService:DocumentService,
+    private serieService:SerieService,
     private toastrService:ToastrService,
     private modalService:NgbModal,
     private offcanvasService :NgbOffcanvas,
@@ -81,7 +85,8 @@ isBrowser:any
 
   init(){
     this.getAll()
-    this.getDossiers()
+    //this.getDossiers()
+    this.getSeries()
   }
 
   getDossiers(){
@@ -104,6 +109,25 @@ isBrowser:any
     })
   }
 
+
+    getSeries(){
+        this.serieService.getAll().subscribe((res:any)=>{
+          this.series=res.data
+        },
+        (err:any)=>{
+        AppErrorShow.showError("Gestion des Documents",err)
+        })
+      }
+  
+      getSousSeries(id:any){
+        this.sous_series=this.series.find((el:any)=>el.id==id)?.sous_series
+      }
+    
+      loadDossiers(id:any){
+        this.dossiers=this.sous_series.find((el:any)=>el.id==id)?.dossiers
+      }
+
+
   upload(ev:any){
     this.fileInput=ev.target.files[0]
     if (this.fileInput) {
@@ -124,6 +148,8 @@ isBrowser:any
   
   edit(content:any){
     if(!this.verifyIfElementChecked()) return ;
+    this.getSousSeries(this.selected_data.dossier.sous_serie.serie.id)
+    this.loadDossiers(this.selected_data.dossier.sous_serie.id)
     this.modalService.open(content,{size:'lg'});
   }
 
