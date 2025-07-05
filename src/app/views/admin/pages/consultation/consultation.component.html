@@ -6,22 +6,22 @@
                 <div class="col-12 col-md-11 mb-3">
 
                     <div class="row">
-                        <div class="col-12 col-md-4 form-group">
+                        <div class="col-12 col-md-4 form-group mb-1">
                                 <label for="">Contenu</label>
                                 <input type="text" name="search_text" ngModel class="form-control">
                         </div>
-                        <div class="col-12 col-md-4 form-group">
+                        <div class="col-12 col-md-4 form-group mb-1">
                                 <label for="">Date de création</label>
                                 <input type="date" name="date_depot" ngModel class="form-control">
                         </div>
-                        <div class="col-12 col-md-4 form-group">
+                        <div class="col-12 col-md-4 form-group mb-1">
                                 <label for="">Date de validation</label>
                                 <input type="date" name="date_validation" ngModel class="form-control">
                         </div>
 
-                        <div class="col-12 col-md-4 form-group">
+                        <div class="col-12 col-md-4 form-group mb-1">
                         <label for="">Dossier</label>
-                        <ng-select name="dossier_id" ngModel  [items]="dossiers" bindLabel="nom" bindValue="id" required>
+                        <ng-select name="dossier_id" ngModel  [items]="dossiers" bindLabel="nom" bindValue="id" >
                         </ng-select>
                     </div>
                     </div>

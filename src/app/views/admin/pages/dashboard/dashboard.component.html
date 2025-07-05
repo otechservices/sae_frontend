@@ -1,28 +1,78 @@
-<div class="container p-5">
-    <h5 class="text-center mb-5">Bienvenue {{user?.name}}</h5>
+<div class="container my-4 max-w-7xl">
+    <div class="row g-4 mb-3">
+       <!-- Carte de profil -->
+      <div class="col-12 col-md-6 col-lg-6">
+        <div class="profile-card d-flex align-items-center gap-3">
+          <div class="profile-img-wrapper">
+            <img
+              src="https://readdy.ai/api/search-image?query=professional%20young%20man%20in%20business%20casual%20attire%20with%20short%20hair%2C%20thoughtful%20expression%2C%20soft%20lighting%2C%20neutral%20background%2C%20high%20quality%20portrait&width=300&height=300&seq=1&orientation=squarish"
+              alt="Photo de profil"
+            />
+            <button class="edit-btn" aria-label="Modifier la photo de profil">
+              <i class="ri-edit-line"></i>
+            </button>
+          </div>
+          <div class="w-100">
+            <div class="text-center text-md-start">
+              <h2 class="h6 fw-bold text-gray-800">Bienvenu, {{user?.name}}</h2>
+              <p class="text-secondary small mt-0">
+               Veuillez trouver ci-dessous vos informations de profil.
+              </p>
+            </div>
+            <div class="row row-cols-1 row-cols-md-2 g-3 mt-0">
+              <div class="col d-flex align-items-center gap-2">
+                <div class="info-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5V2a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v3h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 16v3h16v-3zm0-2h16V7H4zM9 3v2h6V3zm2 8h2v2h-2z"/></svg></div>
+                <span class="small text-dark">{{user?.roles[0]?.name}}</span>
+              </div>
+              <div class="col d-flex align-items-center gap-2">
+                <div class="info-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5V2a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v3h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 16v3h16v-3zm0-2h16V7H4zM9 3v2h6V3zm2 8h2v2h-2z"/></svg></div>
+                <span class="small text-dark">Non défini</span>
+              </div>
+              <div class="col d-flex align-items-center gap-2">
+                <div class="info-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M3 3h18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1m17 4.238l-7.928 7.1L4 7.216V19h16zM4.511 5l7.55 6.662L19.502 5z"/></svg></div>
+                <span class="small text-dark">{{user?.email}}</span>
+              </div>
+              <div class="col d-flex align-items-center gap-2">
+                <div class="info-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M9.366 10.682a10.56 10.56 0 0 0 3.952 3.952l.884-1.238a1 1 0 0 1 1.294-.296a11.4 11.4 0 0 0 4.583 1.364a1 1 0 0 1 .921.997v4.462a1 1 0 0 1-.898.995Q19.307 21 18.5 21C9.94 21 3 14.06 3 5.5q0-.807.082-1.602A1 1 0 0 1 4.077 3h4.462a1 1 0 0 1 .997.921A11.4 11.4 0 0 0 10.9 8.504a1 1 0 0 1-.296 1.294zm-2.522-.657l1.9-1.357A13.4 13.4 0 0 1 7.647 5H5.01Q5 5.25 5 5.5C5 12.956 11.044 19 18.5 19q.25 0 .5-.01v-2.637a13.4 13.4 0 0 1-3.668-1.097l-1.357 1.9a12.5 12.5 0 0 1-1.588-.75l-.058-.033a12.56 12.56 0 0 1-4.702-4.702l-.033-.058a12.4 12.4 0 0 1-.75-1.588"/></svg></div>
+                <span class="small text-dark">{{user?.phone}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-    <div class="row mb-3">
-        <div class="col-12 col-md-6 mb-3">
-            <a routerLink="/admin/dossiers" class="text-decoration-none">
-                <div class="text-center p-3 rounded bg-info text-white">
-                <h1>{{data?.dossiers}}</h1>
-                <h6>Dossiers</h6>
-            </div>
-            </a>
-        
+      <!-- Carte Dossiers -->
+      <div class="col-12 col-md-3 col-lg-3">
+        <a routerLink="/admin/dossiers" class="text-decoration-none">
+
+        <div class="stats-card gradient-dossiers d-flex flex-column justify-content-center">
+          <!-- <div class="stats-badge">
+            <span>10</span>
+            <i class="ri-arrow-up-line"></i>
+          </div> -->
+          <h3 class="display-4 fw-bold mb-1">{{data?.dossiers}}</h3>
+          <p class="fs-5 mb-0">Dossiers</p>
         </div>
-        <div class="col-12 col-md-6">
-            <a routerLink="/admin/documents-lists" class="text-decoration-none">
-            <div class="text-center p-3 rounded bg-info text-white">
-                <h1>{{data?.documents}}</h1>
-            <h6>Documents</h6>
-            </div>
-            </a>
+        </a>
+      </div>
+
+      <!-- Carte Documents -->
+      <div class="col-12 col-md-3 col-lg-3">
+       <a routerLink="/admin/documents-lists" class="text-decoration-none">
+        <div class="stats-card gradient-dossiers d-flex flex-column justify-content-center">
+          <!-- <div class="stats-badge">
+            <span>10</span>
+            <i class="ri-arrow-up-line"></i>
+          </div> -->
+          <h3 class="display-4 fw-bold mb-1">{{data?.documents}}</h3>
+          <p class="fs-5 mb-0">Documents</p>
         </div>
+        </a>
+      </div>
     </div>
 
-    <h6 class="text-center">Dernières consultations</h6>
-        <div class="table-responsive">
+    <h6 class="text-start">Dernières consultations</h6>
+<div class="table-responsive">
             <table class="table" >
                 <thead class="">
                     <tr>

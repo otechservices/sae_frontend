@@ -5,12 +5,10 @@
     /* background-color: #f2f5f9; 
     height: 100vh;*/
     background-image: 
-    url('../../../../assets/vector-white.png'),
-    url('../../../../assets/bg.jpg'),
-    url('../../../../assets/vector-red.png');
-    background-size: 70% 100%,70% 100%, contain;
+    url('../../../../assets/bg.png');
+    background-size: cover;
     background-repeat: no-repeat;
-    background-position: left, left,right ;
+    background-position: left ;
     height: 100vh;
 }
 
