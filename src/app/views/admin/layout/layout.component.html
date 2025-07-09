@@ -2,7 +2,7 @@
     <button class="text-dark" mat-icon-button (click)="toggleMenu()">
       <mat-icon>menu</mat-icon>
     </button>
-    <span class="text-black">SAE | MPEMEPE</span>
+    <span class="text-black">SAE | PRMP</span>
        <div class="">
       <button mat-button [matMenuTriggerFor]="userMenu">
         <img [src]="'assets/user.jpg'"  class="avatar" alt="avatar utilisateur">
@@ -72,6 +72,7 @@
         <a *ngIf="canShow(['SOUS SERIE'])" mat-list-item routerLink="/admin/sous-series" routerLinkActive="active"><span>Sous Série</span></a>
         <a *ngIf="canShow(['DOSSIER'])" mat-list-item routerLink="/admin/dossiers" routerLinkActive="active"><span>Dossiers</span></a>
         <a *ngIf="canShow(['REGLE CONSERVATION'])" mat-list-item routerLink="/admin/regle-conservations" routerLinkActive="active"><span>Règle conservations</span></a>
+        <a *ngIf="canShow(['EMPLACEMENT'])" mat-list-item routerLink="/admin/emplacements" routerLinkActive="active"><span>Emplacements</span></a>
         <a *ngIf="canShow(['AUDIT'])" mat-list-item routerLink="/admin/audits" routerLinkActive="active"><span>Audits</span></a>
 
         <mat-divider class="my-1"></mat-divider>

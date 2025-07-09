@@ -16,11 +16,13 @@ import { NgxExtendedPdfViewerModule } from 'ngx-extended-pdf-viewer';
 import { DossierService } from '../../../../../core/services/dossier.service';
 import { StatutComponent } from '../../../../components/statut/statut.component';
 import { SerieService } from '../../../../../core/services/serie.service';
+import { RouterModule } from '@angular/router';
+import { EmplacementService } from '../../../../../core/services/emplacement.service';
 
 @Component({
   selector: 'app-document-list',
   standalone: true,
-  imports:[CommonModule,FormsModule,NgbModule,LoadingComponent,SampleSearchPipe,NgSelectModule,NgxPaginationModule,NgxExtendedPdfViewerModule,StatutComponent],
+  imports:[CommonModule,FormsModule,NgbModule,LoadingComponent,SampleSearchPipe,NgSelectModule,NgxPaginationModule,NgxExtendedPdfViewerModule,StatutComponent,RouterModule],
   templateUrl: './document-list.component.html',
   styleUrl: './document-list.component.css',
   encapsulation: ViewEncapsulation.None
@@ -45,6 +47,7 @@ isBrowser:any
   title = 'frontend';
   data:any[]=[]
   dossiers:any[]=[]
+  emplacements:any[]=[]
   series:any[]=[]
   sous_series:any[]=[]
   actions:any
@@ -60,6 +63,7 @@ isBrowser:any
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
     private cdRef:ChangeDetectorRef,
+    private empService:EmplacementService,
     private dossierService:DossierService,
     private rcService:DocumentService,
     private serieService:SerieService,
@@ -87,8 +91,18 @@ isBrowser:any
     this.getAll()
     //this.getDossiers()
     this.getSeries()
+    this.getEmplacements()
   }
 
+  getEmplacements(){
+    this.empService.getAll().subscribe((res:any)=>{
+      this.emplacements=res.data
+    },
+    (err:any)=>{
+    AppErrorShow.showError("Gestion des documents",err)
+    })
+  }
+  
   getDossiers(){
     this.dossierService.getAll().subscribe((res:any)=>{
       this.dossiers=res.data?.data
