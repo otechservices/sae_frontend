@@ -18,6 +18,9 @@ import { StatutComponent } from '../../../../components/statut/statut.component'
 import { SerieService } from '../../../../../core/services/serie.service';
 import { RouterModule } from '@angular/router';
 import { EmplacementService } from '../../../../../core/services/emplacement.service';
+import { EntiteAdminService } from '../../../../../core/services/entite-admin.service';
+import { ModePassationService } from '../../../../../core/services/mode-passation.service';
+import { TypeMarcheService } from '../../../../../core/services/type-marche.service';
 
 @Component({
   selector: 'app-document-list',
@@ -50,7 +53,12 @@ isBrowser:any
   emplacements:any[]=[]
   series:any[]=[]
   sous_series:any[]=[]
+  entites:any[]=[]
+  mps:any[]=[]
+  tms:any[]=[]
+  natureDocs:any[]=['Marché public','Courrier départ','Courrier arrivée']
   actions:any
+  nature_doc:any
   actions2:any[]=["list","add","show","edit","delete","status"]
   actionChosen:any
   tag="admin-documents"
@@ -67,6 +75,9 @@ isBrowser:any
     private dossierService:DossierService,
     private rcService:DocumentService,
     private serieService:SerieService,
+    private entiteService:EntiteAdminService,
+    private modePassationService:ModePassationService,
+    private typeMarcheService:TypeMarcheService,
     private toastrService:ToastrService,
     private modalService:NgbModal,
     private offcanvasService :NgbOffcanvas,
@@ -92,6 +103,9 @@ isBrowser:any
     //this.getDossiers()
     this.getSeries()
     this.getEmplacements()
+    this.getMp()
+    this.getTm()
+    this.getEntites()
   }
 
   getEmplacements(){
@@ -102,7 +116,34 @@ isBrowser:any
     AppErrorShow.showError("Gestion des documents",err)
     })
   }
-  
+
+  getEntites(){
+    this.entiteService.getAll().subscribe((res:any)=>{
+      this.entites=res.data
+    },
+    (err:any)=>{
+    AppErrorShow.showError("Gestion des documents",err)
+    })
+  } 
+
+  getMp(){
+    this.modePassationService.getAll().subscribe((res:any)=>{
+      this.mps=res.data
+    },
+    (err:any)=>{
+    AppErrorShow.showError("Gestion des documents",err)
+    })
+  } 
+
+  getTm(){
+    this.typeMarcheService.getAll().subscribe((res:any)=>{
+      this.tms=res.data
+    },
+    (err:any)=>{
+    AppErrorShow.showError("Gestion des documents",err)
+    })
+  }
+
   getDossiers(){
     this.dossierService.getAll().subscribe((res:any)=>{
       this.dossiers=res.data?.data

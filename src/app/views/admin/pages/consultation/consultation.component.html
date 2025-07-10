@@ -3,31 +3,67 @@
     <form #addForm="ngForm" (ngSubmit)="search(addForm.value)">
         <div class="card-body">
             <div class="row no-gutters">
-                <div class="col-12 col-md-11 mb-3">
+                <div class="col-12 mb-3">
 
                     <div class="row">
-                        <div class="col-12 col-md-4 form-group mb-1">
+                        <div class="col-12 col-md-4 form-group mb-3">
                                 <label for="">Contenu</label>
                                 <input type="text" name="search_text" ngModel class="form-control">
                         </div>
-                        <div class="col-12 col-md-4 form-group mb-1">
+                        <div class="col-12 col-md-4 form-group mb-3">
                                 <label for="">Date de création</label>
                                 <input type="date" name="date_depot" ngModel class="form-control">
                         </div>
-                        <div class="col-12 col-md-4 form-group mb-1">
+                        <div class="col-12 col-md-4 form-group mb-3">
                                 <label for="">Date de validation</label>
                                 <input type="date" name="date_validation" ngModel class="form-control">
                         </div>
 
-                        <div class="col-12 col-md-4 form-group mb-1">
+                         <div class="col-12 col-md-4 form-group mb-3">
+                                <label for="">Date d'émission</label>
+                                <input type="date" name="date_depot" ngModel class="form-control">
+                        </div>
+
+                         <div class="col-12 col-md-4 form-group mb-3">
+                                <label for="">Date approbation</label>
+                                <input type="date" name="date_approbation" ngModel class="form-control">
+                        </div>
+
+                         <div class="col-12 col-md-4 form-group mb-3">
+                                <label for="">Date d'effet</label>
+                                <input type="date" name="date_effet" ngModel class="form-control">
+                        </div>
+
+                         <div class="col-12 col-md-4 form-group mb-3">
+                                <label for="">Date d'arrivée</label>
+                                <input type="date" name="date_arrivee" ngModel class="form-control">
+                        </div>
+
+                        <div class="col-12 col-md-4 form-group mb-3">
                         <label for="">Dossier</label>
                         <ng-select name="dossier_id" ngModel  [items]="dossiers" bindLabel="nom" bindValue="id" >
                         </ng-select>
                     </div>
+
+                     <div class="form-group col-12 col-md-4 mb-3">
+                          <label for="">Entité administrative</label>
+                          <ng-select name="entite_id" ngModel [items]="entites" bindLabel="name" bindValue="id" required>
+                          </ng-select>  
+                        </div>
+                        <div class="form-group col-12 col-md-4 mb-3">
+                          <label for="">Type de marché</label>
+                          <ng-select name="type_marche_id" ngModel [items]="tms" bindLabel="name" bindValue="id" required>
+                          </ng-select>  
+                        </div>
+                        <div class="form-group col-12 col-md-4 mb-3">
+                          <label for="">Mode de passation</label>
+                          <ng-select name="mode_passation_id" ngModel [items]="mps" bindLabel="name" bindValue="id" required>
+                          </ng-select>
+                        </div>
                     </div>
 
                 </div>
-                <div class="col-12 col-md-1">
+                <div class="col-12">
                     <div class="h-100">
                     <button class="btn btn-primary btn-sm"  [disabled]="addForm.invalid || loading">Rechercher un document <app-loading [isVisible]="loading"></app-loading></button>
                     </div>
@@ -85,7 +121,7 @@
                                         *ngIf="buttonsPermission.add"
                                         (click)="show(showContent)"
                                         type="button"
-                                        class="btn btn-outline-primary btn-sm btn-label waves-effect waves-light mb-1 me-3"
+                                        class="btn btn-outline-primary btn-sm btn-label waves-effect waves-light mb-3 me-3"
                                         data-bs-toggle="tooltip"
                                         data-bs-placement="top"
                                         title="Consulter"

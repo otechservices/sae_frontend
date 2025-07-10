@@ -197,6 +197,14 @@
             </div>
             <div class="modal-body" >
                 <div class="row mb-3">
+
+                   <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Nature de document</label>
+                          <ng-select  name="nature_doc" [(ngModel)]="nature_doc" required>
+                            <ng-option *ngFor="let s of natureDocs" [value]="s">{{s}}</ng-option>
+                          </ng-select>
+                      </div>
+
                    <div class="form-group col-12 col-md-6 mb-3">
                           <label for="">Série</label>
                           <ng-select (change)="getSousSeries($event)"  required>
@@ -215,17 +223,80 @@
                         </ng-select>
                     </div>
                     <div class="form-group col-12 col-md-6 mb-3">
-                        <label for="">Titre</label>
+                        <label for="">Objet</label>
                         <input type="text" name="titre" ngModel class="form-control" required>
                       </div>
                          <div class="form-group col-12 mb-3">
                         <label for="">Description</label>
                         <input type="text" name="description" ngModel class="form-control" required>
                       </div>
+                      <ng-container *ngIf="nature_doc === 'Marché public'">
+                        <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Entité administrative</label>
+                          <ng-select name="entite_id" ngModel [items]="entites" bindLabel="name" bindValue="id" required>
+                          </ng-select>  
+                        </div>
+                        <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Type de marché</label>
+                          <ng-select name="type_marche_id" ngModel [items]="tms" bindLabel="name" bindValue="id" required>
+                          </ng-select>  
+                        </div>
+                        <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Mode de passation</label>
+                          <ng-select name="mode_passation_id" ngModel [items]="mps" bindLabel="name" bindValue="id" required>
+                          </ng-select>
+                        </div>
+                        <div class="form-group col-12 col-md-6 mb-3">
+                        <label for="">Titulaire</label>
+                        <input type="text" name="titulaire" ngModel class="form-control" required>
+                      </div>
+                        <div class="form-group col-12 col-md-6 mb-3">
+                        <label for="">N° Sygap</label>
+                        <input type="text" name="numero_sygap" ngModel class="form-control" required>
+                      </div>
+                        <div class="form-group col-12 col-md-6 mb-3">
+                        <label for="">Référence</label>
+                        <input type="text" name="reference" ngModel class="form-control" required>
+                      </div>
+                        <div class="form-group col-12 col-md-6 mb-3">
+                        <label for="">Date approbation</label>
+                        <input type="date" name="date_approbation" ngModel class="form-control" required>
+                      </div>
+
+                      </ng-container>
+
+                      <ng-container *ngIf="nature_doc === 'Courrier départ'">
+                        <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Date émission</label>
+                          <input type="date" name="date_emission" ngModel class="form-control" required>
+                        </div>
+                        <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Date effet</label>
+                          <input type="date" name="date_effet" ngModel class="form-control" required>
+                        </div>
+                          <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Destinataire</label>
+                          <ng-select name="entite_id" ngModel [items]="entites" bindLabel="name" bindValue="id" required>
+                          </ng-select>  
+                        </div>
+                      </ng-container>
+                      <ng-container *ngIf="nature_doc === 'Courrier arrivée'">
+                        <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Date arrivée</label>
+                          <input type="date" name="date_arrivee" ngModel class="form-control" required>
+                        </div>
+                          <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Destinataire</label>
+                          <ng-select name="entite_id" ngModel [items]="entites" bindLabel="name" bindValue="id" required>
+                          </ng-select>  
+                        </div>
+                      </ng-container>
+                      
+                      
                     <div class="form-group  col-12 col-md-6 mb-3">
                         <label for="">Emplacement</label>
                         <ng-select name="emplacement_id" ngModel id="">
-                          <ng-option *ngFor="let e of emplacements" [value]="e.id">{{e.name}} ({{e.emplacement}})</ng-option>
+                          <ng-option *ngFor="let e of emplacements" [value]="e.id">{{e.name}} ({{e.chemin}})</ng-option>
                         </ng-select>
                     </div>                   
                     <div class="form-group  col-12 col-md-6 mb-3">
@@ -269,6 +340,15 @@
               </div>
               <div class="modal-body" >
                 <div class="row mb-3">
+
+                  
+                   <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Nature de document</label>
+                          <ng-select  name="nature_doc" [(ngModel)]="selected_data.nature_doc" required>
+                            <ng-option *ngFor="let s of natureDocs" [value]="s">{{s}}</ng-option>
+                          </ng-select>
+                      </div>
+
                     <div class="form-group col-12 col-md-6 mb-3">
                           <label for="">Série</label>
                         <ng-select 
@@ -302,7 +382,7 @@
                         </ng-select>
                     </div>
                       <div class="form-group col-12 col-md-6 mb-3">
-                        <label for="">Titre</label>
+                        <label for="">Objet</label>
                         <input type="text" name="titre" [(ngModel)]="selected_data.titre" class="form-control" required>
                       </div>
 
@@ -310,11 +390,73 @@
                         <label for="">Description</label>
                         <input type="text" name="description" [(ngModel)]="selected_data.description" class="form-control" required>
                       </div>
+
+                       <ng-container *ngIf="selected_data.nature_doc === 'Marché public'">
+                        <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Entité administrative</label>
+                          <ng-select name="entite_id" [(ngModel)]="selected_data.entite_id" [items]="entites" bindLabel="name" bindValue="id" required>
+                          </ng-select>  
+                        </div>
+                        <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Type de marché</label>
+                          <ng-select name="type_marche_id" [(ngModel)]="selected_data.type_marche_id" [items]="tms" bindLabel="name" bindValue="id" required>
+                          </ng-select>  
+                        </div>
+                        <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Mode de passation</label>
+                          <ng-select name="mode_id" [(ngModel)]="selected_data.mode_id" [items]="mps" bindLabel="name" bindValue="id" required>
+                          </ng-select>
+                        </div>
+                        <div class="form-group col-12 col-md-6 mb-3">
+                        <label for="">Titulaire</label>
+                        <input type="text" name="titulaire" [(ngModel)]="selected_data.titulaire" class="form-control" required>
+                      </div>
+                        <div class="form-group col-12 col-md-6 mb-3">
+                        <label for="">N° Sygap</label>
+                        <input type="text" name="numero_sygap" [(ngModel)]="selected_data.numero_sygap" class="form-control" required>
+                      </div>
+                        <div class="form-group col-12 col-md-6 mb-3">
+                        <label for="">Référence</label>
+                        <input type="text" name="reference" [(ngModel)]="selected_data.reference" class="form-control" required>
+                      </div>
+                        <div class="form-group col-12 col-md-6 mb-3">
+                        <label for="">Date approbation</label>
+                        <input type="date" name="date_approbation" [(ngModel)]="selected_data.date_approbation" class="form-control" required>
+                      </div>
+
+                      </ng-container>
+
+                      <ng-container *ngIf="selected_data.nature_doc === 'Courrier départ'">
+                        <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Date émission</label>
+                          <input type="date" name="date_emission" [(ngModel)]="selected_data.date_emission" class="form-control" required>
+                        </div>
+                        <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Date effet</label>
+                          <input type="date" name="date_effet" [(ngModel)]="selected_data.date_effet" class="form-control" required>
+                        </div>
+                          <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Destinataire</label>
+                          <ng-select name="entite_id" [(ngModel)]="selected_data.entite_id" [items]="entites" bindLabel="name" bindValue="id" required>
+                          </ng-select>  
+                        </div>
+                      </ng-container>
+                      <ng-container *ngIf="selected_data.nature_doc === 'Courrier arrivée'">
+                        <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Date arrivée</label>
+                          <input type="date" name="date_arrivee" [(ngModel)]="selected_data.date_arrivee" class="form-control" required>
+                        </div>
+                          <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Destinataire</label>
+                          <ng-select name="entite_id" [(ngModel)]="selected_data.entite_id" [items]="entites" bindLabel="name" bindValue="id" required>
+                          </ng-select>  
+                        </div>
+                      </ng-container>
                  
                       <div class="form-group col-12 col-md-6 mb-3">
                         <label for="">Emplacement</label>
                         <ng-select name="emplacement_id" [(ngModel)]="selected_data.emplacement_id"  id="">
-                          <ng-option *ngFor="let e of emplacements" [value]="e.id">{{e.name}} ({{e.emplacement}})</ng-option>
+                          <ng-option *ngFor="let e of emplacements" [value]="e.id">{{e.name}} ({{e.chemin}})</ng-option>
                         </ng-select>
                     </div>        
                     <div class="form-group col-12 col-md-6 mb-3">
@@ -389,6 +531,42 @@
                     </dd>
                 </dl>
 
+                <dl class="mb-3">
+                    <dt>Nature document</dt>
+                    <dd>{{selected_data.nature_doc}}</dd>
+                </dl>
+                <dl class="mb-3">
+                    <dt>Type de marché</dt>
+                    <dd>{{selected_data.tm?.name}}</dd>
+                </dl>
+                <dl class="mb-3">
+                    <dt>Mode de passation</dt>
+                    <dd>{{selected_data.mode?.name}}</dd>
+                </dl>
+                <dl class="mb-3">
+                    <dt>Entité / Destinataire</dt>
+                    <dd>{{selected_data.entite?.name}}</dd>
+                </dl>
+                <dl class="mb-3">
+                    <dt>Date effet</dt>
+                    <dd>{{selected_data.date_effet}}</dd>
+                </dl>
+                <dl class="mb-3">
+                    <dt>Date approbation</dt>
+                    <dd>{{selected_data.date_approbation}}</dd>
+                </dl>
+                <dl class="mb-3">
+                    <dt>Date effet</dt>
+                    <dd>{{selected_data.date_arrivee}}</dd>
+                </dl>
+                <dl class="mb-3">
+                    <dt>Date Dépôt</dt>
+                    <dd>{{selected_data.date_depot}}</dd>
+                </dl>
+                <dl class="mb-3">
+                    <dt>Date d'emission</dt>
+                    <dd>{{selected_data.date_emission}}</dd>
+                </dl>
              
             </div>
           </ng-template> 

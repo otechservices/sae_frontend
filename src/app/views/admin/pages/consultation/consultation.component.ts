@@ -13,6 +13,9 @@ import { NgxPaginationModule } from 'ngx-pagination';
 import { SampleSearchPipe } from '../../../../core/pipes/sample-search.pipe';
 import { LoadingComponent } from '../../../components/loading/loading.component';
 import { StatutComponent } from '../../../components/statut/statut.component';
+import { EntiteAdminService } from '../../../../core/services/entite-admin.service';
+import { ModePassationService } from '../../../../core/services/mode-passation.service';
+import { TypeMarcheService } from '../../../../core/services/type-marche.service';
 
 @Component({
   selector: 'app-consultation',
@@ -31,6 +34,9 @@ search_text:any=""
 isBrowser:any
 dossiers:any[]=[]
 data:any[]=[]
+ entites:any[]=[]
+  mps:any[]=[]
+  tms:any[]=[]
 selected_data:any
 loading:any=false
  tag="admin-consultation"
@@ -46,6 +52,9 @@ loading:any=false
         @Inject(PLATFORM_ID) private platformId: Object,
         private cdRef:ChangeDetectorRef,
         private dossierService:DossierService,
+        private entiteService:EntiteAdminService,
+        private modePassationService:ModePassationService,
+        private typeMarcheService:TypeMarcheService,
         private rcService:DocumentService,
         private toastrService:ToastrService,
         private modalService:NgbModal,
@@ -69,9 +78,39 @@ loading:any=false
 
 
      init(){
-        this.getDossiers()
+      this.getDossiers()
+      this.getMp()
+      this.getTm()
+      this.getEntites()
       }
     
+
+       getEntites(){
+    this.entiteService.getAll().subscribe((res:any)=>{
+      this.entites=res.data
+    },
+    (err:any)=>{
+    AppErrorShow.showError("Gestion des documents",err)
+    })
+  } 
+
+  getMp(){
+    this.modePassationService.getAll().subscribe((res:any)=>{
+      this.mps=res.data
+    },
+    (err:any)=>{
+    AppErrorShow.showError("Gestion des documents",err)
+    })
+  } 
+
+  getTm(){
+    this.typeMarcheService.getAll().subscribe((res:any)=>{
+      this.tms=res.data
+    },
+    (err:any)=>{
+    AppErrorShow.showError("Gestion des documents",err)
+    })
+  }
       getDossiers(){
         this.dossierService.getAll().subscribe((res:any)=>{
           this.dossiers=res.data?.data
