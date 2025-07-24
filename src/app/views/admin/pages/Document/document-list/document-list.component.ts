@@ -43,6 +43,7 @@ isBrowser:any
 
   actionTemplate:any
   fileInput:any
+  fileInput2:any
   selected_data:any
   loading:any=false
   feature:any
@@ -397,20 +398,29 @@ getJson(arr:any){
 	}
 
 
-    upload2(event:any){
+  upload2(event:any){
     if (event.target.files.length>0) {
       this.fileInput=event.target.files[0]
     }
   }
+  upload3(event:any){
+    if (event.target.files.length>0) {
+      this.fileInput2=event.target.files
+    }
+  }
 
-    import(){
+    import(value:any){
 
     this.loading=true
 
     let formData = new FormData();
-    formData.append('excel_file',this.fileInput);
+    formData.append('code',value.code);
+    
+      for (let i = 0; i < this.fileInput2.length; i++) {
+          formData.append('files[]', this.fileInput2[i]);
+      }
   
-    this.dossierService.import(formData).subscribe((res:any)=>{
+    this.rcService.import(formData).subscribe((res:any)=>{
       this.toastrService.success(res.message)
       console.log(res)
       this.loading=false
