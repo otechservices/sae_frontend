@@ -46,4 +46,8 @@ url = ConfigService.toApiUrl('documents');
       return this.http.get<any>(`${this.url}${id}/state/${status}`,
        ConfigService.addAction('CHANGER_STATUT'));
     }
+
+    import(res:any) {
+    return this.http.post(this.url+'-import',res,ConfigService.addAction('CREER'));
+  }
 }

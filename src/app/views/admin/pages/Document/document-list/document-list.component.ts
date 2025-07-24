@@ -43,6 +43,7 @@ isBrowser:any
 
   actionTemplate:any
   fileInput:any
+  fileInput2:any
   selected_data:any
   loading:any=false
   feature:any
@@ -73,7 +74,7 @@ isBrowser:any
     private cdRef:ChangeDetectorRef,
     private empService:EmplacementService,
     private dossierService:DossierService,
-    private rcService:DocumentService,
+    private docService:DocumentService,
     private serieService:SerieService,
     private entiteService:EntiteAdminService,
     private modePassationService:ModePassationService,
@@ -162,7 +163,7 @@ isBrowser:any
     })
   }
   getAll(){
-    this.rcService.getAll().subscribe((res:any)=>{
+    this.docService.getAll().subscribe((res:any)=>{
       this.data=res.data?.data
       this.pg.total=res.data?.total
       this.modalService.dismissAll()
@@ -266,7 +267,7 @@ isBrowser:any
 
     this.loading=true
   
-    this.rcService.store(formData).subscribe((res:any)=>{
+    this.docService.store(formData).subscribe((res:any)=>{
       this.toastrService.success(res.message)
       this.getAll()
       this.loading=false
@@ -310,7 +311,7 @@ isBrowser:any
     formData.append('metadonnees', JSON.stringify(metas));
     this.loading=true
 
-    this.rcService.update(this.selected_data.id,formData).subscribe((res:any)=>{
+    this.docService.update(this.selected_data.id,formData).subscribe((res:any)=>{
       this.toastrService.success(res.message)
       this.getAll()
       this.loading=false
@@ -327,7 +328,7 @@ isBrowser:any
     let confirmed=AppSweetAlert.confirmBox('info','Suppression','Voulez vous vraiment retirer cet élément?',);
     confirmed.then((result:any)=>{
        if (result.isConfirmed) {
-        this.rcService.delete(this.selected_data.id).subscribe((res:any)=>{
+        this.docService.delete(this.selected_data.id).subscribe((res:any)=>{
           this.toastrService.success(res.message)
           this.getAll()
       },
@@ -348,7 +349,7 @@ isBrowser:any
   
       this.toastrService.warning("Opération en cours")
         this.loading=true
-          this.rcService.setStatus(this.selected_data.id,value).subscribe((res:any)=>{
+          this.docService.setStatus(this.selected_data.id,value).subscribe((res:any)=>{
             this.toastrService.success(res.message)
             this.loading=false
             this.getAll()
@@ -402,17 +403,22 @@ getJson(arr:any){
       this.fileInput=event.target.files[0]
     }
   }
+    upload3(event:any){
+    if (event.target.files.length>0) {
+      this.fileInput2=event.target.files
+    }
+  }
 
-    import(){
+    import(value:any){
 
     this.loading=true
 
     let formData = new FormData();
-    formData.append('excel_file',this.fileInput);
+    formData.append('files',this.fileInput2);
+    formData.append('code',value.code);
   
-    this.dossierService.import(formData).subscribe((res:any)=>{
+    this.docService.import(formData).subscribe((res:any)=>{
       this.toastrService.success(res.message)
-      console.log(res)
       this.loading=false
       this.getAll()
 
