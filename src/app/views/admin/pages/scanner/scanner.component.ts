@@ -25,6 +25,18 @@ export class ScannerComponent {
     Dynamsoft.DWT.Load()
       .then(() => {
         this.DWObject = Dynamsoft.DWT.GetWebTwain('dwtcontrolContainer');
+
+            if (this.DWObject) {
+            const sources = this.DWObject.SourceCount;
+            if (sources > 0) {
+              for (let i = 0; i < sources; i++) {
+                console.log('Scanner détecté :', this.DWObject.GetSourceNameItems(i));
+              }
+            } else {
+              console.warn('Aucun scanner détecté');
+            }
+          }
+
         console.log("Scanner prêt");
       })
       .catch((err:any) => console.error("Erreur lors de l'init du scanner :", err));

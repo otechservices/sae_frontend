@@ -25,6 +25,7 @@ export class DossierListComponent {
 selectedId: number | null = null;
 is_active=null
 buttonsPermission :any|undefined;
+  fileInput:any
 
   actionTemplate:any
   selected_data:any
@@ -49,7 +50,7 @@ buttonsPermission :any|undefined;
 
   constructor(
     private cdRef:ChangeDetectorRef,
-    private rcService:DossierService,
+    private dossierService:DossierService,
     private serieService:SerieService,
     private rgService:RegleConservationService,
     private toastrService:ToastrService,
@@ -87,7 +88,7 @@ buttonsPermission :any|undefined;
 
 
   getAll(){
-    this.rcService.getAll().subscribe((res:any)=>{
+    this.dossierService.getAll().subscribe((res:any)=>{
       this.data=res.data?.data
       this.dossiers=res.data?.data
       this.pg.total=res.data?.total
@@ -115,6 +116,14 @@ buttonsPermission :any|undefined;
     getDossiers(id:any){
       this.dossiers=this.sous_series.find((el:any)=>el.id==id)?.dossiers
     }
+
+
+    
+    upload2(event:any){
+    if (event.target.files.length>0) {
+      this.fileInput=event.target.files[0]
+    }
+  }
   
 
   add(content:any){
@@ -148,9 +157,10 @@ buttonsPermission :any|undefined;
 
     this.loading=true
   
-    this.rcService.store(value).subscribe((res:any)=>{
+    this.dossierService.store(value).subscribe((res:any)=>{
       this.toastrService.success(res.message)
       this.getAll()
+      this.getSeries()
       this.loading=false
 
   },
@@ -170,7 +180,7 @@ buttonsPermission :any|undefined;
   update(value:any){
     this.loading=true
 
-    this.rcService.update(this.selected_data.id,value).subscribe((res:any)=>{
+    this.dossierService.update(this.selected_data.id,value).subscribe((res:any)=>{
       this.toastrService.success(res.message)
       this.getAll()
       this.loading=false
@@ -187,7 +197,7 @@ buttonsPermission :any|undefined;
     let confirmed=AppSweetAlert.confirmBox('info','Suppression','Voulez vous vraiment retirer cet élément?',);
     confirmed.then((result:any)=>{
        if (result.isConfirmed) {
-        this.rcService.delete(this.selected_data.id).subscribe((res:any)=>{
+        this.dossierService.delete(this.selected_data.id).subscribe((res:any)=>{
           this.toastrService.success(res.message)
           this.getAll()
       },
@@ -204,11 +214,42 @@ buttonsPermission :any|undefined;
     this.modalService.open(content,{size:'lg'});
   }
 
+      import(){
+
+    this.loading=true
+
+    let formData = new FormData();
+    formData.append('excel_file',this.fileInput);
+  
+    this.dossierService.import(formData).subscribe((res:any)=>{
+      this.toastrService.success(res.message)
+      console.log(res)
+      this.loading=false
+      this.getAll()
+
+  },
+  (err:any)=>{
+    this.loading=false
+    AppErrorShow.showError("Gestion des engagements",err)
+
+   
+  })
+  }
+
+    downloadImportFile(){
+     this.dossierService.downloadFormat().subscribe((res:any)=>{
+      window.open(res.data,'_open')
+    },
+    (err:any)=>{
+    AppErrorShow.showError("Gestion des documents",err)
+    })
+  }
+
       setStatus(value:any){
   
       this.toastrService.warning("Opération en cours")
         this.loading=true
-          this.rcService.setStatus(this.selected_data.id,value).subscribe((res:any)=>{
+          this.dossierService.setStatus(this.selected_data.id,value).subscribe((res:any)=>{
             this.toastrService.success(res.message)
             this.loading=false
             this.getAll()

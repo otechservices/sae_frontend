@@ -47,17 +47,17 @@
 
                      <div class="form-group col-12 col-md-4 mb-3">
                           <label for="">Entité administrative</label>
-                          <ng-select name="entite_id" ngModel [items]="entites" bindLabel="name" bindValue="id" required>
+                          <ng-select name="entite_id" ngModel [items]="entites" bindLabel="name" bindValue="id" >
                           </ng-select>  
                         </div>
                         <div class="form-group col-12 col-md-4 mb-3">
                           <label for="">Type de marché</label>
-                          <ng-select name="type_marche_id" ngModel [items]="tms" bindLabel="name" bindValue="id" required>
+                          <ng-select name="type_marche_id" ngModel [items]="tms" bindLabel="name" bindValue="id" >
                           </ng-select>  
                         </div>
                         <div class="form-group col-12 col-md-4 mb-3">
                           <label for="">Mode de passation</label>
-                          <ng-select name="mode_passation_id" ngModel [items]="mps" bindLabel="name" bindValue="id" required>
+                          <ng-select name="mode_passation_id" ngModel [items]="mps" bindLabel="name" bindValue="id">
                           </ng-select>
                         </div>
                     </div>
@@ -186,14 +186,75 @@
                 <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
               </div>
 
-            <div class="modal-body">
+           <div class="modal-body">
             
 
                 <dl class="mb-3">
-                    <dt>Nom</dt>
-                    <dd>{{selected_data.name}}</dd>
+                    <dt>Titre</dt>
+                    <dd>{{selected_data.titre}}</dd>
+                </dl>
+                <dl class="mb-3">
+                    <dt>Classement</dt>
+                    <dd>{{selected_data.dossier?.emplacement}}</dd>
+                </dl>
+                <dl class="mb-3">
+                    <dt>Emplacement</dt>
+                    <dd>{{selected_data.emp?.chemin}}</dd>
+                </dl>
+                <dl class="mb-3">
+                    <dt>Emplacement(Précision)</dt>
+                    <dd>{{selected_data.emplacement}}</dd>
+                </dl>
+                <dl class="mb-3">
+                    <dt>Description</dt>
+                    <dd>{{selected_data.description}}</dd>
+                </dl>
+                <dl class="mb-3">
+                    <dt>Métadonnées</dt>
+                    <dd>
+                        <ul>
+                            <li *ngFor="let m of selected_data.metadonnees">{{m.cle}}: {{m.valeur}}</li>
+                        </ul>
+                    </dd>
                 </dl>
 
+                <dl class="mb-3">
+                    <dt>Nature document</dt>
+                    <dd>{{selected_data.nature_doc}}</dd>
+                </dl>
+                <dl class="mb-3">
+                    <dt>Type de marché</dt>
+                    <dd>{{selected_data.tm?.name}}</dd>
+                </dl>
+                <dl class="mb-3">
+                    <dt>Mode de passation</dt>
+                    <dd>{{selected_data.mode?.name}}</dd>
+                </dl>
+                <dl class="mb-3">
+                    <dt>Entité / Destinataire</dt>
+                    <dd>{{selected_data.entite?.name}}</dd>
+                </dl>
+                <dl class="mb-3">
+                    <dt>Date effet</dt>
+                    <dd>{{selected_data.date_effet}}</dd>
+                </dl>
+                <dl class="mb-3">
+                    <dt>Date approbation</dt>
+                    <dd>{{selected_data.date_approbation}}</dd>
+                </dl>
+                <dl class="mb-3">
+                    <dt>Date effet</dt>
+                    <dd>{{selected_data.date_arrivee}}</dd>
+                </dl>
+                <dl class="mb-3">
+                    <dt>Date Dépôt</dt>
+                    <dd>{{selected_data.date_depot}}</dd>
+                </dl>
+                <dl class="mb-3">
+                    <dt>Date d'emission</dt>
+                    <dd>{{selected_data.date_emission}}</dd>
+                </dl>
+                
              
             </div>
           </ng-template> 

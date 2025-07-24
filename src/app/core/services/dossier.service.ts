@@ -19,9 +19,13 @@ export class DossierService {
     return this.http.post(this.url, ressource,ConfigService.addAction('CREER'));
   }
 
-  copyStore(ressource: object) {
-    return this.http.post(this.url+'-copy', ressource,ConfigService.addAction('CREER'));
+  downloadFormat() {
+    return this.http.get(this.url+'-format',ConfigService.addAction('CREER'));
   }
+  import(res:any) {
+    return this.http.post(this.url+'-import',res,ConfigService.addAction('CREER'));
+  }
+  
   show(id: number) {
     return this.http.get(`${this.url}/${id}`, ConfigService.addAction('RECUPERER'));
   }
