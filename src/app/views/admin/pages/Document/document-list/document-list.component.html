@@ -165,7 +165,7 @@
                           <app-statut [status]="d.statut"></app-statut>
                         </td>
                         <td>
-                            <button class="btn btn-sm btn-primary rounded" (click)="open(content, d.fichier_path)">Lire le ficher</button>
+                            <button class="btn btn-sm btn-primary rounded" [disabled]="loading" (click)="open(content, d.fichier_path)">Lire le ficher</button>
                         </td>
                     </tr>
                 

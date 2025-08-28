@@ -21,6 +21,7 @@ import { EmplacementService } from '../../../../../core/services/emplacement.ser
 import { EntiteAdminService } from '../../../../../core/services/entite-admin.service';
 import { ModePassationService } from '../../../../../core/services/mode-passation.service';
 import { TypeMarcheService } from '../../../../../core/services/type-marche.service';
+import { PublicService } from '../../../../../core/services/public.service';
 
 @Component({
   selector: 'app-document-list',
@@ -82,6 +83,7 @@ isBrowser:any
     private toastrService:ToastrService,
     private modalService:NgbModal,
     private offcanvasService :NgbOffcanvas,
+    private publicService:PublicService,
     private localService:LocalStorageService
     ){
       this.isBrowser = isPlatformBrowser(this.platformId);
@@ -375,15 +377,26 @@ getJson(arr:any){
 
 
 	open(content: TemplateRef<any>, url:string) {
-    this.pdfSrc=url
-		this.offcanvasService.open(content, { ariaLabelledBy: 'offcanvas-basic-title', panelClass:'details-panel' }).result.then(
-			(result) => {
-				this.closeResult.set(`Closed with: ${result}`);
-			},
-			(reason) => {
-				this.closeResult.set(`Dismissed ${this.getDismissReason(reason)}`);
-			},
-		);
+
+    this.loading=true
+    this.publicService.getUrls({ paths: [url] }).subscribe((res:any)=>{
+      this.loading=false
+       this.pdfSrc=res[0]
+       window.open( this.pdfSrc,'_blank')
+		// this.offcanvasService.open(content, { ariaLabelledBy: 'offcanvas-basic-title', panelClass:'details-panel' }).result.then(
+		// 	(result) => {
+		// 		this.closeResult.set(`Closed with: ${result}`);
+		// 	},
+		// 	(reason) => {
+		// 		this.closeResult.set(`Dismissed ${this.getDismissReason(reason)}`);
+		// 	},
+		// );
+    },
+    (err:any)=>{
+      this.loading=false
+    AppErrorShow.showError("Gestion des documents",err)
+    })
+   
 	}
 
 	private getDismissReason(reason: any): string {
