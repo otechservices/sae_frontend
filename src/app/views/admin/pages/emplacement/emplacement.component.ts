@@ -43,12 +43,14 @@ buttonsPermission :any|undefined;
     p:0,
     total:0
   }
+  fileInput:any
 
   constructor(
     private cdRef:ChangeDetectorRef,
     private rcService:EmplacementService,
     private toastrService:ToastrService,
     private modalService:NgbModal,
+    private emplacementService:EmplacementService,
     private localService:LocalStorageService
     ){
     
@@ -183,5 +185,35 @@ buttonsPermission :any|undefined;
 getJson(arr:any){
   return JSON.parse(arr)
 }
+
+
+    
+    upload2(event:any){
+    if (event.target.files.length>0) {
+      this.fileInput=event.target.files[0]
+    }
+  }
+  
+      import(){
+
+    this.loading=true
+
+    let formData = new FormData();
+    formData.append('excel_file',this.fileInput);
+
+    this.emplacementService.import(formData).subscribe((res:any)=>{
+      this.toastrService.success(res.message)
+      console.log(res)
+      this.loading=false
+      this.getAll()
+
+  },
+  (err:any)=>{
+    this.loading=false
+    AppErrorShow.showError("Gestion des engagements",err)
+
+   
+  })
+  }
 
 }
