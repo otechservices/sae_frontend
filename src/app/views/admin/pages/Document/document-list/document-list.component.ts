@@ -69,6 +69,7 @@ isBrowser:any
     p:0,
     total:0
   }
+  fileType:any
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
@@ -382,15 +383,27 @@ getJson(arr:any){
     this.publicService.getUrls({ paths: [url] }).subscribe((res:any)=>{
       this.loading=false
        this.pdfSrc=res[0]
-       window.open( this.pdfSrc,'_blank')
-		// this.offcanvasService.open(content, { ariaLabelledBy: 'offcanvas-basic-title', panelClass:'details-panel' }).result.then(
-		// 	(result) => {
-		// 		this.closeResult.set(`Closed with: ${result}`);
-		// 	},
-		// 	(reason) => {
-		// 		this.closeResult.set(`Dismissed ${this.getDismissReason(reason)}`);
-		// 	},
-		// );
+      // window.open( this.pdfSrc,'_blank')
+          const urlParams = new URL(this.pdfSrc!).searchParams; // le ! dit à TS que pdfSrc n'est pas undefined
+          const path = urlParams.get('path');
+          if (path) {
+              const ext = path.split('.').pop()?.toLowerCase();
+              this.fileType = 'other';
+              if (['jpg','jpeg','png','gif','bmp'].includes(ext ?? " ")) this.fileType = 'image';
+              else if (ext === 'pdf') this.fileType = 'pdf';
+              else if (['doc','docx'].includes(ext ?? " ")) this.fileType = 'word';
+              else if (['xls','xlsx'].includes(ext ?? " ")) this.fileType = 'excel';
+                    console.log(this.fileType,ext);
+
+          }
+		this.offcanvasService.open(content, { ariaLabelledBy: 'offcanvas-basic-title', panelClass:'details-panel' }).result.then(
+			(result) => {
+				this.closeResult.set(`Closed with: ${result}`);
+			},
+			(reason) => {
+				this.closeResult.set(`Dismissed ${this.getDismissReason(reason)}`);
+			},
+		);
     },
     (err:any)=>{
       this.loading=false

@@ -1,5 +1,196 @@
-<div id="dwtcontrolContainer" style="width: 100%; height: 400px;"></div>
 
-<button class="btn btn-primary btn-sm" (click)="scanAndCleanBlankPages()">
+<div class="container p-5">
+    <form #addForm="ngForm" (ngSubmit)="create(addForm.value,addForm)">
+    <div class="card">
+           <div class="card-header">
+              <h6 class="card-title" id="modal-basic-title">Scanner un ou plusieurs documents</h6>
+            </div>
+            <div class="card-body" >
+                <div class="row mb-3">
+
+                   <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Nature de document</label>
+                          <ng-select  name="nature_doc" [(ngModel)]="nature_doc" required>
+                            <ng-option *ngFor="let s of natureDocs" [value]="s">{{s}}</ng-option>
+                          </ng-select>
+                      </div>
+
+                   <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Série</label>
+                          <ng-select (change)="getSousSeries($event)"  required>
+                            <ng-option *ngFor="let s of series" [value]="s.id">{{s.name}}</ng-option>
+                          </ng-select>
+                      </div>
+                        <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Sous série</label>
+                          <ng-select (change)="loadDossiers($event)"  required>
+                            <ng-option *ngFor="let s of sous_series" [value]="s.id">{{s.name}}</ng-option>
+                          </ng-select>
+                      </div>
+                    <div class="form-group col-12 col-md-6 mb-3">
+                        <label for="">Dossier</label>
+                        <ng-select name="dossier_id" ngModel  [items]="dossiers" bindLabel="nom" bindValue="id" required>
+                        </ng-select>
+                    </div>
+                    <div class="form-group col-12 col-md-6 mb-3">
+                        <label for="">Objet</label>
+                        <input type="text" name="titre" ngModel class="form-control" required>
+                      </div>
+                         <div class="form-group col-12 mb-3">
+                        <label for="">Description</label>
+                        <input type="text" name="description" ngModel class="form-control" required>
+                      </div>
+                      <ng-container *ngIf="nature_doc === 'Marché public'">
+                        <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Entité administrative</label>
+                          <ng-select name="entite_id" ngModel [items]="entites" bindLabel="name" bindValue="id" required>
+                          </ng-select>  
+                        </div>
+                        <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Type de marché</label>
+                          <ng-select name="type_marche_id" ngModel [items]="tms" bindLabel="name" bindValue="id" required>
+                          </ng-select>  
+                        </div>
+                        <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Mode de passation</label>
+                          <ng-select name="mode_passation_id" ngModel [items]="mps" bindLabel="name" bindValue="id" required>
+                          </ng-select>
+                        </div>
+                        <div class="form-group col-12 col-md-6 mb-3">
+                        <label for="">Titulaire</label>
+                        <input type="text" name="titulaire" ngModel class="form-control" required>
+                      </div>
+                        <div class="form-group col-12 col-md-6 mb-3">
+                        <label for="">N° Sygap</label>
+                        <input type="text" name="numero_sygap" ngModel class="form-control" required>
+                      </div>
+                        <div class="form-group col-12 col-md-6 mb-3">
+                        <label for="">Référence</label>
+                        <input type="text" name="reference" ngModel class="form-control" required>
+                      </div>
+                        <div class="form-group col-12 col-md-6 mb-3">
+                        <label for="">Date approbation</label>
+                        <input type="date" name="date_approbation" ngModel class="form-control" required>
+                      </div>
+
+                      </ng-container>
+
+                      <ng-container *ngIf="nature_doc === 'Courrier départ'">
+                        <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Date émission</label>
+                          <input type="date" name="date_emission" ngModel class="form-control" required>
+                        </div>
+                        <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Date effet</label>
+                          <input type="date" name="date_effet" ngModel class="form-control" required>
+                        </div>
+                          <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Destinataire</label>
+                          <ng-select name="entite_id" ngModel [items]="entites" bindLabel="name" bindValue="id" required>
+                          </ng-select>  
+                        </div>
+                      </ng-container>
+                      <ng-container *ngIf="nature_doc === 'Courrier arrivée'">
+                        <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Date arrivée</label>
+                          <input type="date" name="date_arrivee" ngModel class="form-control" required>
+                        </div>
+                          <div class="form-group col-12 col-md-6 mb-3">
+                          <label for="">Destinataire</label>
+                          <ng-select name="entite_id" ngModel [items]="entites" bindLabel="name" bindValue="id" required>
+                          </ng-select>  
+                        </div>
+                      </ng-container>
+                      <div class="form-group  col-12 col-md-6 mb-3">
+                          <label for="">Nom du dossier</label>
+                          <input type="text" name="nom_dossier" ngModel class="form-control">
+                      </div>
+                      
+                    <div class="form-group  col-12 col-md-6 mb-3">
+                        <label for="">Emplacement</label>
+                        <ng-select name="emplacement_id" ngModel id="">
+                          <ng-option *ngFor="let e of emplacements" [value]="e.id">{{e.name}} ({{e.chemin}})</ng-option>
+                        </ng-select>
+                    </div>                   
+                    <div class="form-group  col-12 col-md-6 mb-3">
+                        <label for="">Emplacement (Précision)</label>
+                        <input type="text" name="emplacement" ngModel class="form-control">
+                    </div>
+
+                    <!-- <div class="form-group mb-3">
+                        <label for="">Fichier</label>
+                        <input type="file"  (change)="upload($event)" class="form-control" required>
+                      </div> -->
+                      <!-- Métadonnées -->
+                       <h6>Liste des métadonnées</h6>
+                  <div class="mb-1" *ngFor="let meta of metadonnees; let i = index">
+                    <div class="input-group">
+
+                    <input type="text" [(ngModel)]="meta.cle" name="cle{{i}}" placeholder="Clé" class="form-control" />
+                    <input type="text" [(ngModel)]="meta.valeur" name="valeur{{i}}" placeholder="Valeur" class="form-control" />
+                    <button type="button" (click)="removeMetadonnee(i)" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
+                   </div>
+
+                  </div>
+
+                  <button type="button" class="btn btn-sm btn-primary" (click)="addMetadonnee()">+ Ajouter une métadonnée</button>
+
+
+                </div>
+               
+                <div class="text-end">
+                  <button class="btn btn-primary btn-sm" type="button" (click)="open(content)" >Commencer le scannage</button>
+                </div>
+              <div *ngIf="scannedDocuments.length > 0">
+  <h3>Documents scannés :</h3>
+  <ol>
+    <li *ngFor="let doc of scannedDocuments; let i = index">
+      <strong>Page {{ i + 1 }} :</strong> {{ doc.file.name }} ({{ (doc.file.size / 1024).toFixed(1) }} Ko)
+
+      <div class="row">
+        <div class="form-group col-12 col-md-6">
+          <label for="">Titre</label>
+          <input type="text" name="title" class="form-control" [(ngModel)]="doc.metadata.title" />
+        </div>
+         <div class="form-group col-12 col-md-6">
+          <label for="">Type</label>
+          <input type="text" name="type"class="form-control" [(ngModel)]="doc.metadata.type" />
+        </div>
+        <div class="form-group col-12 col-md-6">
+          <label for="">Référence</label>
+          <input type="text" name="reference" class="form-control" [(ngModel)]="doc.metadata.reference" />
+        </div>
+        <div class="form-group col-12 col-md-6">
+          <label for="">Description</label>
+          <textarea name="commentaire" class="form-control" [(ngModel)]="doc.metadata.commentaire"></textarea>
+        </div>
+      </div>
+    </li>
+  </ol>
+</div>
+
+
+            </div>
+
+            <div class="card-footer">
+              <button type="submit" class="btn btn-outline-dark" [disabled]="addForm.invalid || loading" >Sauvegarder <app-loading [isVisible]="loading"></app-loading></button>
+            </div>
+    </div>   
+    </form>
+</div>
+
+  <ng-template #content let-offcanvas>
+	<div class="offcanvas-header">
+		<h4 class="offcanvas-title" id="offcanvas-basic-title">Scannage</h4>
+		<button type="button" class="btn-close" aria-label="Close" (click)="offcanvas.dismiss('Cross click')"></button>
+	</div>
+	<div class="offcanvas-body">
+   <div id="dwtcontrolContainer" style="width: 100%; height: 100%;"></div>
+	</div>
+  <div class="offcanvas-footer">
+<button class="btn btn-primary btn-sm" (click)="scanAndRemoveBlankPages()">
   Scanner et Supprimer Pages Vides
 </button>
+  </div>
+</ng-template>
+

@@ -1,6 +1,6 @@
 import { NestedTreeControl } from '@angular/cdk/tree';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Component, Inject, PLATFORM_ID, signal, TemplateRef, WritableSignal } from '@angular/core';
+import { Component, Inject, PLATFORM_ID, signal, TemplateRef, ViewEncapsulation, WritableSignal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTreeModule, MatTreeNestedDataSource } from '@angular/material/tree';
@@ -8,6 +8,8 @@ import { NgbModal, NgbModule, NgbOffcanvas, OffcanvasDismissReasons } from '@ng-
 import { NgxExtendedPdfViewerModule } from 'ngx-extended-pdf-viewer';
 import { DocumentService } from '../../../../../core/services/document.service';
 import { AppErrorShow } from '../../../../../core/utils/app-error-show';
+import { PublicService } from '../../../../../core/services/public.service';
+import { LoadingComponent } from '../../../../components/loading/loading.component';
 
 
 interface FileNode {
@@ -32,10 +34,13 @@ export interface Item {
     MatIconModule,
     MatButtonModule,
     NgxExtendedPdfViewerModule,
-    NgbModule
+    NgbModule,
+    LoadingComponent,
   ],
   templateUrl: './document-tree.component.html',
-  styleUrl: './document-tree.component.css'
+  styleUrl: './document-tree.component.css',
+    encapsulation: ViewEncapsulation.None
+  
 })
 export class DocumentTreeComponent {
  treeControl = new NestedTreeControl<FileNode>(node => node.children);
@@ -44,14 +49,14 @@ pdfSrc:any=""
 closeResult: WritableSignal<string> = signal('');
 isBrowser:any
 active = 1;
-
+loading = false;
 items: Item[] = []; // contenu actuel affiché
 history: Item[][] = []; // pour revenir en arrière
 currentPath: string[] = [];
-
+fileType:any
   constructor(
         @Inject(PLATFORM_ID) private platformId: Object,
-    
+        private publicService:PublicService,
         private offcanvasService :NgbOffcanvas,
         private documentService: DocumentService, // Replace with actual service
     
@@ -82,15 +87,42 @@ currentPath: string[] = [];
 
 
     open(content: TemplateRef<any>, url:string) {
-      this.pdfSrc=url
-      this.offcanvasService.open(content, { ariaLabelledBy: 'offcanvas-basic-title', panelClass:'details-panel' }).result.then(
-        (result) => {
-          this.closeResult.set(`Closed with: ${result}`);
-        },
-        (reason) => {
-          this.closeResult.set(`Dismissed ${this.getDismissReason(reason)}`);
-        },
-      );
+       this.loading=true
+    this.publicService.getUrls({ paths: [url] }).subscribe((res:any)=>{
+      this.loading=false
+       this.pdfSrc=res[0]
+
+       console.log(res[0]);
+      // window.open( this.pdfSrc,'_blank')
+
+
+       // Déterminer le type de fichier
+    const urlParams = new URL(this.pdfSrc!).searchParams; // le ! dit à TS que pdfSrc n'est pas undefined
+const path = urlParams.get('path');
+if (path) {
+    const ext = path.split('.').pop()?.toLowerCase();
+    this.fileType = 'other';
+    if (['jpg','jpeg','png','gif','bmp'].includes(ext ?? " ")) this.fileType = 'image';
+    else if (ext === 'pdf') this.fileType = 'pdf';
+    else if (['doc','docx'].includes(ext ?? " ")) this.fileType = 'word';
+    else if (['xls','xlsx'].includes(ext ?? " ")) this.fileType = 'excel';
+          console.log(this.fileType,ext);
+
+}
+
+		this.offcanvasService.open(content, { ariaLabelledBy: 'offcanvas-basic-title', panelClass:'details-panel' }).result.then(
+			(result) => {
+				this.closeResult.set(`Closed with: ${result}`);
+			},
+			(reason) => {
+				this.closeResult.set(`Dismissed ${this.getDismissReason(reason)}`);
+			},
+		);
+    },
+    (err:any)=>{
+      this.loading=false
+    AppErrorShow.showError("Gestion des documents",err)
+    })
     }
   
     private getDismissReason(reason: any): string {
@@ -104,9 +136,9 @@ currentPath: string[] = [];
       }
     }
 
-    openFolder(item: Item) {
+    openFolder(content:any, item: Item) {
   if (item.type === 'file') {
-    window.open(item.path, '_blank');
+   this.openFile(content,item.path)
     return;
   }
 
@@ -116,6 +148,46 @@ currentPath: string[] = [];
     this.currentPath.push(item.name);
   }
 }
+	openFile(content:any, url:string|undefined) {
+
+    this.loading=true
+    this.publicService.getUrls({ paths: [url] }).subscribe((res:any)=>{
+      this.loading=false
+       this.pdfSrc=res[0]
+
+       console.log(res[0]);
+      // window.open( this.pdfSrc,'_blank')
+
+
+       // Déterminer le type de fichier
+    const urlParams = new URL(this.pdfSrc!).searchParams; // le ! dit à TS que pdfSrc n'est pas undefined
+const path = urlParams.get('path');
+if (path) {
+    const ext = path.split('.').pop()?.toLowerCase();
+    this.fileType = 'other';
+    if (['jpg','jpeg','png','gif','bmp'].includes(ext ?? " ")) this.fileType = 'image';
+    else if (ext === 'pdf') this.fileType = 'pdf';
+    else if (['doc','docx'].includes(ext ?? " ")) this.fileType = 'word';
+    else if (['xls','xlsx'].includes(ext ?? " ")) this.fileType = 'excel';
+          console.log(this.fileType,ext);
+
+}
+
+		this.offcanvasService.open(content, { ariaLabelledBy: 'offcanvas-basic-title', panelClass:'details-panel' }).result.then(
+			(result) => {
+				this.closeResult.set(`Closed with: ${result}`);
+			},
+			(reason) => {
+				this.closeResult.set(`Dismissed ${this.getDismissReason(reason)}`);
+			},
+		);
+    },
+    (err:any)=>{
+      this.loading=false
+    AppErrorShow.showError("Gestion des documents",err)
+    })
+   
+	}
 
     goBack() {
   if (this.history.length > 0) {

@@ -42,6 +42,11 @@ url = ConfigService.toApiUrl('documents');
   state(id: number) {
     return this.http.get(`${this.url}/${id}/status`, ConfigService.addAction('CHANGER_STATUT'));
   }
+
+    storeFromScanner(ressource: object) {
+    return this.http.post(`${this.url}-from-scanner`, ressource,ConfigService.addAction('CREER'));
+  }
+
   setStatus(id:any,status:any){
       return this.http.get<any>(`${this.url}${id}/state/${status}`,
        ConfigService.addAction('CHANGER_STATUT'));
