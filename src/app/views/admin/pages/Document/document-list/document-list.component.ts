@@ -196,18 +196,15 @@ isBrowser:any
       }
 
 
-  upload(ev:any){
-    this.fileInput=ev.target.files[0]
-    if (this.fileInput) {
-      const fileExtension = this.fileInput.name.split('.').pop()?.toLowerCase();
-      if (fileExtension !== 'pdf') {
-        this.toastrService.error('Seul les fichiers PDF sont autorisés.');
-        this.fileInput = null;
-      } else {
-        this.toastrService.success('Fichier PDF valide.');
-      }
-    }
+upload(ev: any) {
+  const files: FileList = ev.target.files;
+  this.fileInput = []; // tableau pour stocker les fichiers sélectionnés
+
+  if (files && files.length > 0) {
+    this.fileInput = Array.from(files); // convertir FileList en tableau
+    this.toastrService.success(`${this.fileInput.length} fichier(s) sélectionné(s).`);
   }
+}
 
   add(content:any){
     this.modalService.open(content,{size:'lg'});
@@ -253,7 +250,9 @@ isBrowser:any
       this.toastrService.error("Veuillez choisir un fichier PDF");
       return;
     }
-    formData.append('fichier', this.fileInput);
+     this.fileInput.forEach((file:any, index:any) => {
+      formData.append('files[]', file, file.name);
+    });
 
     const metas: Record<string, string>[] = [];
     this.metadonnees.forEach(meta => {

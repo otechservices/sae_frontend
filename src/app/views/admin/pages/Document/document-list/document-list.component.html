@@ -228,6 +228,10 @@
                         <label for="">Objet</label>
                         <input type="text" name="titre" ngModel class="form-control" required>
                       </div>
+                       <div class="form-group  col-12 col-md-6 mb-3">
+                          <label for="">Nom du dossier</label>
+                          <input type="text" name="nom_dossier" ngModel class="form-control">
+                      </div>
                          <div class="form-group col-12 mb-3">
                         <label for="">Description</label>
                         <input type="text" name="description" ngModel class="form-control" required>
@@ -253,7 +257,7 @@
                         <input type="text" name="titulaire" ngModel class="form-control" required>
                       </div>
                         <div class="form-group col-12 col-md-6 mb-3">
-                        <label for="">N° Sygap</label>
+                        <label for="">N° Sigfip</label>
                         <input type="text" name="numero_sygap" ngModel class="form-control" required>
                       </div>
                         <div class="form-group col-12 col-md-6 mb-3">
@@ -308,7 +312,7 @@
 
                     <div class="form-group mb-3">
                         <label for="">Fichier</label>
-                        <input type="file"  (change)="upload($event)" class="form-control" required>
+                        <input type="file"  (change)="upload($event)" multiple class="form-control" required>
                       </div>
                       <!-- Métadonnées -->
                        <h6>Liste des métadonnées</h6>
@@ -414,7 +418,7 @@
                         <input type="text" name="titulaire" [(ngModel)]="selected_data.titulaire" class="form-control" required>
                       </div>
                         <div class="form-group col-12 col-md-6 mb-3">
-                        <label for="">N° Sygap</label>
+                        <label for="">N° Sigfip</label>
                         <input type="text" name="numero_sygap" [(ngModel)]="selected_data.numero_sygap" class="form-control" required>
                       </div>
                         <div class="form-group col-12 col-md-6 mb-3">
