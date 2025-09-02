@@ -13,6 +13,8 @@ import { SampleSearchPipe } from '../../../../../core/pipes/sample-search.pipe';
 import { LoadingComponent } from '../../../../components/loading/loading.component';
 import { RegleConservationService } from '../../../../../core/services/regle-conservation.service';
 import { SerieService } from '../../../../../core/services/serie.service';
+import { DocumentService } from '../../../../../core/services/document.service';
+import { EmplacementService } from '../../../../../core/services/emplacement.service';
 
 @Component({
   selector: 'app-dossier-list',
@@ -38,6 +40,7 @@ buttonsPermission :any|undefined;
   regles:any[]=[]
   series:any[]=[]
   sous_series:any[]=[]
+  emplacements:any[]=[]
   actions:any
   actions2:any[]=["list","add","show","edit","delete","status"]
   actionChosen:any
@@ -47,6 +50,8 @@ buttonsPermission :any|undefined;
     p:1,
     total:0
   }
+  remoteSearchData: any[] = []
+  isPaginate=false
 
   constructor(
     private cdRef:ChangeDetectorRef,
@@ -55,6 +60,9 @@ buttonsPermission :any|undefined;
     private rgService:RegleConservationService,
     private toastrService:ToastrService,
     private modalService:NgbModal,
+    private documentService:DocumentService,
+        private empService:EmplacementService,
+  
     private localService:LocalStorageService
     ){
     
@@ -74,8 +82,18 @@ buttonsPermission :any|undefined;
   init(){
     this.getAll()
     this.getRC()
+        this.getEmplacements()
     this.getSeries()
   }
+
+    getEmplacements(){
+      this.empService.getAll().subscribe((res:any)=>{
+        this.emplacements=res.data
+      },
+      (err:any)=>{
+      AppErrorShow.showError("Gestion des documents",err)
+      })
+    }
 
     getRC(){
     this.rgService.getAll().subscribe((res:any)=>{
@@ -88,7 +106,7 @@ buttonsPermission :any|undefined;
 
 
   getAll(){
-    this.dossierService.getAll().subscribe((res:any)=>{
+    this.dossierService.getAll(this.pg.p).subscribe((res:any)=>{
       this.data=res.data?.data
       this.dossiers=res.data?.data
       this.pg.total=res.data?.total
@@ -172,8 +190,55 @@ buttonsPermission :any|undefined;
   })
   }
 
+  
+upload(ev: any) {
+  const files: FileList = ev.target.files;
+  this.fileInput = []; // tableau pour stocker les fichiers sélectionnés
+
+  if (files && files.length > 0) {
+    this.fileInput = Array.from(files); // convertir FileList en tableau
+    this.toastrService.success(`${this.fileInput.length} fichier(s) sélectionné(s).`);
+  }
+}
+
+    onSearchChange() {
+  const localResults = this.data.filter(d => d.info?.numero_sygap?.includes(this.search_text));
+  if (this.search_text.length > 2 && localResults.length === 0) {
+    this.searchRemotely();
+  }
+}
+
+  searchRemotely() {
+  if (!this.search_text || this.search_text.trim().length < 2) return;
+
+  this.loading = true;
+
+  this.dossierService.search({search:this.search_text}).subscribe({
+    next: (result:any) => {
+      this.remoteSearchData = result.data;
+      this.data = this.remoteSearchData;
+      this.pg.p=1
+      this.pg.total=this.data.length
+      this.loading = false;
+    },
+    error: (err:any) => {
+      console.error(err);
+      this.loading = false;
+    }
+  });
+}
+
+resetSearch() {
+  this.search_text = '';
+  this.isPaginate=true;
+  this.pg.p = 1; // reset pagination si utilisée
+  this.getAll(); // méthode pour recharger les données initiales
+}
+
+
   getPage(event:any){
     this.pg.p=event
+    this.getAll()
   }
 
 
@@ -262,5 +327,50 @@ buttonsPermission :any|undefined;
     }
 
 
+
+    import2(value:any){
+      this.uploadFilesInChunks(this.fileInput,value.emplacement_id)
+    
+  }
+
+
+  uploadFilesInChunks(files: File[],emplacement_id:any, chunkSize: number = 5) {
+  const chunks: File[][] = [];
+
+  // Découpage en lots
+  for (let i = 0; i < files.length; i += chunkSize) {
+    chunks.push(files.slice(i, i + chunkSize));
+  }
+
+  let current = 0;
+  const uploadNext = () => {
+    if (current >= chunks.length) {
+      this.toastrService.success("Tous les fichiers ont été importés avec succès.");
+      this.getAll();
+      this.loading = false;
+      return;
+    }
+
+    const formData = new FormData();
+    chunks[current].forEach(file => formData.append('files[]', file, file.name));
+    formData.append('id', this.selected_data.id);
+    formData.append('emplacement_id', emplacement_id);
+
+    this.documentService.importAll(formData).subscribe({
+      next: (res: any) => {
+        this.toastrService.success(`Lot ${current + 1}/${chunks.length} importé.`);
+        current++;
+        uploadNext(); // passer au lot suivant
+      },
+      error: (err: any) => {
+        this.loading = false;
+        AppErrorShow.showError("Gestion des documents", err);
+      }
+    });
+  };
+
+  this.loading = true;
+  uploadNext();
+}
 
 }

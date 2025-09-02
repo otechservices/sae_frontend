@@ -30,6 +30,7 @@
                 <thead class="">
                     <tr>
                         <th style="width: 10px;">#</th>
+                         <th>N° Sigmap</th>
                         <th>Titre</th>
                         <th>Métadonnées</th>
                         <th>Dossier</th>
@@ -156,6 +157,7 @@
                                 <li *ngFor="let m of d.metadonnees">{{m.cle}}</li>
                             </ul>
                         </td>
+                        <td>{{d.dossier?.info?.numero_sygap}}</td>
                         <td>{{d.dossier?.nom}}</td>
                         <td>{{d.date_depot | date:"dd-MM-yyyy HH:mm:ss"}}</td>
                         <td>{{d.date_validation | date:"dd-MM-yyyy HH:mm:ss"}}</td>
@@ -199,6 +201,24 @@
             </div>
             <div class="modal-body" >
                 <div class="row mb-3">
+                     <!-- Choix dossier direct / dossier en lot -->
+                    <div class="form-group col-12 mb-3">
+                      <label for="">Type de dépôt</label>
+                      <ng-select name="type_depot" [(ngModel)]="typeDepot" required>
+                        <ng-option [value]="'direct'">Dossier direct</ng-option>
+                        <ng-option [value]="'lot'">Dossier en lot</ng-option>
+                      </ng-select>
+                    </div>
+
+                    <!-- Si dossier en lot, ajouter numéro SIGMAP pour sous-dossier -->
+                    <div class="form-group col-12 mb-3" *ngIf="typeDepot === 'lot'">
+                      <label for="">Numéro SIGMAP sous-dossier</label>
+                      <input type="text" name="numero_sous_dossier" ngModel class="form-control" placeholder="">
+                    </div>
+                     <div class="form-group col-12 mb-3" *ngIf="typeDepot === 'lot'">
+                      <label for="">Nombre de sous-dossier</label>
+                      <input type="text" name="nombre_de_lot" ngModel class="form-control" placeholder="">
+                    </div>
 
                    <div class="form-group col-12 col-md-6 mb-3">
                           <label for="">Nature de document</label>
@@ -310,7 +330,7 @@
                         <input type="text" name="emplacement" ngModel class="form-control">
                     </div>
 
-                    <div class="form-group mb-3">
+                    <div class="form-group mb-3" *ngIf="typeDepot === 'direct'">
                         <label for="">Fichier</label>
                         <input type="file"  (change)="upload($event)" multiple class="form-control" required>
                       </div>

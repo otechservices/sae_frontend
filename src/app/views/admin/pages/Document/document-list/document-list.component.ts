@@ -70,6 +70,7 @@ isBrowser:any
     total:0
   }
   fileType:any
+  typeDepot="direct"
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
@@ -246,13 +247,18 @@ upload(ev: any) {
         formData.append(key, value[key]);
       }
     }   
-    if (this.fileInput==undefined || this.fileInput==null) {
-      this.toastrService.error("Veuillez choisir un fichier PDF");
-      return;
+   
+
+    if (this.typeDepot=="direct") {
+       if (this.fileInput==undefined || this.fileInput==null) {
+        this.toastrService.error("Veuillez choisir un fichier PDF");
+        return;
+      }
+         this.fileInput.forEach((file:any, index:any) => {
+          formData.append('files[]', file, file.name);
+        });
     }
-     this.fileInput.forEach((file:any, index:any) => {
-      formData.append('files[]', file, file.name);
-    });
+  
 
     const metas: Record<string, string>[] = [];
     this.metadonnees.forEach(meta => {
