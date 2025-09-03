@@ -45,13 +45,14 @@
 
 <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-3">
   <div class="col" *ngFor="let item of items">
-    <div class="card h-100 shadow-sm cursor-pointer" (click)="openFolder(item)">
+    <div class="card h-100 shadow-sm cursor-pointer" (click)="openFolder(content,item)">
       <div class="card-body text-center">
         <div class="fs-2">
           <i class="bi" [ngClass]="{
             'bi-folder-fill': item.type === 'folder' || item.type === 'sous_serie' || item.type === 'serie',
             'bi-file-earmark-text': item.type === 'file'
           }"></i>
+          <app-loading [isVisible]="loading"></app-loading>
         </div>
         <h6 class="card-title mt-2">{{ item.name }}</h6>
       </div>
@@ -75,9 +76,20 @@
 		<button type="button" class="btn-close" aria-label="Close" (click)="offcanvas.dismiss('Cross click')"></button>
 	</div>
 	<div class="offcanvas-body">
-       <ng-container *ngIf="isBrowser">
-        <ngx-extended-pdf-viewer [src]="pdfSrc" useBrowserLocale="true"></ngx-extended-pdf-viewer>
+       <ng-container *ngIf="isBrowser && fileType=='pdf'">
+        <ngx-extended-pdf-viewer 
+        [src]="pdfSrc" 
+         [showDownloadButton]="false"
+        [showPrintButton]="false"
+        useBrowserLocale="true"></ngx-extended-pdf-viewer>
         </ng-container>
+
+         <ng-container *ngIf="isBrowser && fileType=='image'">
+         <div class="text-center">
+              <img [src]="pdfSrc" alt="image" style="width: 90%;" />
+            </div>
+        
+          </ng-container>
 
 	</div>
 </ng-template>

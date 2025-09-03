@@ -21,6 +21,7 @@ import { EmplacementService } from '../../../../../core/services/emplacement.ser
 import { EntiteAdminService } from '../../../../../core/services/entite-admin.service';
 import { ModePassationService } from '../../../../../core/services/mode-passation.service';
 import { TypeMarcheService } from '../../../../../core/services/type-marche.service';
+import { PublicService } from '../../../../../core/services/public.service';
 
 @Component({
   selector: 'app-document-list',
@@ -68,6 +69,8 @@ isBrowser:any
     p:0,
     total:0
   }
+  fileType:any
+  typeDepot="direct"
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
@@ -82,6 +85,8 @@ isBrowser:any
     private toastrService:ToastrService,
     private modalService:NgbModal,
     private offcanvasService :NgbOffcanvas,
+    private publicService:PublicService,
+    private rcService:DocumentService,
     private localService:LocalStorageService
     ){
       this.isBrowser = isPlatformBrowser(this.platformId);
@@ -193,18 +198,15 @@ isBrowser:any
       }
 
 
-  upload(ev:any){
-    this.fileInput=ev.target.files[0]
-    if (this.fileInput) {
-      const fileExtension = this.fileInput.name.split('.').pop()?.toLowerCase();
-      if (fileExtension !== 'pdf') {
-        this.toastrService.error('Seul les fichiers PDF sont autorisés.');
-        this.fileInput = null;
-      } else {
-        this.toastrService.success('Fichier PDF valide.');
-      }
-    }
+upload(ev: any) {
+  const files: FileList = ev.target.files;
+  this.fileInput = []; // tableau pour stocker les fichiers sélectionnés
+
+  if (files && files.length > 0) {
+    this.fileInput = Array.from(files); // convertir FileList en tableau
+    this.toastrService.success(`${this.fileInput.length} fichier(s) sélectionné(s).`);
   }
+}
 
   add(content:any){
     this.modalService.open(content,{size:'lg'});
@@ -246,11 +248,18 @@ isBrowser:any
         formData.append(key, value[key]);
       }
     }   
-    if (this.fileInput==undefined || this.fileInput==null) {
-      this.toastrService.error("Veuillez choisir un fichier PDF");
-      return;
+   
+
+    if (this.typeDepot=="direct") {
+       if (this.fileInput==undefined || this.fileInput==null) {
+        this.toastrService.error("Veuillez choisir un fichier PDF");
+        return;
+      }
+         this.fileInput.forEach((file:any, index:any) => {
+          formData.append('files[]', file, file.name);
+        });
     }
-    formData.append('fichier', this.fileInput);
+  
 
     const metas: Record<string, string>[] = [];
     this.metadonnees.forEach(meta => {
@@ -375,7 +384,24 @@ getJson(arr:any){
 
 
 	open(content: TemplateRef<any>, url:string) {
-    this.pdfSrc=url
+
+    this.loading=true
+    this.publicService.getUrls({ paths: [url] }).subscribe((res:any)=>{
+      this.loading=false
+       this.pdfSrc=res[0]
+      // window.open( this.pdfSrc,'_blank')
+          const urlParams = new URL(this.pdfSrc!).searchParams; // le ! dit à TS que pdfSrc n'est pas undefined
+          const path = urlParams.get('path');
+          if (path) {
+              const ext = path.split('.').pop()?.toLowerCase();
+              this.fileType = 'other';
+              if (['jpg','jpeg','png','gif','bmp'].includes(ext ?? " ")) this.fileType = 'image';
+              else if (ext === 'pdf') this.fileType = 'pdf';
+              else if (['doc','docx'].includes(ext ?? " ")) this.fileType = 'word';
+              else if (['xls','xlsx'].includes(ext ?? " ")) this.fileType = 'excel';
+                    console.log(this.fileType,ext);
+
+          }
 		this.offcanvasService.open(content, { ariaLabelledBy: 'offcanvas-basic-title', panelClass:'details-panel' }).result.then(
 			(result) => {
 				this.closeResult.set(`Closed with: ${result}`);
@@ -384,6 +410,12 @@ getJson(arr:any){
 				this.closeResult.set(`Dismissed ${this.getDismissReason(reason)}`);
 			},
 		);
+    },
+    (err:any)=>{
+      this.loading=false
+    AppErrorShow.showError("Gestion des documents",err)
+    })
+   
 	}
 
 	private getDismissReason(reason: any): string {
@@ -398,12 +430,12 @@ getJson(arr:any){
 	}
 
 
-    upload2(event:any){
+  upload2(event:any){
     if (event.target.files.length>0) {
       this.fileInput=event.target.files[0]
     }
   }
-    upload3(event:any){
+  upload3(event:any){
     if (event.target.files.length>0) {
       this.fileInput2=event.target.files
     }
@@ -414,10 +446,13 @@ getJson(arr:any){
     this.loading=true
 
     let formData = new FormData();
-    formData.append('files',this.fileInput2);
     formData.append('code',value.code);
+    
+      for (let i = 0; i < this.fileInput2.length; i++) {
+          formData.append('files[]', this.fileInput2[i]);
+      }
   
-    this.docService.import(formData).subscribe((res:any)=>{
+    this.rcService.import(formData).subscribe((res:any)=>{
       this.toastrService.success(res.message)
       this.loading=false
       this.getAll()

@@ -3,18 +3,24 @@
 
       <div class="row">
         <div class="p-1 mb-3 card">
-          <div class="d-flex justify-content-between">
-      <button class="btn btn-sm btn-info" *ngIf="buttonsPermission.add"  (click)="add(addContent)">Ajouter</button>
-             <button class="btn btn-sm btn-success mx-1" *ngIf="buttonsPermission.add" [disabled]="loading" (click)="downloadImportFile()">Télécharger le canevas d'import</button>
-              <button class="btn btn-sm btn-danger mx-1" (click)="add(importContent)" *ngIf="buttonsPermission.add" >Importer</button>
+     
+           <div class="d-flex justify-content-between">
+          <div class="">
+            <button class="btn btn-sm btn-info" *ngIf="buttonsPermission.add"  (click)="add(addContent)">Ajouter</button>
+                  <button class="btn btn-sm btn-success mx-1" *ngIf="buttonsPermission.add" [disabled]="loading" (click)="downloadImportFile()">Télécharger le canevas d'import</button>
+                    <button class="btn btn-sm btn-danger mx-1" (click)="add(importContent)" *ngIf="buttonsPermission.add" >Importer</button>
+                  <button class="btn btn-sm btn-primary mx-1" (click)="add(importContent2)" *ngIf="buttonsPermission.add" >Charger plus de fichier</button>
 
-            <div class="align-self-center">
-                <select class="form-control me-2" name=""  id="">
-                    <option value="">Filtrer</option>
-                </select>
-            </div>
-            <div class="">
-                <input type="text" class="input-search" name="search_text" [(ngModel)]="search_text" placeholder="Rechercher..">
+              </div>
+           
+            <div class="align-self-center d-flex">
+                <div class="input-group">
+                    <select class="form-select" id="inputGroupSelect04" aria-label="Example select with button addon">
+                    <option value="">Filtrer Par</option>
+                    </select>
+                    <input type="text" class="form-control" name="search_text" [(ngModel)]="search_text"   (ngModelChange)="onSearchChange()" placeholder="Rechercher..">
+                    <button (click)="resetSearch()" class="btn btn-outline-primary" type="button"><i class="fa fa-rotate-left" aria-hidden="true"></i> </button>
+                </div>
             </div>
         </div>
           <div class="card-body">
@@ -25,6 +31,7 @@
                 <thead class="">
                     <tr>
                         <th style="width: 10px;">#</th>
+                        <th>N° Sigmap</th>
                         <th>Dossier</th>
                         <th>Dossier Parent</th>
                         <th>Règle de conservation</th>
@@ -142,8 +149,12 @@
                                         ></button>
                                     </div>
                                     </td>
+                        <td>{{d.info?.numero_sygap}}</td>
                         <td>{{d.nom}}</td>
-                        <td>{{d.dossier_parent?.nom}}</td>
+                        <td>
+                          {{d.dossier_parent?.nom}} <br>
+                        <span style="font-size: small;">{{d.dossier_parent?.emplacement}}</span>
+                        </td>
                         <td>{{d.regle_conservation?.nom}}</td>
                         <td>
                             <ul>
@@ -317,6 +328,32 @@
                         <input type="file" (change)="upload2($event)">
                     </div>
                 </div>
+               
+            </div>
+            <div class="modal-footer">
+              <button type="submit" class="btn btn-outline-dark" [disabled]="addForm.invalid || loading" >Sauvegarder <app-loading [isVisible]="loading"></app-loading></button>
+            </div>
+        </form>
+          </ng-template>
+
+             <ng-template  #importContent2 let-c="close" let-d="dismiss">
+          <form #addForm="ngForm" (ngSubmit)="import2(addForm.value)">
+            <div class="modal-header">
+              <h6 class="modal-title" id="modal-basic-title">Charger plus de données</h6>
+              <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
+            </div>
+            <div class="modal-body" >
+
+                   <div class="form-group">
+                        <label for="">Emplacement</label>
+                        <ng-select name="emplacement_id" ngModel id="">
+                          <ng-option *ngFor="let e of emplacements" [value]="e.id">{{e.name}} ({{e.chemin}})</ng-option>
+                        </ng-select>
+                    </div>      
+                  <div class="form-group mb-3" >
+                        <label for="">Fichier</label>
+                        <input type="file"  (change)="upload($event)" multiple class="form-control" required>
+                      </div>
                
             </div>
             <div class="modal-footer">

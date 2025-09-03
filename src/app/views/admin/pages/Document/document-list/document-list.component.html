@@ -7,7 +7,7 @@
             <div class="d">
               <button class="btn btn-sm btn-info mx-1" *ngIf="buttonsPermission.add" (click)="add(addContent)">Ajouter</button>
               <button class="btn btn-sm btn-info mx-1" *ngIf="buttonsPermission.add" [routerLink]="['/admin/scanner']">Scanner</button>
-              <button class="btn btn-sm btn-danger mx-1" (click)="add(importContent)" *ngIf="buttonsPermission.add" >Importer</button>
+              <!-- <button class="btn btn-sm btn-danger mx-1" (click)="add(importContent)" *ngIf="buttonsPermission.add" >Importer</button> -->
 
             </div>
         <div class="d-flex">
@@ -30,6 +30,7 @@
                 <thead class="">
                     <tr>
                         <th style="width: 10px;">#</th>
+                         <th>N° Sigmap</th>
                         <th>Titre</th>
                         <th>Métadonnées</th>
                         <th>Dossier</th>
@@ -156,6 +157,7 @@
                                 <li *ngFor="let m of d.metadonnees">{{m.cle}}</li>
                             </ul>
                         </td>
+                        <td>{{d.dossier?.info?.numero_sygap}}</td>
                         <td>{{d.dossier?.nom}}</td>
                         <td>{{d.date_depot | date:"dd-MM-yyyy HH:mm:ss"}}</td>
                         <td>{{d.date_validation | date:"dd-MM-yyyy HH:mm:ss"}}</td>
@@ -165,7 +167,7 @@
                           <app-statut [status]="d.statut"></app-statut>
                         </td>
                         <td>
-                            <button class="btn btn-sm btn-primary rounded" (click)="open(content, d.fichier_path)">Lire le ficher</button>
+                            <button class="btn btn-sm btn-primary rounded" [disabled]="loading" (click)="open(content, d.fichier_path)">Lire le ficher</button>
                         </td>
                     </tr>
                 
@@ -199,6 +201,24 @@
             </div>
             <div class="modal-body" >
                 <div class="row mb-3">
+                     <!-- Choix dossier direct / dossier en lot -->
+                    <div class="form-group col-12 mb-3">
+                      <label for="">Type de dépôt</label>
+                      <ng-select name="type_depot" [(ngModel)]="typeDepot" required>
+                        <ng-option [value]="'direct'">Dossier direct</ng-option>
+                        <ng-option [value]="'lot'">Dossier en lot</ng-option>
+                      </ng-select>
+                    </div>
+
+                    <!-- Si dossier en lot, ajouter numéro SIGMAP pour sous-dossier -->
+                    <div class="form-group col-12 mb-3" *ngIf="typeDepot === 'lot'">
+                      <label for="">Numéro SIGMAP sous-dossier</label>
+                      <input type="text" name="numero_sous_dossier" ngModel class="form-control" placeholder="">
+                    </div>
+                     <div class="form-group col-12 mb-3" *ngIf="typeDepot === 'lot'">
+                      <label for="">Nombre de sous-dossier</label>
+                      <input type="text" name="nombre_de_lot" ngModel class="form-control" placeholder="">
+                    </div>
 
                    <div class="form-group col-12 col-md-6 mb-3">
                           <label for="">Nature de document</label>
@@ -228,6 +248,10 @@
                         <label for="">Objet</label>
                         <input type="text" name="titre" ngModel class="form-control" required>
                       </div>
+                       <div class="form-group  col-12 col-md-6 mb-3">
+                          <label for="">Nom du dossier</label>
+                          <input type="text" name="nom_dossier" ngModel class="form-control">
+                      </div>
                          <div class="form-group col-12 mb-3">
                         <label for="">Description</label>
                         <input type="text" name="description" ngModel class="form-control" required>
@@ -253,7 +277,7 @@
                         <input type="text" name="titulaire" ngModel class="form-control" required>
                       </div>
                         <div class="form-group col-12 col-md-6 mb-3">
-                        <label for="">N° Sygap</label>
+                        <label for="">N° Sigfip</label>
                         <input type="text" name="numero_sygap" ngModel class="form-control" required>
                       </div>
                         <div class="form-group col-12 col-md-6 mb-3">
@@ -306,9 +330,9 @@
                         <input type="text" name="emplacement" ngModel class="form-control">
                     </div>
 
-                    <div class="form-group mb-3">
+                    <div class="form-group mb-3" *ngIf="typeDepot === 'direct'">
                         <label for="">Fichier</label>
-                        <input type="file"  (change)="upload($event)" class="form-control" required>
+                        <input type="file"  (change)="upload($event)" multiple class="form-control" required>
                       </div>
                       <!-- Métadonnées -->
                        <h6>Liste des métadonnées</h6>
@@ -414,7 +438,7 @@
                         <input type="text" name="titulaire" [(ngModel)]="selected_data.titulaire" class="form-control" required>
                       </div>
                         <div class="form-group col-12 col-md-6 mb-3">
-                        <label for="">N° Sygap</label>
+                        <label for="">N° Sigfip</label>
                         <input type="text" name="numero_sygap" [(ngModel)]="selected_data.numero_sygap" class="form-control" required>
                       </div>
                         <div class="form-group col-12 col-md-6 mb-3">
@@ -580,8 +604,17 @@
 		<button type="button" class="btn-close" aria-label="Close" (click)="offcanvas.dismiss('Cross click')"></button>
 	</div>
 	<div class="offcanvas-body">
-       <ng-container *ngIf="isBrowser">
-        <ngx-extended-pdf-viewer [src]="pdfSrc" useBrowserLocale="true"></ngx-extended-pdf-viewer>
+       <ng-container *ngIf="isBrowser && fileType=='pdf'">
+        <ngx-extended-pdf-viewer 
+        [src]="pdfSrc"
+         [showDownloadButton]="false"
+         [showPrintButton]="false"
+        useBrowserLocale="true"></ngx-extended-pdf-viewer>
+        </ng-container>
+           <ng-container *ngIf="isBrowser && fileType=='image'">
+            <div class="text-center">
+              <img [src]="pdfSrc" alt="image" style="width: 90%;" />
+            </div>
         </ng-container>
 
 	</div>
@@ -596,13 +629,13 @@
             </div>
             <div class="modal-body" >
                 <div class="row mb-3">
-                     <div class="form-group col-12 col-md-6 mb-3">
-                        <label for="">Code</label>
-                        <input type="text" name="code" ngModel class="form-control">
+                      <div class="form-group col-12  mb-3">
+                      <label for="">Code</label>
+                      <input type="text" name="code" ngModel class="form-control" required>
                     </div>
-                    <div class="form-group">
+                    <div class="form-group col-12">
                         <label for="">Fichier</label>
-                        <input type="file" (change)="upload3($event)">
+                        <input type="file" class="form-control" (change)="upload3($event)" multiple>
                     </div>
                 </div>
                

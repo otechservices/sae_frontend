@@ -11,8 +11,13 @@ export class DossierService {
 
   constructor(private http: HttpClient) { }
 
-  getAll(): Observable<any> {
-    return this.http.get<any>(this.url, ConfigService.addAction('LISTER'));
+  getAll(page?:any): Observable<any> {
+    if (page) {
+          return this.http.get<any>(this.url+`?page=${page}`, ConfigService.addAction('LISTER'));
+
+    }else{
+          return this.http.get<any>(this.url, ConfigService.addAction('LISTER'));
+    }
   }
 
   store(ressource: object) {
@@ -43,5 +48,8 @@ export class DossierService {
       return this.http.get<any>(`${this.url}${id}/state/${status}`,
        ConfigService.addAction('CHANGER_STATUT'));
     }
-
+  search(resource:any){
+    return this.http.post<any>(`${this.url}-search`,resource,
+     ConfigService.addAction('CHANGER_STATUT'));
+  }
 }

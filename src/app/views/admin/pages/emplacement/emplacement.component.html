@@ -5,6 +5,8 @@
         <div class="p-1 mb-3 card">
           <div class="d-flex justify-content-between">
       <button class="btn btn-sm btn-info" *ngIf="buttonsPermission.add"  (click)="add(addContent)">Ajouter</button>
+                    <button class="btn btn-sm btn-danger mx-1" (click)="add(importContent)" *ngIf="buttonsPermission.add" >Importer</button>
+
             <div class="align-self-center">
                 <select class="form-control me-2" name=""  id="">
                     <option value="">Filtrer</option>
@@ -22,6 +24,7 @@
                 <thead class="">
                     <tr>
                         <th style="width: 10px;">#</th>
+                        <th>Code</th>
                         <th>Nom</th>
                         <th>Type Emplacement</th>
                         <th>Chemin</th>
@@ -126,6 +129,7 @@
                                         ></button>
                                     </div>
                                     </td>
+                        <td>{{d.code}}</td>
                         <td>{{d.name}}</td>
                         <td>{{d.type_emplacement}}</td>
                         <td>{{d.chemin}}</td>
@@ -173,7 +177,7 @@
                           <select name="type_emplacement" ngModel class="form-control" required>
                             <option value="Bureau">Bureau</option>
                             <option value="Armoire">Armoire</option>
-                            <option value="Chrono">Chrono</option>
+                            <option value="Etagère">Etagère</option>
                             <option value="Carton">Carton</option>
                             <option value="Autre">Autre</option>
                           </select>
@@ -183,7 +187,7 @@
                           <label for="">Placé sous</label>
                           <select name="parent_id" ngModel class="form-control">
                             <option value="">Sélectionner un emplacement parent</option>
-                            <option *ngFor="let parent of data" [value]="parent.id">{{parent.name}} ({{parent.chemin}})</option>
+                            <option *ngFor="let parent of data" [value]="parent.id">{{parent.code}} ({{parent.chemin}})</option>
                           </select>
                         </div>
                 </div>
@@ -215,7 +219,7 @@
                           <select name="type_emplacement" [(ngModel)]="selected_data.type_emplacement" class="form-control" required>
                             <option value="Bureau">Bureau</option>
                             <option value="Armoire">Armoire</option>
-                            <option value="Chrono">Chrono</option>
+                            <option value="Etagère">Etagère</option>
                             <option value="Carton">Carton</option>
                             <option value="Autre">Autre</option>
                           </select>
@@ -225,7 +229,7 @@
                           <label for="">Placé sous</label>
                           <select name="parent_id" [(ngModel)]="selected_data.parent_id" class="form-control">
                             <option value="">Sélectionner un emplacement parent</option>
-                            <option *ngFor="let parent of data" [value]="parent.id">{{parent.name}} ({{parent.chemin}})</option>
+                            <option *ngFor="let parent of data" [value]="parent.id">{{parent.code}} ({{parent.chemin}})</option>
                           </select>
                         </div>
                 </div>
@@ -257,3 +261,24 @@
              
             </div>
           </ng-template> 
+
+            <ng-template  #importContent let-c="close" let-d="dismiss">
+          <form #addForm="ngForm" (ngSubmit)="import()">
+            <div class="modal-header">
+              <h6 class="modal-title" id="modal-basic-title">Importer les données</h6>
+              <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
+            </div>
+            <div class="modal-body" >
+                <div class="row mb-3">
+                    <div class="form-group">
+                        <label for="">Fichier</label>
+                        <input type="file" (change)="upload2($event)">
+                    </div>
+                </div>
+               
+            </div>
+            <div class="modal-footer">
+              <button type="submit" class="btn btn-outline-dark" [disabled]="addForm.invalid || loading" >Sauvegarder <app-loading [isVisible]="loading"></app-loading></button>
+            </div>
+        </form>
+          </ng-template>
