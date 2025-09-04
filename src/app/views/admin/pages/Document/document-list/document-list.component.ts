@@ -43,7 +43,7 @@ isBrowser:any
   ];
 
   actionTemplate:any
-  fileInput:any
+  fileInput:any[]=[]
   fileInput2:any
   selected_data:any
   loading:any=false
@@ -249,15 +249,11 @@ upload(ev: any) {
     }   
    
 
-    if (this.typeDepot=="direct") {
-       if (this.fileInput==undefined || this.fileInput==null) {
-        this.toastrService.error("Veuillez choisir un fichier PDF");
-        return;
-      }
-         this.fileInput.forEach((file:any, index:any) => {
+       if (this.fileInput.length > 0) {
+          this.fileInput.forEach((file:any, index:any) => {
           formData.append('files[]', file, file.name);
         });
-    }
+      }
   
 
     const metas: Record<string, string>[] = [];
@@ -302,9 +298,7 @@ upload(ev: any) {
         formData.append(key, value[key]);
       }
     }   
-    if (this.fileInput!=undefined) {
-    formData.append('fichier', this.fileInput);
-    }
+ 
 
     const metas: Record<string, string>[] = [];
     this.metadonnees.forEach(meta => {
