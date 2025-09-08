@@ -48,7 +48,7 @@
                                     </div>
 
                                     <div *ngIf="selectedId === d.id" class="overlay-panel-right">
-                                        <button
+                                        <!-- <button
                                         class="btn btn-info btn-sm btn-label waves-effect waves-light me-3 mb-1"
                                         (click)="add(addContent)"
                                         matTooltip="Ajouter"
@@ -56,7 +56,7 @@
                                         [disabled]="loading"
                                         >
                                         <i class="bi bi-plus-lg"></i>
-                                        </button>
+                                        </button> -->
 
                                         <button
                                         
@@ -220,16 +220,14 @@
           </ng-template> 
 
           <ng-template  #showContent let-c="close" let-d="dismiss">
-            <div class="modal-header bg-primary text-white text-center">
+            <div class="modal-header modal-header text-white text-center">
                 <h4 class="modal-title">Détails</h4>
                 <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
               </div>
 
             <div class="modal-body">
-                <h6>Liste des séries</h6>
 
-                <ng-container class="mb-3" *ngFor="let s of selected_data?.sous_series  ">
-                    <dl class="mb-3" >
+               <dl class="mb-3" >
                         <dt>Code</dt>
                         <dd>{{selected_data.code}}</dd>
                     </dl>
@@ -240,6 +238,22 @@
                     <dl class="mb-3" >
                         <dt>Description</dt>
                         <dd>{{selected_data.description}}</dd>
+                    </dl>
+
+                <h6>Liste des séries</h6>
+
+                <ng-container class="mb-3" *ngFor="let s of selected_data?.sous_series  ">
+                    <dl class="mb-3" >
+                        <dt>Code</dt>
+                        <dd>{{s.code}}</dd>
+                    </dl>
+                    <dl class="mb-3" >
+                        <dt>Libellé</dt>
+                        <dd>{{s.name}}</dd>
+                    </dl>
+                    <dl class="mb-3" >
+                        <dt>Description</dt>
+                        <dd>{{s.description}}</dd>
                     </dl>
                 </ng-container>
                 

@@ -47,7 +47,7 @@
                                     </div>
 
                                     <div *ngIf="selectedId === d.id" class="overlay-panel-right">
-                                        <button
+                                        <!-- <button
                                         class="btn btn-info btn-sm btn-label waves-effect waves-light me-3 mb-1"
                                         (click)="add(addContent)"
                                         data-bs-toggle="tooltip"
@@ -56,7 +56,7 @@
                                         [disabled]="loading"
                                         >
                                         <i class="bi bi-plus-lg"></i>
-                                        </button>
+                                        </button> -->
 
                                         <button
                                         
@@ -235,7 +235,7 @@
           </ng-template> 
 
           <ng-template  #showContent let-c="close" let-d="dismiss">
-            <div class="modal-header bg-primary text-white text-center">
+            <div class="modal-header modal-header text-white text-center">
                 <h4 class="modal-title">Détails</h4>
                 <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
               </div>
@@ -245,8 +245,17 @@
 
                 <dl class="mb-3">
                     <dt>Nom</dt>
-                    <dd>{{selected_data.name}}</dd>
+                    <dd>{{selected_data.nom}}</dd>
                 </dl>
+                <dl class="mb-3">
+                    <dt>Durée (en années)</dt>
+                    <dd>{{selected_data.duree_annees}}</dd>
+                </dl>
+                <dl class="mb-3">
+                    <dt>Action post durée</dt>
+                    <dd>{{selected_data.action_post_duree}}</dd>
+                </dl>
+                
 
              
             </div>

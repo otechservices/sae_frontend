@@ -19,6 +19,23 @@ export class SampleSearchPipe implements PipeTransform {
               item?.fonction?.toLowerCase().includes(searchText.toLowerCase()) ||
               item?.email?.toLowerCase().includes(searchText.toLowerCase()) ||
               item?.info?.numero_sygap?.toLowerCase().includes(searchText.toLowerCase()) ||
+
+              //emplacement pour les autres champs
+              item?.code?.toLowerCase().includes(searchText.toLowerCase()) ||
+              item?.name?.toLowerCase().includes(searchText.toLowerCase()) ||
+              item?.type_emplacement.toLowerCase().includes(searchText.toLowerCase()) ||
+              item?.chemin?.toLowerCase().includes(searchText.toLowerCase()) ||
+
+
+              //audits pour les autres champs
+              item?.action?.toLowerCase().includes(searchText.toLowerCase()) ||
+              item?.details?.toLowerCase().includes(searchText.toLowerCase()) ||
+              item?.ip_address?.toLowerCase().includes(searchText.toLowerCase()) ||
+              item?.user_agent?.toLowerCase().includes(searchText.toLowerCase()) ||
+              item?.utilisateur?.lastname?.toLowerCase().includes(searchText.toLowerCase()) ||
+              item?.utilisateur?.firstname?.toLowerCase().includes(searchText.toLowerCase()) ||
+
+
               item?.phone?.toLowerCase().includes(searchText.toLowerCase()) 
         }) : value;
   }

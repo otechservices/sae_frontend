@@ -52,6 +52,8 @@ buttonsPermission :any|undefined;
   }
   remoteSearchData: any[] = []
   isPaginate=false
+selectedSerie:any
+selectedSerieId:any
 
   constructor(
     private cdRef:ChangeDetectorRef,
@@ -82,7 +84,7 @@ buttonsPermission :any|undefined;
   init(){
     this.getAll()
     this.getRC()
-        this.getEmplacements()
+    this.getEmplacements()
     this.getSeries()
   }
 
@@ -169,6 +171,28 @@ buttonsPermission :any|undefined;
 
   checked(el:any){
     this.selected_data=el;
+   // Id de la sous-série liée au dossier
+      const sousSerieId = el.sous_serie_id;
+
+      // 1. Retrouver la sous-série correspondante
+      const selectedSousSerie = this.series
+        .flatMap((s: any) => s.sous_series) // aplatir toutes les sous-séries
+        .find((ss: any) => ss.id === sousSerieId);
+
+      // 2. Retrouver la série parent de cette sous-série
+      this.selectedSerie = this.series.find(
+        (s: any) => s.id === selectedSousSerie?.serie_id
+      );
+
+      // 3. Charger les sous-séries de cette série
+      this.sous_series = this.selectedSerie?.sous_series;
+      this.selectedSerieId = this.selectedSerie?.id;
+
+        // ⚡ astuce : attendre le rafraîchissement de Angular
+        setTimeout(() => {
+          this.selected_data.sous_serie_id = sousSerieId;
+        });
+    this.getDossiers(this.selected_data.sous_serie_id)
   }
 
   create(value:any){
