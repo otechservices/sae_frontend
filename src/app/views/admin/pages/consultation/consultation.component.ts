@@ -118,7 +118,7 @@ closeResult: WritableSignal<string> = signal('');
   }
       getDossiers(){
         this.dossierService.getAll().subscribe((res:any)=>{
-          this.dossiers=res.data?.data
+          this.dossiers=res.data
         },
         (err:any)=>{
         this.toastrService.error(err.error?.message,'Dossier')
@@ -160,9 +160,9 @@ closeResult: WritableSignal<string> = signal('');
           this.selected_data=el;
         }
 
-          open(content: TemplateRef<any>, url:string,id:any) {
+          open(content: TemplateRef<any>, url:string,id:any,dossierId:any) {
              this.loading=true
-    this.publicService.getUrls({ paths: [url], document_id: id }).subscribe((res:any)=>{
+    this.publicService.getUrls({ paths: [url], document_id: id, dossier_id:dossierId }).subscribe((res:any)=>{
       this.loading=false
        this.pdfSrc=res[0]
       // window.open( this.pdfSrc,'_blank')

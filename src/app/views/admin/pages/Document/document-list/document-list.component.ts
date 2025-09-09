@@ -237,6 +237,7 @@ upload(ev: any) {
         });        
       })
     this.selected_data=el;
+    this.nature_doc=el.dossier?.info?.nature_doc
   }
 
   create(value:any){
@@ -379,7 +380,7 @@ getJson(arr:any){
 	open(content: TemplateRef<any>, url:string) {
 
     this.loading=true
-    this.publicService.getUrls({ paths: [url], document_id: this.selected_data?.id }).subscribe((res:any)=>{
+    this.publicService.getUrls({ paths: [url], document_id: this.selected_data?.id, dossier_id: this.selected_data?.dossier_id }).subscribe((res:any)=>{
       this.loading=false
        this.pdfSrc=res[0]
       // window.open( this.pdfSrc,'_blank')

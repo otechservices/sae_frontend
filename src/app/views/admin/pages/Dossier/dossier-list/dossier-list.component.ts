@@ -108,7 +108,7 @@ selectedSerieId:any
 
 
   getAll(){
-    this.dossierService.getAll(this.pg.p).subscribe((res:any)=>{
+    this.dossierService.getAll(this.pg.p, this.pg.pageSize).subscribe((res:any)=>{
       this.data=res.data?.data
       this.dossiers=res.data?.data
       this.pg.total=res.data?.total

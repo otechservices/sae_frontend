@@ -41,7 +41,7 @@
 
                         <div class="col-12 col-md-4 form-group mb-3">
                         <label for="">Dossier</label>
-                        <ng-select name="dossier_id" ngModel  [items]="dossiers" bindLabel="nom" bindValue="id" >
+                        <ng-select name="dossier_id" ngModel  [items]="dossiers" bindLabel="nom" bindValue="id"  required>
                         </ng-select>
                     </div>
 
@@ -57,7 +57,7 @@
                         </div>
                         <div class="form-group col-12 col-md-4 mb-3">
                           <label for="">Mode de passation</label>
-                          <ng-select name="mode_passation_id" ngModel [items]="mps" bindLabel="name" bindValue="id">
+                          <ng-select name="mode_id" ngModel [items]="mps" bindLabel="name" bindValue="id">
                           </ng-select>
                         </div>
                     </div>
@@ -155,7 +155,7 @@
                           <app-statut [status]="d.statut"></app-statut>
                         </td>
                         <td>
-                            <button class="btn btn-sm btn-primary rounded" (click)="open(content, d.fichier_path,d.id)">Lire le ficher</button>
+                            <button class="btn btn-sm btn-primary rounded" (click)="open(content, d.fichier_path,d.id,d.dossier_id)">Lire le ficher</button>
                         </td>
                     </tr>
                 

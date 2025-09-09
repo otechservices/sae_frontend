@@ -9,6 +9,7 @@ import { DocumentListComponent } from "./pages/Document/document-list/document-l
 import { DocumentTreeComponent } from "./pages/Document/document-tree/document-tree.component";
 import { DossierListComponent } from "./pages/Dossier/dossier-list/dossier-list.component";
 import { EmplacementComponent } from "./pages/emplacement/emplacement.component";
+import { ListDiffusionComponent } from "./pages/list-diffusion/list-diffusion.component";
 import { PermissionComponent } from "./pages/permission/permission.component";
 import { ProfileComponent } from "./pages/profile/profile.component";
 import { RegleConservationComponent } from "./pages/regle-conservation/regle-conservation.component";
@@ -33,6 +34,7 @@ export const AdminRoutes: any = [ // ✅ Doit être un tableau
         { path: 'sous-series', component:SousSerieComponent  },
         { path: 'regle-conservations', component: RegleConservationComponent },
         { path: 'consultations', component: ConsultationComponent },
+        { path: 'access-control', component: ListDiffusionComponent },
         { path: 'scanner', component: ScannerComponent },
         { path: 'emplacements', component: EmplacementComponent },
 

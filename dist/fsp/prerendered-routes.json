@@ -4,6 +4,7 @@
     "/404",
     "/activate-account",
     "/admin",
+    "/admin/access-control",
     "/admin/audits",
     "/admin/consultations",
     "/admin/dashboard",

@@ -74,7 +74,7 @@
         <a *ngIf="canShow(['REGLE CONSERVATION'])" mat-list-item routerLink="/admin/regle-conservations" routerLinkActive="active"><span>Règle conservations</span></a>
         <a *ngIf="canShow(['EMPLACEMENT'])" mat-list-item routerLink="/admin/emplacements" routerLinkActive="active"><span>Emplacements</span></a>
         <a *ngIf="canShow(['AUDIT'])" mat-list-item routerLink="/admin/audits" routerLinkActive="active"><span>Audits</span></a>
-        <a *ngIf="canShow(['LISTE DIFFUSION'])" mat-list-item routerLink="/admin/liste-diffusions" routerLinkActive="active"><span>Liste de diffusion</span></a>
+        <a *ngIf="canShow(['LISTE DIFFUSION'])" mat-list-item routerLink="/admin/access-control" routerLinkActive="active"><span>Liste de diffusion</span></a>
 
         <mat-divider class="my-1"></mat-divider>
           <mat-expansion-panel *ngIf="canShow(['UTILISATEUR','ROLE','PERMISSION','PROFIL'])" class=" shadow-none" >
