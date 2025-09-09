@@ -1,6 +1,6 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { ChangeDetectorRef, Component, Inject, PLATFORM_ID, TemplateRef } from '@angular/core';
-import { NgbModal, NgbModule, NgbOffcanvas } from '@ng-bootstrap/ng-bootstrap';
+import { ChangeDetectorRef, Component, Inject, PLATFORM_ID, signal, TemplateRef, ViewEncapsulation, WritableSignal } from '@angular/core';
+import { NgbModal, NgbModule, NgbOffcanvas, OffcanvasDismissReasons } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { DocumentService } from '../../../../core/services/document.service';
 import { DossierService } from '../../../../core/services/dossier.service';
@@ -16,13 +16,15 @@ import { StatutComponent } from '../../../components/statut/statut.component';
 import { EntiteAdminService } from '../../../../core/services/entite-admin.service';
 import { ModePassationService } from '../../../../core/services/mode-passation.service';
 import { TypeMarcheService } from '../../../../core/services/type-marche.service';
+import { PublicService } from '../../../../core/services/public.service';
 
 @Component({
   selector: 'app-consultation',
   standalone: true,
   imports:[CommonModule,FormsModule,NgbModule,LoadingComponent,SampleSearchPipe,NgSelectModule,NgxPaginationModule,NgxExtendedPdfViewerModule,StatutComponent],
   templateUrl: './consultation.component.html',
-  styleUrl: './consultation.component.css'
+  styleUrl: './consultation.component.css',
+  encapsulation:ViewEncapsulation.None
 })
 export class ConsultationComponent {
 selectedId: number | null = null;
@@ -45,12 +47,15 @@ loading:any=false
     p:1,
     total:0
   }
+closeResult: WritableSignal<string> = signal('');
+  fileType:any
 
 
 
       constructor(
         @Inject(PLATFORM_ID) private platformId: Object,
         private cdRef:ChangeDetectorRef,
+        private publicService:PublicService,
         private dossierService:DossierService,
         private entiteService:EntiteAdminService,
         private modePassationService:ModePassationService,
@@ -113,7 +118,7 @@ loading:any=false
   }
       getDossiers(){
         this.dossierService.getAll().subscribe((res:any)=>{
-          this.dossiers=res.data?.data
+          this.dossiers=res.data
         },
         (err:any)=>{
         this.toastrService.error(err.error?.message,'Dossier')
@@ -155,9 +160,37 @@ loading:any=false
           this.selected_data=el;
         }
 
-          open(content: TemplateRef<any>, url:string) {
-            this.pdfSrc=url
-            this.offcanvasService.open(content, { ariaLabelledBy: 'offcanvas-basic-title', panelClass:'details-panel' })
+          open(content: TemplateRef<any>, url:string,id:any,dossierId:any) {
+             this.loading=true
+    this.publicService.getUrls({ paths: [url], document_id: id, dossier_id:dossierId }).subscribe((res:any)=>{
+      this.loading=false
+       this.pdfSrc=res[0]
+      // window.open( this.pdfSrc,'_blank')
+          const urlParams = new URL(this.pdfSrc!).searchParams; // le ! dit à TS que pdfSrc n'est pas undefined
+          const path = urlParams.get('path');
+          if (path) {
+              const ext = path.split('.').pop()?.toLowerCase();
+              this.fileType = 'other';
+              if (['jpg','jpeg','png','gif','bmp'].includes(ext ?? " ")) this.fileType = 'image';
+              else if (ext === 'pdf') this.fileType = 'pdf';
+              else if (['doc','docx'].includes(ext ?? " ")) this.fileType = 'word';
+              else if (['xls','xlsx'].includes(ext ?? " ")) this.fileType = 'excel';
+                    console.log(this.fileType,ext);
+
+          }
+            this.offcanvasService.open(content, { ariaLabelledBy: 'offcanvas-basic-title', panelClass:'details-panel' }).result.then(
+              (result) => {
+                this.closeResult.set(`Closed with: ${result}`);
+              },
+              (reason) => {
+                this.closeResult.set(`Dismissed ${this.getDismissReason(reason)}`);
+              },
+            );
+            },
+            (err:any)=>{
+              this.loading=false
+            AppErrorShow.showError("Gestion des documents",err)
+            })
           }
         
    getPage(event:any){
@@ -165,4 +198,15 @@ loading:any=false
       this.search(this.searchTerm)
     }
   
+
+      private getDismissReason(reason: any): string {
+        switch (reason) {
+          case OffcanvasDismissReasons.ESC:
+            return 'by pressing ESC';
+          case OffcanvasDismissReasons.BACKDROP_CLICK:
+            return 'by clicking on the backdrop';
+          default:
+            return `with: ${reason}`;
+        }
+      }
 }

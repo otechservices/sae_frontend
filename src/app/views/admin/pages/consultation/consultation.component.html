@@ -41,7 +41,7 @@
 
                         <div class="col-12 col-md-4 form-group mb-3">
                         <label for="">Dossier</label>
-                        <ng-select name="dossier_id" ngModel  [items]="dossiers" bindLabel="nom" bindValue="id" >
+                        <ng-select name="dossier_id" ngModel  [items]="dossiers" bindLabel="nom" bindValue="id"  required>
                         </ng-select>
                     </div>
 
@@ -57,7 +57,7 @@
                         </div>
                         <div class="form-group col-12 col-md-4 mb-3">
                           <label for="">Mode de passation</label>
-                          <ng-select name="mode_passation_id" ngModel [items]="mps" bindLabel="name" bindValue="id">
+                          <ng-select name="mode_id" ngModel [items]="mps" bindLabel="name" bindValue="id">
                           </ng-select>
                         </div>
                     </div>
@@ -155,7 +155,7 @@
                           <app-statut [status]="d.statut"></app-statut>
                         </td>
                         <td>
-                            <button class="btn btn-sm btn-primary rounded" (click)="open(content, d.fichier_path)">Lire le ficher</button>
+                            <button class="btn btn-sm btn-primary rounded" (click)="open(content, d.fichier_path,d.id,d.dossier_id)">Lire le ficher</button>
                         </td>
                     </tr>
                 
@@ -220,39 +220,39 @@
 
                 <dl class="mb-3">
                     <dt>Nature document</dt>
-                    <dd>{{selected_data.nature_doc}}</dd>
+                    <dd>{{selected_data.dossier?.info?.nature_doc}}</dd>
                 </dl>
                 <dl class="mb-3">
                     <dt>Type de marché</dt>
-                    <dd>{{selected_data.tm?.name}}</dd>
+                    <dd>{{selected_data.dossier?.info?.tm?.name}}</dd>
                 </dl>
                 <dl class="mb-3">
                     <dt>Mode de passation</dt>
-                    <dd>{{selected_data.mode?.name}}</dd>
+                    <dd>{{selected_data.dossier?.info?.mode?.name}}</dd>
                 </dl>
                 <dl class="mb-3">
                     <dt>Entité / Destinataire</dt>
-                    <dd>{{selected_data.entite?.name}}</dd>
+                    <dd>{{selected_data.dossier?.info?.entite?.name}}</dd>
                 </dl>
                 <dl class="mb-3">
                     <dt>Date effet</dt>
-                    <dd>{{selected_data.date_effet}}</dd>
+                    <dd>{{selected_data.date_effet | date:"dd-MM-yyyy HH:mm:ss"}}</dd>
                 </dl>
                 <dl class="mb-3">
                     <dt>Date approbation</dt>
-                    <dd>{{selected_data.date_approbation}}</dd>
+                    <dd>{{selected_data.dossier?.info?.date_approbation | date:"dd-MM-yyyy HH:mm:ss"}}</dd>
                 </dl>
                 <dl class="mb-3">
                     <dt>Date effet</dt>
-                    <dd>{{selected_data.date_arrivee}}</dd>
+                    <dd>{{selected_data.dossier?.info?.date_arrivee | date:"dd-MM-yyyy HH:mm:ss"}}</dd>
                 </dl>
                 <dl class="mb-3">
                     <dt>Date Dépôt</dt>
-                    <dd>{{selected_data.date_depot}}</dd>
+                    <dd>{{selected_data.date_depot | date:"dd-MM-yyyy HH:mm:ss"}}</dd>
                 </dl>
                 <dl class="mb-3">
                     <dt>Date d'emission</dt>
-                    <dd>{{selected_data.date_emission}}</dd>
+                    <dd>{{selected_data.dossier?.info?.date_emission | date:"dd-MM-yyyy HH:mm:ss"}}</dd>
                 </dl>
                 
              
@@ -267,7 +267,10 @@
 	</div>
 	<div class="offcanvas-body">
        <ng-container *ngIf="isBrowser">
-        <ngx-extended-pdf-viewer [src]="pdfSrc" useBrowserLocale="true"></ngx-extended-pdf-viewer>
+        <ngx-extended-pdf-viewer
+        [showDownloadButton]="false"
+         [showPrintButton]="false"
+         [src]="pdfSrc" useBrowserLocale="true"></ngx-extended-pdf-viewer>
         </ng-container>
 
 	</div>

@@ -11,9 +11,9 @@ export class DossierService {
 
   constructor(private http: HttpClient) { }
 
-  getAll(page?:any): Observable<any> {
+  getAll(page?:any, per_page?:any): Observable<any> {
     if (page) {
-          return this.http.get<any>(this.url+`?page=${page}`, ConfigService.addAction('LISTER'));
+          return this.http.get<any>(this.url+`?page=${page}&per_page=${per_page}`, ConfigService.addAction('LISTER'));
 
     }else{
           return this.http.get<any>(this.url, ConfigService.addAction('LISTER'));

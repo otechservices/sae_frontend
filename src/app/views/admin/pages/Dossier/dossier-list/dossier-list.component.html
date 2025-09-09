@@ -61,7 +61,7 @@
                                     </div>
 
                                     <div *ngIf="selectedId === d.id" class="overlay-panel-right">
-                                        <button
+                                        <!-- <button
                                         class="btn btn-info btn-sm btn-label waves-effect waves-light me-3 mb-1"
                                         (click)="add(addContent)"
                                         data-bs-toggle="tooltip"
@@ -70,7 +70,7 @@
                                         [disabled]="loading"
                                         >
                                         <i class="bi bi-plus-lg"></i>
-                                        </button>
+                                        </button> -->
 
                                         <button
                                         
@@ -251,23 +251,38 @@
           <ng-template  #editContent let-c="close" let-d="dismiss">
             <form #addForm="ngForm" (ngSubmit)="update(addForm.value)">
               <div class="modal-header">
-                <h6 class="modal-title" id="modal-basic-title">Modifiier un dossier</h6>
+                <h6 class="modal-title" id="modal-basic-title">Modifier un dossier</h6>
                 <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
               </div>
               <div class="modal-body" >
                 <div class="row mb-3">
+                    <div class="form-group mb-3">
+                          <label for="">Série</label>
+                          <ng-select (change)="getSousSeries($event)" name="selectedSerieId" [(ngModel)]="selectedSerieId" required>
+                            <ng-option *ngFor="let s of series" [value]="s.id">{{s.name}}</ng-option>
+                          </ng-select>
+                      </div>
+                        <div class="form-group mb-3" >
+                          <label for="">Sous série</label>
+                          <ng-select name="sous_serie_id" [(ngModel)]="selected_data.sous_serie_id" (change)="getDossiers($event)"  required>
+                            <ng-option *ngFor="let s of sous_series" [value]="s.id">{{s.name}}</ng-option>
+                          </ng-select>
+                      </div>
                       <div class="form-group mb-3">
                         <label for="">Libellé dossier</label>
                         <input type="text" name="nom" [(ngModel)]="selected_data.nom" class="form-control" required>
                       </div>
-                      <div class="form-group mb-3">
+                      <div class="form-group mb-3" >
                         <label for="">Placé dans le dossier</label>
-                        <ng-select name="parent_id" [(ngModel)]="selected_data.parent_id"  [items]="dossiers" bindLabel="nom" bindValue="id" >
+                        <ng-select name="parent_id" [(ngModel)]="selected_data.parent_id" required >
+                          <ng-option *ngFor="let s of dossiers" [value]="s.id">{{s.nom}}</ng-option>
                         </ng-select>
                     </div>
                     <div class="form-group mb-3">
                         <label for="">Règle de conservation</label>
-                        <ng-select name="regle_conservation_id"  [(ngModel)]="selected_data.regle_conservation_id"  [items]="regles" bindLabel="nom" bindValue="id" required>
+                        <ng-select name="regle_conservation_id"  [(ngModel)]="selected_data.regle_conservation_id"  required>
+                          <ng-option *ngFor="let s of regles" [value]="s.id">{{s.nom}}</ng-option>
+
                         </ng-select>
                     </div>
                     <div class="form-group mb-3">
@@ -305,12 +320,48 @@
             <div class="modal-body">
             
 
+              
                 <dl class="mb-3">
-                    <dt>Emplacement</dt>
+                    <dt>Nom</dt>
+                    <dd>{{selected_data.nom}}</dd>
+                </dl>
+                <dl class="mb-3">
+                    <dt>Dossier parent</dt>
+                    <dd>{{selected_data.dossier_parent?.nom}}</dd>
+                </dl>
+                <dl class="mb-3">
+                    <dt>Règle de conservation</dt>
+                    <dd>{{selected_data.regle_conservation?.nom}}</dd>
+                </dl>
+                <dl class="mb-3">
+                    <dt>Types autorisés</dt>
+                    <dd>
+                        <ul>
+                            <li *ngFor="let ta of selected_data.types_autorises">{{ta}}</li>
+                        </ul>
+                    </dd>
+                </dl>
+                  <dl class="mb-3">
+                    <dt>Classement</dt>
                     <dd>{{selected_data.emplacement}}</dd>
                 </dl>
+                <dl class="mb-3">
+                    <dt>Visibilité</dt>
+                    <dd>{{selected_data.visibilite}}</dd>
+                </dl>
+                <dl class="mb-3">
+                    <dt>Créé par</dt>
+                    <dd>{{selected_data.createur?.lastname}} {{selected_data.createur?.firstname}}</dd>
+                </dl> 
+                <dl class="mb-3">
+                    <dt>Créé le</dt>
+                    <dd>{{selected_data.created_at | date:"dd-MM-yyyy HH:mm:ss"}}</dd>
+                </dl>
+                <dl class="mb-3">
+                    <dt>Modifié le</dt>
+                    <dd>{{selected_data.updated_at | date:"dd-MM-yyyy HH:mm:ss"}}</dd>
+                </dl>
 
-             
             </div>
           </ng-template> 
 

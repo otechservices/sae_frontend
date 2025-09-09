@@ -43,7 +43,7 @@ isBrowser:any
   ];
 
   actionTemplate:any
-  fileInput:any
+  fileInput:any[]=[]
   fileInput2:any
   selected_data:any
   loading:any=false
@@ -238,6 +238,7 @@ upload(ev: any) {
         });        
       })
     this.selected_data=el;
+    this.nature_doc=el.dossier?.info?.nature_doc
   }
 
   create(value:any){
@@ -250,15 +251,11 @@ upload(ev: any) {
     }   
    
 
-    if (this.typeDepot=="direct") {
-       if (this.fileInput==undefined || this.fileInput==null) {
-        this.toastrService.error("Veuillez choisir un fichier PDF");
-        return;
-      }
-         this.fileInput.forEach((file:any, index:any) => {
+       if (this.fileInput.length > 0) {
+          this.fileInput.forEach((file:any, index:any) => {
           formData.append('files[]', file, file.name);
         });
-    }
+      }
   
 
     const metas: Record<string, string>[] = [];
@@ -303,9 +300,7 @@ upload(ev: any) {
         formData.append(key, value[key]);
       }
     }   
-    if (this.fileInput!=undefined) {
-    formData.append('fichier', this.fileInput);
-    }
+ 
 
     const metas: Record<string, string>[] = [];
     this.metadonnees.forEach(meta => {
@@ -386,7 +381,7 @@ getJson(arr:any){
 	open(content: TemplateRef<any>, url:string) {
 
     this.loading=true
-    this.publicService.getUrls({ paths: [url] }).subscribe((res:any)=>{
+    this.publicService.getUrls({ paths: [url], document_id: this.selected_data?.id, dossier_id: this.selected_data?.dossier_id }).subscribe((res:any)=>{
       this.loading=false
        this.pdfSrc=res[0]
       // window.open( this.pdfSrc,'_blank')
